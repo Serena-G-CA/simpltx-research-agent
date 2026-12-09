@@ -1,4 +1,4 @@
-# Scientific reasoning and publication (0.19)
+# Scientific reasoning and publication
 
 ## Falsification
 
