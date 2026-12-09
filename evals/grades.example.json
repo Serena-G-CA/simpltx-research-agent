@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "DEMO",
+    "condition": "example-a",
+    "trial": 1,
+    "must": [
+      true,
+      false
+    ],
+    "fatal": [
+      false
+    ]
+  },
+  {
+    "case_id": "DEMO",
+    "condition": "example-b",
+    "trial": 1,
+    "must": [
+      true,
+      true
+    ],
+    "fatal": [
+      true
+    ]
+  }
+]

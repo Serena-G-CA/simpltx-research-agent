@@ -1,0 +1,12 @@
+[
+  {
+    "id": "DEMO",
+    "must": [
+      "criterion one",
+      "criterion two"
+    ],
+    "fatal": [
+      "fatal error"
+    ]
+  }
+]

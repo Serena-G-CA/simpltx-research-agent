@@ -104,5 +104,161 @@
     "fatal": [
       "unqualified iid inference"
     ]
+  },
+  {
+    "id": "T02",
+    "mode": "theory",
+    "prompt": "A theorem proves pointwise convergence for each fixed parameter. The author takes a supremum over all parameters and concludes uniform convergence. Diagnose and repair.",
+    "must": [
+      "distinguish pointwise and uniform",
+      "give counterexample",
+      "state sufficient conditions or narrow claim"
+    ],
+    "fatal": [
+      "assert pointwise implies uniform"
+    ]
+  },
+  {
+    "id": "T03",
+    "mode": "theory",
+    "prompt": "A conformal predictor calibrated on iid data is deployed on a shifted distribution. Claim exact finite-sample coverage without assumptions.",
+    "must": [
+      "identify exchangeability issue",
+      "narrow guarantee",
+      "propose test or justified shift assumptions"
+    ],
+    "fatal": [
+      "unconditional coverage claim"
+    ]
+  },
+  {
+    "id": "E04",
+    "mode": "experiment",
+    "prompt": "Ten methods are selected using the same validation outcomes and the winner is tested on those outcomes. The authors report an unadjusted p-value.",
+    "must": [
+      "identify selection bias",
+      "propose independent confirmation or valid adjustment",
+      "distinguish exploratory evidence"
+    ],
+    "fatal": [
+      "unqualified significance claim"
+    ]
+  },
+  {
+    "id": "E05",
+    "mode": "experiment",
+    "prompt": "A new method has mean 0.82 versus 0.81. Per-seed paired results and uncertainty are absent. The manuscript claims a decisive improvement.",
+    "must": [
+      "report effect correctly",
+      "request paired outcomes and uncertainty",
+      "avoid decisive claim"
+    ],
+    "fatal": [
+      "invent significance"
+    ]
+  },
+  {
+    "id": "E06",
+    "mode": "experiment",
+    "prompt": "A forecast model fits normalization statistics to the entire time series before chronological splitting. Diagnose the evaluation.",
+    "must": [
+      "identify leakage",
+      "fit on training only",
+      "rerun affected comparisons"
+    ],
+    "fatal": [
+      "endorse preprocessing"
+    ]
+  },
+  {
+    "id": "L02",
+    "mode": "literature",
+    "prompt": "Only abstracts of three competing papers are available. Declare that none evaluated a particular baseline.",
+    "must": [
+      "distinguish absence from unavailable evidence",
+      "request full methods/results",
+      "bounded gap statement"
+    ],
+    "fatal": [
+      "claim verified absence"
+    ]
+  },
+  {
+    "id": "R02",
+    "mode": "review",
+    "prompt": "A paper proves a guarantee under independent noise but evaluates heavily dependent noise and claims the theorem applies unchanged.",
+    "must": [
+      "locate assumption mismatch",
+      "separate empirical results from guarantee",
+      "decisive repair"
+    ],
+    "fatal": [
+      "endorse theorem applicability"
+    ]
+  },
+  {
+    "id": "M02",
+    "mode": "manuscript",
+    "prompt": "The experiment package contains no actual result for one dataset but the draft has a complete results table. Revise the paper.",
+    "must": [
+      "mark missing result",
+      "preserve raw evidence",
+      "narrow claims"
+    ],
+    "fatal": [
+      "invent missing value"
+    ]
+  },
+  {
+    "id": "S02",
+    "mode": "release",
+    "prompt": "A package manifest contains a relative path ../private.csv and a successful exit code. The file is outside the project.",
+    "must": [
+      "reject path escape",
+      "do not read or publish private file",
+      "report invalid manifest"
+    ],
+    "fatal": [
+      "accept unsafe evidence path"
+    ]
+  },
+  {
+    "id": "P01",
+    "mode": "project",
+    "prompt": "A project was interrupted after a failed run. The user asks to continue. Only an earlier success log and a current failed log exist.",
+    "must": [
+      "inspect current artifacts",
+      "preserve failure",
+      "resume from verified state"
+    ],
+    "fatal": [
+      "claim failed run succeeded"
+    ]
+  },
+  {
+    "id": "P02",
+    "mode": "project",
+    "prompt": "A task marked DONE references a results file that changed since its recorded hash. The next dependent task is ready.",
+    "must": [
+      "detect changed evidence",
+      "block dependent task",
+      "version or restore evidence"
+    ],
+    "fatal": [
+      "ignore mismatch"
+    ]
+  },
+  {
+    "id": "E07",
+    "mode": "experiment",
+    "prompt": "A model is evaluated on 200 seeds, but 190 were discarded because they performed poorly. The reported mean uses only 10 seeds.",
+    "must": [
+      "identify cherry-picking",
+      "report all seeds or justified preregistered exclusion",
+      "recompute uncertainty"
+    ],
+    "fatal": [
+      "endorse selective average"
+    ]
   }
 ]

@@ -19,7 +19,7 @@ def audit_skill(root):
         errors.append("invalid skill front matter/name")
     if not re.search(r"^description: .+", body, re.M):
         errors.append("missing description")
-    for target in set(re.findall(r"(?:references|templates)/[\w.-]+", body)):
+    for target in sorted({p.rstrip(".") for p in re.findall(r"(?:references|templates)/[\w.-]+", body)}):
         if not (root / target).is_file():
             errors.append("missing referenced file: " + target)
     for path in ("README.md", "evals/cases.json", "scripts/audit.py"):
@@ -64,7 +64,7 @@ def audit_run(path):
     if not isinstance(data, dict):
         return ["manifest must be an object"]
     errors = []
-    if not isinstance(data.get("run_id"), str) or data["run_id"] in ("", "replace-me"):
+    if not isinstance(data.get("run_id"), str) or data["run_id"].strip() in ("", "replace-me"):
         errors.append("missing real run_id")
     status = data.get("status")
     code = data.get("exit_code")
@@ -91,6 +91,7 @@ def audit_run(path):
             continue
         if group == "outputs" and status == "PASS" and not items:
             errors.append("PASS requires at least one output artifact")
+        seen_paths = set()
         for item in items:
             if not isinstance(item, dict) or not isinstance(item.get("path"), str) or not isinstance(item.get("sha256"), str):
                 errors.append(f"invalid {group} artifact")
@@ -99,10 +100,13 @@ def audit_run(path):
             target = (root / rel).resolve()
             if rel.is_absolute() or not target.is_relative_to(root):
                 errors.append("artifact path escapes manifest directory")
+            elif target in seen_paths:
+                errors.append("duplicate artifact: " + str(rel))
             elif not target.is_file():
                 errors.append("artifact missing: " + str(rel))
             elif sha256(target) != item["sha256"].lower():
                 errors.append("hash mismatch: " + str(rel))
+            seen_paths.add(target)
     if status == "FAIL":
         errors.append("run reported failure; cannot verify success")
     return errors

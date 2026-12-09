@@ -1,0 +1,27 @@
+{
+  "goal": "Audit a manuscript against evidence",
+  "tasks": [
+    {
+      "id": "inspect",
+      "objective": "Inspect exact source and artifact versions",
+      "acceptance": "Inventory with provenance and limitations",
+      "depends_on": []
+    },
+    {
+      "id": "review",
+      "objective": "Test central claims and prioritize defects",
+      "acceptance": "Evidence-backed review with decisive repairs",
+      "depends_on": [
+        "inspect"
+      ]
+    },
+    {
+      "id": "deliver",
+      "objective": "Prepare verified deliverables",
+      "acceptance": "Final artifact inventory and outstanding blockers",
+      "depends_on": [
+        "review"
+      ]
+    }
+  ]
+}

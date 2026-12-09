@@ -2,6 +2,8 @@
 
 **Evidence first. Research that survives scrutiny.**
 
+Version 0.2.0 — research kernel preview.
+
 A portable agent skill for rigorous ML, statistics, AI and robotics research. It turns a model with available research tools into a structured collaborator: investigate, derive, implement, test, challenge, revise and deliver. No proprietary model or API key is required by the skill itself.
 
 ## Quick start
@@ -39,8 +41,29 @@ flowchart LR
 | references/ | Six specialized research workflows |
 | templates/ | Evidence ledger, run manifest, review report |
 | scripts/audit.py | Deterministic structural and evidence-artifact checks |
+| scripts/project.py | Persistent task DAG, status transitions and evidence verification |
+| scripts/record_run.py | Explicit local command execution and process log capture |
 | evals/ | Fixed synthetic test cases and scoring rubric |
 | tests/ | Automated regression tests for audit tooling |
+
+## Persistent research workspace
+
+For longer projects, use the local task ledger and command recorder. Python 3.10+; standard library only. Keep research files outside this public repository.
+
+```bash
+mkdir -p research-work
+cp templates/project-plan.json research-work/plan.json
+python scripts/project.py init research-work/state.json research-work/plan.json
+python scripts/project.py status research-work/state.json
+python scripts/project.py advance research-work/state.json inspect RUNNING --note "Inspect sources"
+python scripts/record_run.py research-work smoke-001 --timeout 60 -- python -c "print('smoke test')"
+python scripts/audit.py run research-work/smoke-001/manifest.json
+# Once an actual inventory has been produced and inspected:
+# python scripts/project.py advance research-work/state.json inspect DONE --note "Reviewed inventory" --evidence inventory.md
+python scripts/project.py verify research-work/state.json
+```
+
+The ledger enforces dependency ordering, legal state transitions, immutable completed tasks and hashed evidence. Resume by inspecting status and verifying the recorded files. This is a single-writer local ledger, not a multi-agent runtime. The recorder executes an explicitly supplied command without a shell and retains stdout/stderr; it is not a sandbox or a complete experiment tracker. See [project mode](references/project.md).
 
 ## Verify a run
 

@@ -49,6 +49,16 @@ class AuditTests(unittest.TestCase):
         p.write_text("claim_id,claim,status,source,locator,limitations\nC1,Improved,observed,table.csv,row 2,small sample\n")
         self.assertEqual(audit_claims(p), [])
 
+    def test_duplicate_artifact(self):
+        path = self.manifest()
+        data = json.loads(path.read_text())
+        data["outputs"].append(data["outputs"][0])
+        path.write_text(json.dumps(data))
+        self.assertTrue(any("duplicate artifact" in e for e in audit_run(path)))
+
+    def test_sentence_punctuation(self):
+        self.assertEqual(audit_skill(Path(__file__).resolve().parents[1]), [])
+
     def test_repository_structure(self):
         self.assertEqual(audit_skill(Path(__file__).resolve().parents[1]), [])
 
