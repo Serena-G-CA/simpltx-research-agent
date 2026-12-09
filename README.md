@@ -20,6 +20,8 @@ The [paper agent](references/paper-agent.md) provides a bounded, resumable ten-s
 
 For bounded validation search, separate-model review and deterministic LaTeX report generation, see the [closed-loop workflow](references/closed-loop.md).
 
+The [execution kernel](references/execution-kernel.md) adds isolated candidate runs, checkpointed stages and a real synthetic numerical demonstration.
+
 ## Working on a paper
 
 Use [paper-workflow.md](references/paper-workflow.md) for substantial revisions, [research-reasoning.md](references/research-reasoning.md) for theory and experimental reasoning, and [writing-style.md](references/writing-style.md) for prose. For long manuscripts or repeated revisions, [revision-memory.md](references/revision-memory.md) explains how to preserve source locations, file hashes and unresolved findings between sessions.

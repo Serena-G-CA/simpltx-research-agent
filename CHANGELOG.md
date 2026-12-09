@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0
+- Added optional digest-pinned Docker candidate generation/repair execution, checkpointed stage functions, artifact quality gate and named supplementary experiment execution.
+- Added a deterministic synthetic validation/test experiment and evidence-linked report; CI executes it.
+- The new primitives are not yet fully wired into the legacy closed loop. No live model, Docker or complete paper benchmark claimed.
+
+
 ## 0.15.0
 - Added bounded validation parameter search with retained/discarded/crashed trials, evaluator and input fingerprints.
 - Added independent-call multi-model review loop, evidence-derived SVG and CSV, escaped LaTeX report and optional local PDF build.

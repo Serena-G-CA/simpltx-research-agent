@@ -21,3 +21,4 @@ jobs:
       - run: python scripts/verify_math.py templates/math-checks.json
       - run: python scripts/paper_audit.py examples/paper-audit/audit.json
       - run: python scripts/paper_tasks.py verify
+      - run: python examples/synthetic-study/run.py /tmp/simpltx-demo

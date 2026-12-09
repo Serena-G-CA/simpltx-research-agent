@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 0.15.0
+Version: 0.16.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
@@ -63,6 +63,8 @@ For stronger research checks, use scripts/semantic_index.py with an explicitly i
 For authorized end-to-end draft automation, read references/paper-agent.md and use scripts/research_orchestrator.py. Preserve frozen inputs, bounded calls and observed experiment outputs; never execute model-generated commands or label a draft as submission-ready.
 
 For the optional closed-loop research workflow, read references/closed-loop.md. Keep validation search separate from confirmatory testing; review findings and generated figures must trace to actual evidence. Use scripts/closed_loop.py only with authorized trusted commands and model transmission.
+
+For experimental code proposals, named supplementary experiments and checkpointed stage execution, read references/execution-kernel.md. Never execute untrusted candidate code on the host; distinguish sandbox execution from scientific verification.
 
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 

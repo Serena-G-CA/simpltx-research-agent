@@ -1,0 +1,93 @@
+"""Generate, check and run candidate Python in an explicitly authorized Docker container.
+
+Docker isolation is a defense in depth, not a guarantee against malicious code.
+Use a dedicated disposable host for adversarial workloads.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+def check_source(source):
+    if not isinstance(source,str) or not source.strip() or len(source)>50000:
+        raise ValueError("candidate must be 1..50000 characters")
+    tree=ast.parse(source)
+    if sum(1 for _ in ast.walk(tree))>12000:
+        raise ValueError("AST budget exceeded")
+    # Syntax validation only; an AST filter is not a sandbox.
+    return hashlib.sha256(source.encode()).hexdigest()
+
+def docker_args(image,source,timeout):
+    if not re.fullmatch(r"[a-zA-Z0-9./_:-]+@sha256:[a-f0-9]{64}",image):
+        raise ValueError("pin a trusted local image by digest")
+    if type(timeout) is not int or not 1<=timeout<=300:
+        raise ValueError("timeout 1..300")
+    if not shutil.which("docker"):
+        raise RuntimeError("Docker unavailable; no host execution fallback")
+    path=Path(source).resolve()
+    if not path.is_file() or "," in str(path):
+        raise ValueError("invalid candidate path")
+    return ["docker","run","--rm","--pull=never","--network=none","--read-only",
+            "--cap-drop=ALL","--security-opt=no-new-privileges","--pids-limit=64",
+            "--memory=512m","--memory-swap=512m","--cpus=1","--user=65534:65534",
+            "--tmpfs","/tmp:rw,noexec,nosuid,size=32m",
+            "--mount",f"type=bind,source={path},target=/candidate.py,readonly",
+            "--entrypoint","python",image,"-I","-B","/candidate.py"]
+
+def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False):
+    if not execute:
+        raise ValueError("explicit model and container execution authorization required")
+    if type(attempts) is not int or not 1<=attempts<=5:
+        raise ValueError("attempt limit 1..5")
+    out=Path(out);out.mkdir(parents=True,exist_ok=False)
+    feedback=""
+    records=[]
+    for i in range(attempts):
+        work=out/f"attempt-{i:02d}";work.mkdir()
+        request={"task":task,"feedback":feedback,"contract":"Return only Python source. Read JSON from stdin; print JSON to stdout. No external resources."}
+        (work/"request.json").write_text(json.dumps(request))
+        source=call("Generate or repair a self-contained experiment candidate. Do not assume successful results.",json.dumps(request))
+        row={"attempt":i,"status":"FAILED"}
+        records.append(row)
+        try:
+            row["source_sha256"]=check_source(source)
+            p=work/"candidate.py";p.write_text(source);p.chmod(0o644)
+            argv=docker_args(image,p,timeout)
+            # Named container enables cleanup if the Docker client times out.
+            name="simpltx-"+hashlib.sha256(str(work.resolve()).encode()).hexdigest()[:24]
+            argv[2:2]=["--name",name,"-i"]
+            try:
+                with (work/"stdout.log").open("wb") as stdout,(work/"stderr.log").open("wb") as stderr:
+                    result=subprocess.run(argv,input=b'{}\n',stdout=stdout,stderr=stderr,timeout=timeout,check=False)
+                if result.returncode:raise ValueError("candidate exit "+str(result.returncode))
+                if (work/"stdout.log").stat().st_size>1000000:raise ValueError("oversized result")
+                answer=json.loads((work/"stdout.log").read_text())
+                if not isinstance(answer,dict):raise ValueError("expected JSON object")
+                row["status"]="EXECUTED"
+            finally:
+                subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,check=False)
+        except (OSError,ValueError,SyntaxError,RuntimeError,subprocess.SubprocessError) as exc:
+            feedback=str(exc)[:2000]
+            row["error"]=feedback
+        (out/"manifest.json").write_text(json.dumps({"attempts":records,"scope":"execution only; model output is not trusted scientific evidence"},indent=2))
+        if row["status"]=="EXECUTED":break
+    return records
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("config",type=Path);p.add_argument("output",type=Path);p.add_argument("--allow-execution",action="store_true")
+    a=p.parse_args()
+    if not a.allow_execution:p.error("explicit authorization required")
+    c=json.loads(a.config.read_text())
+    argv=c["model_command"]
+    if not isinstance(argv,list) or not argv or any(not isinstance(x,str) or not x for x in argv):p.error("trusted model argv required")
+    def call(system,user):
+        result=subprocess.run(argv,input=json.dumps({"system":system,"user":user}),text=True,capture_output=True,timeout=120)
+        if result.returncode:raise RuntimeError("model call failed")
+        return result.stdout
+    print(json.dumps(generate_and_test(call,c["task"],c["image"],a.output,c.get("attempts",3),c.get("timeout",30),True),indent=2))
+if __name__=="__main__":main()
