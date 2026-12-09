@@ -87,3 +87,5 @@ For bounded adaptive parameter studies, use scripts/adaptive_study.py with a tru
 Use scripts/discovery.py to explore bounded coefficient families and verify each candidate. Report the family, tested coefficients and unresolved cases; never infer scientific novelty from certification.
 
 For model-driven algorithm revisions use scripts/algorithm_loop.py and references/algorithm-loop.md only with an authorized isolated evaluator. Use scripts/arbitration.py for evidence-linked reviewer disagreement; preserve unresolved decisions.
+
+Use scripts/hypothesis_loop.py for authorized model-driven polynomial conjecture revision. Use scripts/submission_bundle.py for an already compiled, manually reviewed paper package; never submit automatically.

@@ -41,6 +41,10 @@ Run `python examples/adaptive-demo.py` for a deterministic synthetic example of 
 
 `python scripts/research_cli.py algorithm --help` exposes a bounded source-revision loop with independent evaluator scores and one-shot confirmation. See [execution contract](references/algorithm-loop.md). The evaluator must provide isolation; no real GPU or provider results are bundled.
 
+## Hypothesis verification and submission packages
+
+Use `python scripts/research_cli.py hypothesis --help` to propose polynomial conjectures with verified feedback. Use `python scripts/research_cli.py submission --help` to assemble an existing compiled paper into a hashed ZIP. The optional pypdf dependency supplies page counts. Neither command certifies venue compliance or scientific novelty.
+
 ## Components
 
 | Component | Reference |
