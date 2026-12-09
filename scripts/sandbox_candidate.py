@@ -39,7 +39,7 @@ def docker_args(image,source,timeout):
             "--mount",f"type=bind,source={path},target=/candidate.py,readonly",
             "--entrypoint","python",image,"-I","-B","/candidate.py"]
 
-def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False,metric_names=None):
+def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False,metric_names=None,before_execute=None):
     if not execute:
         raise ValueError("explicit model and container execution authorization required")
     if type(attempts) is not int or not 1<=attempts<=5:
@@ -62,6 +62,7 @@ def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False,me
             row["source_sha256"]=check_source(source)
             p=work/"candidate.py";p.write_text(source);p.chmod(0o644)
             argv=docker_args(image,p,timeout)
+            if before_execute is not None: before_execute()
             # Named container enables cleanup if the Docker client times out.
             name="simpltx-"+hashlib.sha256(str(work.resolve()).encode()).hexdigest()[:24]
             argv[2:2]=["--name",name,"-i"]
