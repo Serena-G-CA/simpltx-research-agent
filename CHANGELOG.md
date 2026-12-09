@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.0
+- Version 0.19.0 adds exact finite rational counterexample search, validation-only decision recommendations, private evidence-fingerprinted cross-project memory, and a PaperFig-to-TeX build pipeline. See [scientific execution guide](references/scientific-v019.md). Live provider comparisons and real publication toolchain validation remain outstanding.
+- Theory context includes reasoning obligations; optional validation decisions are passed to drafting.
+- Added four regression cases, including a mocked publication toolchain.
+
 ## 0.18.0
 - Use `python -m scripts.evaluation_engine` for explicitly authorized private three-condition execution, `python -m scripts.publication_bridge` for PaperFig rendering and operator-supplied venue templates, and provider_http usage ledger options for reported token accounting. These are separate executable components; live model/Docker experiments and venue compliance are not established.
 - Added structured bounded stderr diagnostics for candidate repair and regression fixtures.
