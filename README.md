@@ -54,6 +54,12 @@ python scripts/paper_tasks.py verify
 | [Formal math](scripts/formal_math.py) | Optional SymPy identities and trusted Lean compiler invocation |
 | [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
+## Execution and evaluation engine (0.18.0)
+
+Use `python -m scripts.evaluation_engine` for explicitly authorized private three-condition execution, `python -m scripts.publication_bridge` for PaperFig rendering and operator-supplied venue templates, and provider_http usage ledger options for reported token accounting. These are separate executable components; live model/Docker experiments and venue compliance are not established.
+
+See [execution guide](references/execution-v018.md).
+
 ## Evaluation
 
 The repository includes [numerical reference tasks](benchmark/), [file-level revision exercises](evals/paper_tasks/) and a [protocol for comparing paper revisions](evals/real-paper-protocol.md). The existing tests check code and public fixtures; no cross-model paper-quality result has been established.
