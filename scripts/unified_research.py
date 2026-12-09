@@ -14,6 +14,7 @@ from .paper_build import report
 from .quality_gate import gate
 from .sandbox_candidate import generate_and_test
 from .run_budget import RunBudget
+from .scientific_loop import decide
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -81,6 +82,10 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
                 (work/"stderr.log").write_text(stderr)
                 return rc
             s = search(c["search"], inputs, w/"search", runner=evaluator)
+        if "decision_policy" in c:
+            policy=c["decision_policy"]
+            recommendation=decide(s,c["search"]["direction"],policy["min_gain"],c["search"]["trials"])
+            dump(w/"decision.json",recommendation)
         return {"ok": s["status"] == "COMPLETE", "status": s["status"]}
     def candidate_stage(w, prev):
         if candidate is None:
@@ -103,6 +108,9 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         ledger = load(prev["validation"]/"search/ledger.json")
         with (package/"simpltx-validation-ledger.json").open("x") as f:
             json.dump(ledger, f)
+        if (prev["validation"]/"decision.json").is_file():
+            with (package/"simpltx-decision.json").open("x") as f:
+                json.dump(load(prev["validation"]/"decision.json"),f)
         with (package/"simpltx-candidate-exploratory.json").open("x") as f:
             json.dump(load(prev["candidate"]/"candidate.json"),f)
         if budget is None:
