@@ -54,6 +54,14 @@ def solve(problem, max_points=10000):
     # Exact constructive proof by matching positive monomials, assumption
     # multiples, or a supplied sum-of-squares certificate.
     cert=problem.get("certificate")
+    generated=False
+    if cert is None:
+        try:
+            from .quadratic_proof import certificate
+        except ImportError:
+            from quadratic_proof import certificate
+        cert=certificate(goal,n)
+        generated=cert is not None
     if cert is not None:
         if not isinstance(cert,list) or len(cert)>32: raise ValueError("certificate cap")
         total={}
@@ -68,7 +76,7 @@ def solve(problem, max_points=10000):
                 term=mul(term,assumptions[idx])
             total=add(total,term,weight)
         if total==goal:
-            return {"status":"PROVED","method":"exact SOS certificate","scope":"real polynomial implication with assumptions >= 0"}
+            return {"status":"PROVED","method":"automatic quadratic SOS" if generated else "exact SOS certificate","certificate":cert,"scope":"real polynomial implication with assumptions >= 0"}
     if all(c>0 and all(e%2==0 for e in p) for p,c in goal.items()):
         return {"status":"PROVED","method":"nonnegative even monomials","scope":"all real inputs"}
     for i,a in enumerate(assumptions):

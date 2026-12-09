@@ -2,6 +2,9 @@
 
 ## 1.1.0
 
+- Automatic rational quadratic SOS construction and independent certificate checking.
+- Adaptive validation selection with one-shot paired confirmation and a synthetic regression example.
+
 - Exact rational polynomial certificates and nonlinear counterexample search.
 - Unified CLI and local read-only research dashboard.
 - Authorized paper comparison execution with frozen inputs and blind output collection.

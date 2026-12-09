@@ -14,7 +14,7 @@ class ProofSearch(unittest.TestCase):
     def test_assumption(self):
         self.assertEqual(solve({"variables":["x"],"goal":[t(2,1)],"assumptions":[[t(1,1)]]})["status"],"PROVED")
     def test_unresolved(self):
-        self.assertEqual(solve({"variables":["x"],"goal":[t(1,2),t(-2,1),t(1,0)]})["status"],"UNRESOLVED")
+        self.assertEqual(solve({"variables":["x"],"goal":[t(1,4),t(-2,2),t(1,0)]})["status"],"UNRESOLVED")
     def test_negative_weight(self):
         with self.assertRaises(ValueError):
             solve({"variables":["x"],"goal":[t(1,2)],"certificate":[{"square":[t(1,1)],"weight":-1}]})

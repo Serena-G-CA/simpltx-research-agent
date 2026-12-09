@@ -81,3 +81,5 @@ Lead with the requested result, revised artifact or decisive finding. Explain wh
 Use the paper's language for manuscript text and the user's language for discussion. Keep figures informative, with legible labels and meaningful geometry. For major revisions give a short change log and material limitations. Provide actual verified links or paths, and say which checks ran. Never promise background work or claim that an unavailable artifact was created.
 
 For polynomial nonnegativity and exact counterexamples, use scripts/proof_search.py and references/proof-search.md. Never treat unresolved results as proofs.
+
+For bounded adaptive parameter studies, use scripts/adaptive_study.py with a trusted evaluator and independent confirmation units. Never tune on confirmation outcomes. Quadratic SOS certificates can be generated automatically by scripts/proof_search.py.

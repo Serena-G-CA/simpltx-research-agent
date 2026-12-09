@@ -29,6 +29,10 @@ python scripts/research_cli.py paper-run --help
 
 The paper runner collects actual provider outputs only after explicit authorization; independent grading is still required. The dashboard is a read-only local HTML report.
 
+## Adaptive studies
+
+Run `python examples/adaptive-demo.py` for a deterministic synthetic example of validation selection and one-shot paired confirmation. `python scripts/research_cli.py adaptive --help` exposes the trusted evaluator interface. Quadratic nonnegativity supports automatic exact completion of squares. Neither feature establishes general scientific discovery.
+
 ## Components
 
 | Component | Reference |

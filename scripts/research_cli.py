@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-TOOLS={"proof":"proof_search.py","reason":"reasoning_engine.py","experiment":"sandbox_candidate.py","research":"research_orchestrator.py","benchmark":"compare_models.py","paper-eval":"real_paper_eval.py","paper-run":"paper_eval_runner.py","workbench":"workbench.py","audit":"paper_audit.py","build":"paper_build.py"}
+TOOLS={"proof":"proof_search.py","adaptive":"adaptive_study.py","reason":"reasoning_engine.py","experiment":"sandbox_candidate.py","research":"research_orchestrator.py","benchmark":"compare_models.py","paper-eval":"real_paper_eval.py","paper-run":"paper_eval_runner.py","workbench":"workbench.py","audit":"paper_audit.py","build":"paper_build.py"}
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)

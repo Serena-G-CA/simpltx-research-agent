@@ -22,3 +22,5 @@ jobs:
       - run: python scripts/paper_audit.py examples/paper-audit/audit.json
       - run: python scripts/paper_tasks.py verify
       - run: python examples/synthetic-study/run.py /tmp/simpltx-demo
+
+      - run: python examples/adaptive-demo.py
