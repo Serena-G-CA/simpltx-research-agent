@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+- Added bounded validation parameter search with retained/discarded/crashed trials, evaluator and input fingerprints.
+- Added independent-call multi-model review loop, evidence-derived SVG and CSV, escaped LaTeX report and optional local PDF build.
+- Added a closed-loop wrapper connecting search, existing draft workflow, reviews and paper build; component regression fixtures. No live model or PDF build claim.
+
+
 ## 0.14.0
 - Added bounded ten-stage paper orchestration with frozen inputs, explicit command permissions, fresh attempts, resumable artifact hashes and model-call budget.
 - Added twelve public retrieval development cases and Recall@K, MRR@K and nDCG@K scoring, local citation graph and reasoning obligations.

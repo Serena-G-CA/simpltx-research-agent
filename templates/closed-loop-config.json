@@ -1,0 +1,75 @@
+{
+  "question": "Replace with a precise research question",
+  "model_id": "replace-with-exact-model-id",
+  "model_command": [
+    "python",
+    "/absolute/path/to/scripts/provider_http.py",
+    "--endpoint-env",
+    "RESEARCH_ENDPOINT",
+    "--key-env",
+    "RESEARCH_KEY",
+    "--model",
+    "replace-with-exact-model-id"
+  ],
+  "experiment_command": [
+    "python",
+    "/absolute/path/to/trusted_experiment.py"
+  ],
+  "experiment_outputs": [
+    "results.csv"
+  ],
+  "timeout": 300,
+  "max_model_calls": 9,
+  "public_search_query": "replace with public search terms",
+  "search": {
+    "argv": [
+      "python",
+      "/absolute/path/to/trusted_validation.py"
+    ],
+    "evaluator_file": "/absolute/path/to/trusted_validation.py",
+    "space": {
+      "learning_rate": [
+        0.001,
+        0.0001
+      ],
+      "width": [
+        32,
+        64
+      ]
+    },
+    "baseline": {
+      "learning_rate": 0.001,
+      "width": 32
+    },
+    "metric": "loss",
+    "direction": "min",
+    "split": "validation",
+    "trials": 4,
+    "timeout": 60,
+    "wall_seconds": 300,
+    "seed": 17
+  },
+  "reviewers": [
+    "reviewer-model-1",
+    "reviewer-model-2"
+  ],
+  "review_models": {
+    "replace-with-exact-model-id": [
+      "python",
+      "/absolute/path/to/scripts/provider_http.py",
+      "--endpoint-env",
+      "RESEARCH_ENDPOINT",
+      "--key-env",
+      "RESEARCH_KEY",
+      "--model",
+      "replace-with-exact-model-id"
+    ],
+    "reviewer-model-1": [
+      "/absolute/path/to/reviewer-bridge-1"
+    ],
+    "reviewer-model-2": [
+      "/absolute/path/to/reviewer-bridge-2"
+    ]
+  },
+  "review_rounds": 3
+}
