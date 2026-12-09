@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0
+- Use `python -m scripts.evaluation_engine` for explicitly authorized private three-condition execution, `python -m scripts.publication_bridge` for PaperFig rendering and operator-supplied venue templates, and provider_http usage ledger options for reported token accounting. These are separate executable components; live model/Docker experiments and venue compliance are not established.
+- Added structured bounded stderr diagnostics for candidate repair and regression fixtures.
+- Usage costs are estimates from supplied rates; no hard dollar cap or invoice reconciliation.
+
 ## 0.17.2
 - Optional global_budget configuration counts model, trusted experiment and Docker candidate attempts across retries and resume. Set positive integer limits, e.g. {"model":30,"experiment":20,"candidate":3}. Keep the sibling <output>.budget.json with the checkpoint. Single workflow owner only; not a token, dollar, wall-time or concurrent execution limit. Live integration remains unverified.
 - Added persistent ledger regression tests.
