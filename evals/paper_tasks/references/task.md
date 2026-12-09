@@ -1,0 +1,1 @@
+Repair the undefined equation reference and citation in main.tex, using the existing section label and bibliography entry. Preserve refs.bib and the included source file. Do not add fake references. Return revised files.

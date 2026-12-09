@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+- Removed README diagrams and condensed usage; retained SVG sources in docs.
+- Reorganized the core skill for practical single-model research, with a targeted reasoning reference.
+- Added literal LaTeX static preflight for references, includes, bibliography and graphics.
+- Added two file-level synthetic revision exercises with frozen evidence and automated grading.
+- No model comparison or TeX rendering claim.
+
 ## 0.5.0
 - Paper-first workflow, decisive objections, source revision and regression review.
 - Academic writing guide and revision notes template.
