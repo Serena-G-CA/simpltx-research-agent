@@ -1412,5 +1412,21 @@
     "dependencies": [],
     "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
     "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "bellman-policy-loss",
+    "method": "online-learning",
+    "title": "Greedy policy loss from approximate value",
+    "assumptions": "Finite discounted MDP with bounded rewards, 0<=gamma<1; pi greedy with respect to V; sup-norm error <=epsilon from optimal value.",
+    "statement": "||V* - V_pi||_inf <= 2 gamma epsilon/(1-gamma).",
+    "proof_sketch": "T_pi V=T V. Insert these equal terms into T V* - T_pi V*, use both contractions to bound the difference by 2 gamma epsilon. Then compare fixed points V*=T V*, V_pi=T_pi V_pi and absorb gamma times the value error.",
+    "counterexample": "At gamma=1 the contraction argument fails; undiscounted continuing tasks need additional conditions.",
+    "source": "http://incompleteideas.net/book/the-book-2nd.html",
+    "dependencies": [
+      "bellman-contraction",
+      "policy-evaluation"
+    ],
+    "boundary": "Bound concerns exact greedification in a finite discounted model, not arbitrary approximate or learned dynamics.",
+    "status": "authored proof sketch; source pointer, not formal verification"
   }
 ]

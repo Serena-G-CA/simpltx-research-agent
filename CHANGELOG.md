@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.12.0
-- Expanded theorem catalog to 99 scoped mathematical results with proof sketches, limitations and dependency links.
+- Expanded theorem catalog to 100 scoped mathematical results with proof sketches, limitations and dependency links.
 - Added persistent local SQLite passage indexing, content-addressed deduplication and bounded versioned arXiv PDF acquisition without redirects.
 - Added regression fixtures. No live PDF acquisition, formal proof checking or real cross-model evaluation claimed.
 
