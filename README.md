@@ -29,6 +29,10 @@ python scripts/research_cli.py paper-run --help
 
 The paper runner collects actual provider outputs only after explicit authorization; independent grading is still required. The dashboard is a read-only local HTML report.
 
+## Mathematical discovery
+
+Run `python scripts/research_cli.py discover examples/discovery.json` to enumerate a rational coefficient family and produce exact proofs or counterexamples. Discovery is restricted to the supplied family and does not certify novelty.
+
 ## Adaptive studies
 
 Run `python examples/adaptive-demo.py` for a deterministic synthetic example of validation selection and one-shot paired confirmation. `python scripts/research_cli.py adaptive --help` exposes the trusted evaluator interface. Quadratic nonnegativity supports automatic exact completion of squares. Neither feature establishes general scientific discovery.

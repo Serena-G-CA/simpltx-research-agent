@@ -83,3 +83,5 @@ Use the paper's language for manuscript text and the user's language for discuss
 For polynomial nonnegativity and exact counterexamples, use scripts/proof_search.py and references/proof-search.md. Never treat unresolved results as proofs.
 
 For bounded adaptive parameter studies, use scripts/adaptive_study.py with a trusted evaluator and independent confirmation units. Never tune on confirmation outcomes. Quadratic SOS certificates can be generated automatically by scripts/proof_search.py.
+
+Use scripts/discovery.py to explore bounded coefficient families and verify each candidate. Report the family, tested coefficients and unresolved cases; never infer scientific novelty from certification.
