@@ -11,6 +11,7 @@ try:
     from .research_gap import propose
     from .hybrid_rag import retrieve
     from .literature_engine import discover
+    from .reasoning_engine import obligations
 except ImportError:
     from project import write_state
     from real_paper_eval import freeze
@@ -18,6 +19,7 @@ except ImportError:
     from research_gap import propose
     from hybrid_rag import retrieve
     from literature_engine import discover
+    from reasoning_engine import obligations
 
 STAGES=("question","literature","method","theory","protocol","experiment","analysis","draft","review","revision")
 MODEL_STAGES=set(STAGES)-{"experiment"}
@@ -125,6 +127,8 @@ def run(config_path,inputs,output,allow_model=False,allow_experiment=False,allow
                         p=output/v["result"]
                         previous[k]=p.read_text()[:40000]
                 context={"question":c["question"],"task":TASKS[stage],"previous":previous,"input_manifest":input_hashes}
+                if stage=="theory":
+                    context["reasoning_obligations"]=obligations(c["question"])
                 if stage=="literature":
                     context["knowledge"]=investigate(c["question"],budget=10000)
                     context["retrieval"]=retrieve(c["question"],limit=3)
