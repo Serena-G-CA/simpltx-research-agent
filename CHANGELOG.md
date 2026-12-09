@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.1
+- Integrated optional Docker candidate generation and repair into the checkpointed workflow with separate authorization and strict finite metric schema.
+- Preserved candidate failures and exploratory outputs, with required-candidate blocking and resume regression fixtures.
+- Live Docker/model integration and global cross-resume budgets remain unverified.
+
 ## 0.17.0
 - Added seven-stage checkpointed unified workflow with bounded named supplements, renewed review and artifact gate.
 - Added frozen input/configuration checks, explicit command-file fingerprints and mocked model integration regression.

@@ -27,3 +27,25 @@ class UnifiedTests(unittest.TestCase):
                 self.assertEqual(s.call_count,1)
                 (inp/"data").write_text("changed")
                 with self.assertRaises(ValueError): run(cfg,inp,out,True,resume=True)
+
+    def test_candidate_permission(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); inp=root/"inputs"; inp.mkdir(); (inp/"data").write_text("fixed")
+            cfg=root/"config.json"; cfg.write_text(json.dumps({"candidate":{"task":"test","metric_names":["loss"]}}))
+            with self.assertRaisesRegex(ValueError,"allow-candidate"):
+                run(cfg,inp,root/"run",True)
+            self.assertFalse((root/"run").exists())
+
+    def test_candidate_failure_and_resume(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); inp=root/"inputs"; inp.mkdir(); (inp/"data").write_text("fixed")
+            cfg=root/"config.json"; cfg.write_text(json.dumps({"candidate":{"task":"test","image":"fixture","metric_names":["loss"]},"search":{"argv":["fixture"]},"model_command":["fixture"],"experiment_command":["fixture"],"review_models":{"a":["fixture"]},"model_id":"a"}))
+            def search(c,i,o):
+                o.mkdir(); (o/"ledger.json").write_text("{}"); return {"status":"COMPLETE"}
+            with patch("scripts.unified_research.search",side_effect=search) as s, patch("scripts.unified_research.generate_and_test",return_value=[{"status":"FAILED"}]) as g:
+                for resume in (False,True):
+                    result=run(cfg,inp,root/"run",True,resume=resume,allow_candidate=True)
+                    self.assertEqual(result["status"],"BLOCKED")
+                    self.assertEqual(result["stages"]["candidate"]["status"],"FAILED")
+                self.assertEqual(s.call_count,1)
+                self.assertEqual(g.call_count,2)

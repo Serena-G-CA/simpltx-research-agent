@@ -16,7 +16,7 @@ The core workflow requires no additional model API. External model calls are opt
 
 ## Automated paper workflow
 
-The [unified workflow](references/unified-research.md) connects validation, drafting, review, preauthorized supplementary experiments, renewed review, paper build and artifact checks with checkpointed resume. Start with the private closed-loop configuration. Offline fixtures are not live-model scientific validation.
+The [unified workflow](references/unified-research.md) connects validation, optional Docker candidate execution, drafting, review, preauthorized supplementary experiments, renewed review, paper build and artifact checks with checkpointed resume. Start with the private closed-loop configuration. Offline fixtures are not live-model scientific validation.
 
 The [paper agent](references/paper-agent.md) provides a bounded, resumable ten-stage workflow from research question to revised Markdown draft, with explicitly configured model and experiment commands. It does not certify scientific validity or submission readiness.
 

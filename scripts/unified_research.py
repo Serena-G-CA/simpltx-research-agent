@@ -12,6 +12,7 @@ from .review_loop import review_loop
 from .supplements import run as supplements
 from .paper_build import report
 from .quality_gate import gate
+from .sandbox_candidate import generate_and_test
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -19,13 +20,21 @@ def dump(path, obj):
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
-def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False):
+def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False, allow_candidate=False):
     if not allow:
         raise ValueError("explicit authorization required for trusted commands and model transmission")
     config, inputs, out = (Path(p).resolve() for p in (config, inputs, out))
     if out == inputs or out.is_relative_to(inputs) or inputs.is_relative_to(out) or config.is_relative_to(out):
         raise ValueError("disjoint inputs, configuration and output required")
     c = load(config)
+    candidate = c.get("candidate")
+    if candidate is not None:
+        if not allow_candidate:
+            raise ValueError("candidate execution requires --allow-candidate")
+        if not isinstance(candidate,dict) or not isinstance(candidate.get("task"),str) or not candidate["task"].strip():
+            raise ValueError("candidate requires operator-defined task")
+        if not isinstance(candidate.get("metric_names"),list) or not candidate["metric_names"]:
+            raise ValueError("candidate requires explicit metric schema")
     frozen = freeze(inputs)
     # Pin configured command files where they are explicit absolute paths.
     commands = [c["search"]["argv"], c["model_command"], c["experiment_command"]]
@@ -37,7 +46,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             p = Path(arg)
             if p.is_absolute() and p.is_file():
                 command_hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
-    identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf], sort_keys=True).encode()).hexdigest()
+    identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf, allow_candidate], sort_keys=True).encode()).hexdigest()
     def check_inputs():
         if freeze(inputs) != frozen or load(config) != c:
             raise ValueError("research inputs or configuration changed")
@@ -54,12 +63,29 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
     def validation(w, prev):
         s = search(c["search"], inputs, w/"search")
         return {"ok": s["status"] == "COMPLETE", "status": s["status"]}
+    def candidate_stage(w, prev):
+        if candidate is None:
+            dump(w/"candidate.json",{"status":"DISABLED"})
+            return {"ok":True}
+        rows=generate_and_test(lambda system,user: call(c["model_id"],system,user,w),
+            candidate["task"],candidate["image"],w/"execution",candidate.get("attempts",3),
+            candidate.get("timeout",30),True,metric_names=candidate["metric_names"])
+        successful=[x for x in rows if x["status"]=="EXECUTED"]
+        payload={"status":"EXECUTED" if successful else "FAILED","attempts":rows,
+                 "scope":"untrusted exploratory generated-code output; not scientific evidence"}
+        if successful:
+            row=successful[-1]
+            payload["output"]=load(w/"execution"/("attempt-%02d"%row["attempt"])/"stdout.log")
+        dump(w/"candidate.json",payload)
+        return {"ok":bool(successful) or not candidate.get("required",True)}
     def draft(w, prev):
         package = w/"package"
         shutil.copytree(inputs, package)
         ledger = load(prev["validation"]/"search/ledger.json")
         with (package/"simpltx-validation-ledger.json").open("x") as f:
             json.dump(ledger, f)
+        with (package/"simpltx-candidate-exploratory.json").open("x") as f:
+            json.dump(load(prev["candidate"]/"candidate.json"),f)
         state = draft_run(config, package, w/"draft", True, True, network)
         if state["status"] != "DRAFT_READY":
             return {"ok": False}
@@ -75,7 +101,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         return stdout
     def review(w, prev):
         ledger = load(prev["validation"]/"search/ledger.json")
-        evidence = json.dumps(ledger)
+        evidence = json.dumps({"validation":ledger,"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
         source = (prev["draft"]/"draft.md").read_text()
         result, revised = review_loop(source, evidence, c["model_id"], c["reviewers"],
             lambda l,s,u: call(l,s,u,w), w/"review", c.get("review_rounds",3))
@@ -91,7 +117,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         rows = load(prev["supplement"]/"jobs/supplements.json")
         observed = [x for x in rows if x["status"] == "OBSERVED"]
         if observed:
-            evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows})
+            evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows,"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
             source = call(c["model_id"], "Revise using observed outputs only; preserve limitations and unresolved objections.", json.dumps({"draft":source,"evidence":evidence,"review":previous}), w)
             result, source = review_loop(source,evidence,c["model_id"],c["reviewers"],lambda l,s,u:call(l,s,u,w),w/"recheck",c.get("review_rounds",3))
         else:
@@ -108,7 +134,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         dump(w/"gate.json",result)
         # Completion of orchestration is distinct from passing the scientific artifact gate.
         return {"ok":True,"gate":result["status"]}
-    stages={n:guarded(f) for n,f in [("validation",validation),("draft",draft),("review",review),("supplement",supplement),("confirm",confirm),("build",build),("verify",verify)]}
+    stages={n:guarded(f) for n,f in [("validation",validation),("candidate",candidate_stage),("draft",draft),("review",review),("supplement",supplement),("confirm",confirm),("build",build),("verify",verify)]}
     state=checkpoint(out,identity,stages,resume)
     if state["status"] == "COMPLETE":
         state["artifact_gate"]=load(out/state["stages"]["verify"]["directory"]/"gate.json")
@@ -117,9 +143,9 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("config","inputs","output"): p.add_argument(name)
-    for name in ("allow-execution","allow-network","compile-pdf","resume"): p.add_argument("--"+name,action="store_true")
+    for name in ("allow-execution","allow-network","compile-pdf","resume","allow-candidate"): p.add_argument("--"+name,action="store_true")
     a=p.parse_args()
-    result=run(a.config,a.inputs,a.output,a.allow_execution,a.allow_network,a.compile_pdf,a.resume)
+    result=run(a.config,a.inputs,a.output,a.allow_execution,a.allow_network,a.compile_pdf,a.resume,a.allow_candidate)
     print(json.dumps(result,indent=2))
     return 0 if result["status"]=="COMPLETE" and result["artifact_gate"]["status"]=="ARTIFACT_CHECK_PASS" else 1
 

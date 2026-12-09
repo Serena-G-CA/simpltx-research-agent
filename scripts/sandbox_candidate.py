@@ -10,6 +10,7 @@ import json
 import re
 import shutil
 import subprocess
+import math
 from pathlib import Path
 
 def check_source(source):
@@ -38,11 +39,13 @@ def docker_args(image,source,timeout):
             "--mount",f"type=bind,source={path},target=/candidate.py,readonly",
             "--entrypoint","python",image,"-I","-B","/candidate.py"]
 
-def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False):
+def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False,metric_names=None):
     if not execute:
         raise ValueError("explicit model and container execution authorization required")
     if type(attempts) is not int or not 1<=attempts<=5:
         raise ValueError("attempt limit 1..5")
+    if metric_names is not None and (not isinstance(metric_names,list) or not metric_names or len(set(metric_names))!=len(metric_names) or any(not isinstance(k,str) or not k for k in metric_names)):
+        raise ValueError("unique metric names required")
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     feedback=""
     records=[]
@@ -50,10 +53,12 @@ def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False):
         work=out/f"attempt-{i:02d}";work.mkdir()
         request={"task":task,"feedback":feedback,"contract":"Return only Python source. Read JSON from stdin; print JSON to stdout. No external resources."}
         (work/"request.json").write_text(json.dumps(request))
-        source=call("Generate or repair a self-contained experiment candidate. Do not assume successful results.",json.dumps(request))
+        request["required_metrics"]=metric_names
+        (work/"request.json").write_text(json.dumps(request))
         row={"attempt":i,"status":"FAILED"}
         records.append(row)
         try:
+            source=call("Generate or repair a self-contained experiment candidate. Do not assume successful results.",json.dumps(request))
             row["source_sha256"]=check_source(source)
             p=work/"candidate.py";p.write_text(source);p.chmod(0o644)
             argv=docker_args(image,p,timeout)
@@ -67,7 +72,11 @@ def generate_and_test(call,task,image,out,attempts=3,timeout=30,execute=False):
                 if (work/"stdout.log").stat().st_size>1000000:raise ValueError("oversized result")
                 answer=json.loads((work/"stdout.log").read_text())
                 if not isinstance(answer,dict):raise ValueError("expected JSON object")
+                if metric_names is not None:
+                    if set(answer)!=set(metric_names) or any(type(v) not in (int,float) or not math.isfinite(v) for v in answer.values()):
+                        raise ValueError("expected exact finite numeric metric schema")
                 row["status"]="EXECUTED"
+                row["output_sha256"]=hashlib.sha256((work/"stdout.log").read_bytes()).hexdigest()
             finally:
                 subprocess.run(["docker","rm","-f",name],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,check=False)
         except (OSError,ValueError,SyntaxError,RuntimeError,subprocess.SubprocessError) as exc:
