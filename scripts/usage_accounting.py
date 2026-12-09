@@ -2,7 +2,10 @@
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
-from .project import write_state
+try:
+    from .project import write_state
+except ImportError:
+    from project import write_state
 
 def account(usage, input_rate, output_rate):
     if not isinstance(usage,dict):
