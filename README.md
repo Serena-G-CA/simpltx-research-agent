@@ -37,6 +37,10 @@ Run `python scripts/research_cli.py discover examples/discovery.json` to enumera
 
 Run `python examples/adaptive-demo.py` for a deterministic synthetic example of validation selection and one-shot paired confirmation. `python scripts/research_cli.py adaptive --help` exposes the trusted evaluator interface. Quadratic nonnegativity supports automatic exact completion of squares. Neither feature establishes general scientific discovery.
 
+## Algorithm revision
+
+`python scripts/research_cli.py algorithm --help` exposes a bounded source-revision loop with independent evaluator scores and one-shot confirmation. See [execution contract](references/algorithm-loop.md). The evaluator must provide isolation; no real GPU or provider results are bundled.
+
 ## Components
 
 | Component | Reference |
