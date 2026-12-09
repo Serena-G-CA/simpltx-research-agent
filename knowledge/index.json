@@ -13,7 +13,12 @@
       "selection",
       "统计",
       "检验",
-      "置信"
+      "置信",
+      "ols",
+      "autocorrelation",
+      "sample",
+      "regression",
+      "standard deviation"
     ]
   },
   {

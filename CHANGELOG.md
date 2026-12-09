@@ -6,6 +6,7 @@
 - Optional HTTPS chat-completions adapter; custom command interface for other providers.
 - Four real-data numerical tasks across two NIST datasets with certified reference values and a deterministic grader.
 - Regression tests for blind review, failure handling, adapter contract and independent numerical checks.
+- Randomized matched single-call model comparison runner, raw outputs and explicit failure accounting.
 - No live model comparison or claim of Claude parity.
 
 ## 0.2.0 — Research kernel preview

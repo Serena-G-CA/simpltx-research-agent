@@ -83,7 +83,7 @@ python scripts/debate.py task.txt private-config.json private-output --allow-pro
 
 See [adversarial review](references/adversarial.md) for provider integration and caveats. A command adapter can target different providers through user-supplied wrappers. The included HTTP bridge supports compatible chat-completions endpoints only; it does not include a native Anthropic adapter. Tests use local fixtures, not live models.
 
-The [real-data benchmark](benchmark/README.md) includes two NIST datasets and certified numerical reference values. Its public development cases and mock agent tests do not establish cross-model superiority. Keep a genuinely held-out benchmark for future claims.
+The [real-data benchmark](benchmark/README.md) includes two NIST datasets and certified numerical reference values. Its public development cases and mock agent tests do not establish cross-model superiority. Keep a genuinely held-out benchmark for future claims. The optional scripts/compare_models.py runner performs randomized, matched single-call base versus evidence-first knowledge-augmented comparisons; see the benchmark README for explicit provider authorization and limitations.
 
 ## Verify a run
 

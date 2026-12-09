@@ -10,3 +10,6 @@ research-work/
 private-config.json
 private-output/
 .env
+
+private-compare.json
+private-comparison/

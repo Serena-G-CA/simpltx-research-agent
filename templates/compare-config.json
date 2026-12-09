@@ -1,0 +1,16 @@
+{
+  "my-model": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  }
+}
