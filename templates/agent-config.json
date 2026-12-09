@@ -1,0 +1,24 @@
+{
+  "question": "Replace with a precise research question",
+  "model_id": "replace-with-exact-model-id",
+  "model_command": [
+    "python",
+    "/absolute/path/to/scripts/provider_http.py",
+    "--endpoint-env",
+    "RESEARCH_ENDPOINT",
+    "--key-env",
+    "RESEARCH_KEY",
+    "--model",
+    "replace-with-exact-model-id"
+  ],
+  "experiment_command": [
+    "python",
+    "/absolute/path/to/trusted_experiment.py"
+  ],
+  "experiment_outputs": [
+    "results.csv"
+  ],
+  "timeout": 300,
+  "max_model_calls": 9,
+  "public_search_query": "replace with public search terms"
+}

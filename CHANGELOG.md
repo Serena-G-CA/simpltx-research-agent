@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+- Added bounded ten-stage paper orchestration with frozen inputs, explicit command permissions, fresh attempts, resumable artifact hashes and model-call budget.
+- Added twelve public retrieval development cases and Recall@K, MRR@K and nDCG@K scoring, local citation graph and reasoning obligations.
+- Added three elementary Lean proof seeds and mocked end-to-end workflow regression tests. No live model experiment, Lean compilation, or automatic submission claimed.
+
+
 ## 0.13.0
 - Added local-only sentence-transformer embedding generation and fingerprinted reusable indexes, with stale-catalog rejection.
 - Added heuristic scientific claim extraction and exact evidence-binding audit with path containment and mandatory source hashes.

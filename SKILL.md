@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 0.13.0
+Version: 0.14.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
@@ -59,6 +59,8 @@ For source discovery, hybrid retrieval, theorem sketches, gap hypotheses, eviden
 Use scripts/literature_store.py for persistent private passage indexing and explicitly authorized, versioned arXiv PDF acquisition. Use scripts/literature_pipeline.py to build a private source-passage index from lawfully obtained local papers. Use scripts/real_paper_eval.py to freeze evaluation packages and aggregate blinded grades. Do not claim live evaluation without actual model outputs and independent grades.
 
 For stronger research checks, use scripts/semantic_index.py with an explicitly installed local embedding model, scripts/claim_review.py for candidate claims and exact evidence binding, and scripts/formal_math.py for supported symbolic identities or explicitly authorized trusted Lean source. Distinguish compiler acceptance and literal evidence location from theorem correctness and entailment.
+
+For authorized end-to-end draft automation, read references/paper-agent.md and use scripts/research_orchestrator.py. Preserve frozen inputs, bounded calls and observed experiment outputs; never execute model-generated commands or label a draft as submission-ready.
 
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 

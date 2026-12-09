@@ -14,6 +14,10 @@ For a paper revision, provide the current manuscript, source and experiment outp
 
 The core workflow requires no additional model API. External model calls are optional.
 
+## Automated paper workflow
+
+The [paper agent](references/paper-agent.md) provides a bounded, resumable ten-stage workflow from research question to revised Markdown draft, with explicitly configured model and experiment commands. It does not certify scientific validity or submission readiness.
+
 ## Working on a paper
 
 Use [paper-workflow.md](references/paper-workflow.md) for substantial revisions, [research-reasoning.md](references/research-reasoning.md) for theory and experimental reasoning, and [writing-style.md](references/writing-style.md) for prose. For long manuscripts or repeated revisions, [revision-memory.md](references/revision-memory.md) explains how to preserve source locations, file hashes and unresolved findings between sessions.

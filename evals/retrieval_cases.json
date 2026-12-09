@@ -1,0 +1,94 @@
+[
+  {
+    "id": "r1",
+    "query": "calibrate a selected candidate while controlling familywise errors",
+    "relevant": {
+      "risk-control": 3,
+      "multiplicity": 2
+    }
+  },
+  {
+    "id": "r2",
+    "query": "adaptive stopping confidence sequence",
+    "relevant": {
+      "sequential": 3
+    }
+  },
+  {
+    "id": "r3",
+    "query": "overlapping forecast windows with serial dependence",
+    "relevant": {
+      "dependence": 3,
+      "forecast-protocol": 2,
+      "forecast-comparison": 1
+    }
+  },
+  {
+    "id": "r4",
+    "query": "graph ablation for traffic forecasting",
+    "relevant": {
+      "graph": 3,
+      "ablation": 2
+    }
+  },
+  {
+    "id": "r5",
+    "query": "safe control barrier function deadlock",
+    "relevant": {
+      "cbf": 3,
+      "lyapunov": 2,
+      "optimization": 1
+    }
+  },
+  {
+    "id": "r6",
+    "query": "off-policy importance sampling support",
+    "relevant": {
+      "off-policy": 3
+    }
+  },
+  {
+    "id": "r7",
+    "query": "benchmark contamination test set reuse",
+    "relevant": {
+      "adaptive-holdout": 3,
+      "reproducibility": 1
+    }
+  },
+  {
+    "id": "r8",
+    "query": "position bias in LLM-as-a-judge",
+    "relevant": {
+      "llm-judge": 3
+    }
+  },
+  {
+    "id": "r9",
+    "query": "delayed feedback online learning regret",
+    "relevant": {
+      "online-learning": 3
+    }
+  },
+  {
+    "id": "r10",
+    "query": "分布漂移 共形预测",
+    "relevant": {
+      "shift": 3,
+      "conformal": 2
+    }
+  },
+  {
+    "id": "r11",
+    "query": "消融实验 交互效应",
+    "relevant": {
+      "ablation": 3
+    }
+  },
+  {
+    "id": "r12",
+    "query": "noninferiority equivalence test",
+    "relevant": {
+      "equivalence": 3
+    }
+  }
+]
