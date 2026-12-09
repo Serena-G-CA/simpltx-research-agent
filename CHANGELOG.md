@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+- Added twelve structured method cards across five research domains, with source pointers, assumptions, checks and failure modes.
+- Added deterministic bilingual phrase retrieval, domain filtering, bounded card selection and regression tests; preserved the original broad-card API.
+- Integrated targeted retrieval into the skill. No semantic search, live literature synchronization or measured model-quality improvement claimed.
+
+
 ## 0.7.0
 - Restored one evidence-linked diagram in the README and simplified its presentation.
 - Added explicit source-range context packs with bounded extraction and fingerprint verification.

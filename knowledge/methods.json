@@ -1,0 +1,277 @@
+[
+  {
+    "id": "risk-control",
+    "domain": "statistics",
+    "tags": [
+      "learn then test",
+      "risk control",
+      "selective risk",
+      "calibration",
+      "风险控制",
+      "选择性"
+    ],
+    "title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+    "source": {
+      "url": "https://arxiv.org/abs/2110.01052",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Risk control for a data-selected candidate requires valid tests of candidate risks and a justified multiplicity procedure.",
+    "assumptions": "Specify loss, target risk, candidate family, calibration sampling assumptions and selection rule. A fixed candidate's guarantee does not automatically transfer to a selected candidate.",
+    "check": "Freeze the candidate family before calibration; compare a valid familywise procedure with naive selection, including unsafe candidates and no-selection outcomes.",
+    "pitfall": "Do not equate marginal conformal coverage, FDR and familywise risk certification."
+  },
+  {
+    "id": "sequential",
+    "domain": "statistics",
+    "tags": [
+      "confidence sequence",
+      "optional stopping",
+      "sequential testing",
+      "anytime valid",
+      "e-process",
+      "序贯",
+      "随时有效"
+    ],
+    "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+    "source": {
+      "url": "https://arxiv.org/abs/1810.08240",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "A confidence sequence covers a parameter simultaneously over time at its stated confidence level under the construction's assumptions.",
+    "assumptions": "Identify filtration, conditional moment or boundedness assumptions and stopping rule. Time-uniform coverage is not unconditional robustness to arbitrary dependence.",
+    "check": "Simulate null trajectories with adaptive stopping; compare fixed-time intervals against a valid time-uniform boundary. Measure crossing probability and sample cost.",
+    "pitfall": "Do not repeatedly inspect ordinary fixed-time p-values and call them anytime-valid."
+  },
+  {
+    "id": "dependence",
+    "domain": "statistics",
+    "tags": [
+      "block bootstrap",
+      "serial dependence",
+      "dependent samples",
+      "mixing",
+      "overlapping windows",
+      "区块自助",
+      "时间依赖"
+    ],
+    "title": "The jackknife and the bootstrap for general stationary observations",
+    "source": {
+      "url": "https://doi.org/10.1214/aos/1176347265",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Dependence-aware resampling uses blocks rather than treating correlated observations as independent.",
+    "assumptions": "Check stationarity, dependence strength, block-length regime and independent experimental units; block resampling is not universally valid.",
+    "check": "Sweep defensible block lengths, include a paired analysis at independent series or episode level and simulate dependence misspecification.",
+    "pitfall": "Do not count overlapping windows or repeated seeds on the same fixed dataset as independent datasets."
+  },
+  {
+    "id": "causal",
+    "domain": "statistics",
+    "tags": [
+      "causal inference",
+      "confounding",
+      "treatment effect",
+      "double machine learning",
+      "cross fitting",
+      "因果推断",
+      "混杂"
+    ],
+    "title": "Orthogonal Machine Learning: Power and Limitations",
+    "source": {
+      "url": "https://proceedings.mlr.press/v80/mackey18a.html",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Orthogonal estimating equations can reduce first-order sensitivity to nuisance estimation error.",
+    "assumptions": "Specify causal identification, overlap, nuisance rates and sample splitting; orthogonality does not establish identification.",
+    "check": "Check overlap, sensitivity to confounding and nuisance estimation; use cross-fitting without leakage.",
+    "pitfall": "Prediction accuracy alone does not demonstrate causal validity."
+  },
+  {
+    "id": "forecast-protocol",
+    "domain": "forecasting",
+    "tags": [
+      "rolling origin",
+      "forecast horizon",
+      "seasonal naive",
+      "forecast evaluation",
+      "时间序列评估",
+      "滚动预测"
+    ],
+    "title": "Forecasting: Principles and Practice, time series cross-validation",
+    "source": {
+      "url": "https://otexts.com/fpp3/tscv.html",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Evaluate forecasts at origins using only information available at each origin.",
+    "assumptions": "Define forecast horizon, feature availability, training window and preprocessing fit scope.",
+    "check": "Compare seasonal naive and tuned simple baselines under identical chronological origins; report horizon-specific errors and uncertainty.",
+    "pitfall": "Do not random-split overlapping windows or fit normalization using future observations."
+  },
+  {
+    "id": "graph",
+    "domain": "forecasting",
+    "tags": [
+      "graph neural network",
+      "gnn",
+      "spatial utility",
+      "graph ablation",
+      "traffic forecasting",
+      "图神经网络",
+      "空间效用"
+    ],
+    "title": "How Powerful are Graph Neural Networks?",
+    "source": {
+      "url": "https://arxiv.org/abs/1810.00826",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Message-passing expressivity depends on aggregation and structural distinguishability; predictive utility is an empirical question.",
+    "assumptions": "Control parameter counts, tuning budget, feature access and graph construction; avoid deriving edges from test targets.",
+    "check": "Compare identity, shuffled and meaningful graphs against a capacity-matched non-graph model using paired origins.",
+    "pitfall": "An improvement over a weaker non-graph baseline does not isolate spatial utility."
+  },
+  {
+    "id": "cbf",
+    "domain": "control",
+    "tags": [
+      "control barrier function",
+      "cbf",
+      "safety filter",
+      "forward invariance",
+      "deadlock",
+      "控制屏障",
+      "安全滤波",
+      "死锁"
+    ],
+    "title": "Control Barrier Functions: Theory and Applications",
+    "source": {
+      "url": "https://arxiv.org/abs/1903.11199",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Barrier inequalities constrain admissible controls to support forward invariance under appropriate regularity and feasibility assumptions.",
+    "assumptions": "Check relative degree, input bounds, initial safe set, implementation sampling, disturbances and feasibility. Safety does not imply liveness.",
+    "check": "Log constraint slack, infeasible steps, minimum separation and task completion; stress sampling, delays and actuation uncertainty.",
+    "pitfall": "Do not infer progress, recursive feasibility or sampled-data safety from continuous-time invariance alone."
+  },
+  {
+    "id": "off-policy",
+    "domain": "control",
+    "tags": [
+      "off policy",
+      "off-policy",
+      "importance sampling",
+      "doubly robust",
+      "behavior policy",
+      "离策略",
+      "重要性采样"
+    ],
+    "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+    "source": {
+      "url": "https://arxiv.org/abs/1511.03722",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Off-policy value evaluation estimates target-policy performance using behavior-policy data; doubly robust methods combine model-based and importance-weighted terms.",
+    "assumptions": "Specify support, policy probabilities, horizon, trajectory independence and estimator assumptions.",
+    "check": "Report effective sample size and weight tails; compare estimators on known-value environments and test support violations.",
+    "pitfall": "No estimator can recover unsupported actions without additional assumptions."
+  },
+  {
+    "id": "agent-evaluation",
+    "domain": "evaluation",
+    "tags": [
+      "agentbench",
+      "long horizon",
+      "tool use",
+      "agent evaluation",
+      "trajectory",
+      "智能体评估",
+      "长时序"
+    ],
+    "title": "AgentBench: Evaluating LLMs as Agents",
+    "source": {
+      "url": "https://arxiv.org/abs/2308.03688",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Interactive agent performance depends on multi-step decisions and environment feedback, not just final text quality.",
+    "assumptions": "Freeze environments, tool permissions, budgets, success predicates and retry policy.",
+    "check": "Report task success, intervention, cost, failure modes and per-environment results; compare equal budgets and retain failures.",
+    "pitfall": "Do not treat multiple turns from a single task as independent successes."
+  },
+  {
+    "id": "optimization",
+    "domain": "theory",
+    "tags": [
+      "convex optimization",
+      "kkt",
+      "dual certificate",
+      "constraint qualification",
+      "凸优化",
+      "对偶",
+      "最优性"
+    ],
+    "title": "Convex Optimization, Boyd and Vandenberghe",
+    "source": {
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Convexity and suitable constraint qualifications determine when KKT and dual certificates establish optimality.",
+    "assumptions": "Check primal feasibility, dual feasibility, complementary slackness, stationarity and conditions for strong duality.",
+    "check": "Use small analytically solvable instances and residual checks; probe infeasible and degenerate cases.",
+    "pitfall": "A solver success flag or KKT stationarity alone does not certify global optimality in a nonconvex problem."
+  },
+  {
+    "id": "reproducibility",
+    "domain": "evaluation",
+    "tags": [
+      "reproducibility",
+      "random seed",
+      "hyperparameter search",
+      "compute budget",
+      "baseline fairness",
+      "复现",
+      "随机种子",
+      "公平对比"
+    ],
+    "title": "The Machine Learning Reproducibility Checklist",
+    "source": {
+      "url": "https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Reproducible comparisons require documented data, code, configurations, compute and uncertainty.",
+    "assumptions": "Specify the unit of replication and separate tuning from final evaluation.",
+    "check": "Archive raw outputs, failed trials, seeds, environment and exact commands; rerun key results under matched budgets.",
+    "pitfall": "A single best seed and a complete-looking table are not evidence of reproducibility."
+  },
+  {
+    "id": "adaptive-holdout",
+    "domain": "evaluation",
+    "tags": [
+      "adaptive data analysis",
+      "reusable holdout",
+      "test set reuse",
+      "benchmark contamination",
+      "测试集污染",
+      "重复调参"
+    ],
+    "title": "Generalization in Adaptive Data Analysis and Holdout Reuse",
+    "source": {
+      "url": "https://arxiv.org/abs/1506.02629",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Repeated data-dependent use of a holdout can compromise its generalization role.",
+    "assumptions": "Track information revealed by every evaluation and distinguish exploratory, validation and confirmatory splits.",
+    "check": "Freeze a final holdout; compare development gains to untouched confirmatory results and log prior accesses.",
+    "pitfall": "Renaming a repeatedly inspected test set does not restore independence."
+  }
+]
