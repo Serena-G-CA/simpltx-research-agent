@@ -39,6 +39,9 @@ python scripts/paper_tasks.py verify
 | [Literature pipeline](scripts/literature_pipeline.py) | Optional metadata discovery, local PDF/text extraction and source-linked passage indexing |
 | [Paper evaluation](scripts/real_paper_eval.py) | Freeze private paper packages, plan blinded comparisons and aggregate grades |
 | [Persistent literature store](scripts/literature_store.py) | Local SQLite passage index and opt-in versioned arXiv PDF acquisition |
+| [Semantic index](scripts/semantic_index.py) | Local model embeddings, fingerprinted reusable method index |
+| [Claim review](scripts/claim_review.py) | Candidate scientific claims and frozen-source evidence bindings |
+| [Formal math](scripts/formal_math.py) | Optional SymPy identities and trusted Lean compiler invocation |
 | [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
 ## Evaluation

@@ -17,3 +17,8 @@ private-comparison/
 context.json
 private-context*.json
 private-issues*.json
+
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+private-vectors*.json

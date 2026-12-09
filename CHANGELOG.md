@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0
+- Added local-only sentence-transformer embedding generation and fingerprinted reusable indexes, with stale-catalog rejection.
+- Added heuristic scientific claim extraction and exact evidence-binding audit with path containment and mandatory source hashes.
+- Added optional SymPy polynomial identity checks and explicitly authorized Lean compiler adapter. No formal certification or live embedding benchmark claimed.
+- Fixed deterministic BM25 term ordering and tag concatenation; added private index ignore patterns and regression tests.
+
+
 ## 0.12.0
 - Expanded theorem catalog to 100 scoped mathematical results with proof sketches, limitations and dependency links.
 - Added persistent local SQLite passage indexing, content-addressed deduplication and bounded versioned arXiv PDF acquisition without redirects.

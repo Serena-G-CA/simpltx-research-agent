@@ -33,3 +33,18 @@ python scripts/literature_store.py arxiv private.sqlite 2107.07511v1 paper-v1.pd
 ```
 
 Use a private directory outside the repository. The arXiv command accepts only explicit versioned IDs and uses a fixed HTTPS origin, no redirects, a 25 MB cap and exclusive output creation. Respect access and redistribution terms; PDF extraction requires pdftotext. Indexing retains extracted text and exact source/text hashes, with BM25 over at most 50,000 passages. It does not authenticate entailment. Live acquisition is not covered by offline fixtures.
+
+## Research quality checks
+
+Install optional dependencies in your own environment (SymPy or sentence-transformers). Use a trusted local model snapshot, not a remote model name. The index builder fingerprints every model file and the catalog; it refuses stale indexes. Keep the model and index private.
+
+```sh
+python scripts/semantic_index.py /local/model private-vectors.json
+python scripts/semantic_index.py /local/model private-vectors.json --query 'selective risk control'
+python scripts/claim_review.py extract manuscript.tex
+python scripts/claim_review.py audit /private/project private-ledger.json
+python scripts/formal_math.py sympy check.json
+python scripts/formal_math.py lean trusted.lean --allow-execution
+```
+
+Claim ledger: array of {claim_id, claim, evidence:[{path,sha256,quote}]}. Claim extraction is heuristic; audit confirms literal location and version, not scientific entailment. SymPy check JSON: variables (array), left and right (arrays of {powers,coefficient}); coefficients are integers or rational strings. Lean runs only trusted source with explicit authorization; inspect axioms, sorry, imports and correspondence before calling a theorem verified. The core tests do not require optional dependencies; missing tools are not successful checks. No real model comparison has yet been executed.

@@ -16,7 +16,7 @@ def tokens(s):
 def bm25(query,docs):
     counts={k:collections.Counter(tokens(v)) for k,v in docs.items()}
     avg=sum(map(lambda c:sum(c.values()),counts.values()))/max(1,len(counts))
-    terms=set(tokens(query))
+    terms=sorted(set(tokens(query)))
     out={}
     for t in terms:
         df=sum(t in c for c in counts.values())
@@ -47,7 +47,7 @@ def retrieve(query,embedding=None,limit=5,root=ROOT):
     if not query.strip() or type(limit) is not int or not 1<=limit<=12:
         raise ValueError("nonempty query; limit 1..12")
     cards={c["id"]:c for c in load_cards(root)}
-    docs={k:" ".join([c["title"]," ".join(c["tags"])*2,c["claim"],c["assumptions"],c["check"],c["pitfall"]]) for k,c in cards.items()}
+    docs={k:" ".join([c["title"]," ".join(c["tags"]+c["tags"]),c["claim"],c["assumptions"],c["check"],c["pitfall"]]) for k,c in cards.items()}
     lex=bm25(query,docs)
     sem=[]
     if embedding is not None:
