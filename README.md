@@ -2,7 +2,7 @@
 
 **Evidence first. Research that survives scrutiny.**
 
-Version 0.3.0 — research lab preview.
+Version 0.4.0 — auditable research lab.
 
 A portable agent skill for rigorous ML, statistics, AI and robotics research. It turns a model with available research tools into a structured collaborator: investigate, derive, implement, test, challenge, revise and deliver. No proprietary model or API key is required by the skill itself.
 
@@ -25,15 +25,9 @@ Example prompts:
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Task and artifacts] --> B[Route and plan]
-    B --> C[Evidence ledger]
-    C --> D[Research or execution]
-    D --> E[Adversarial audit]
-    E -->|Fix or narrow| D
-    E -->|Supported| F[Verified deliverables]
-```
+![Research architecture: design, execution, verification and persistent state](docs/figures/architecture.svg)
+
+*Figure 1. Research architecture. Editable [SVG source](docs/figures/architecture.svg) and [figure design system](docs/figures/STYLE.md).*
 
 | Component | Role |
 |---|---|
@@ -43,6 +37,11 @@ flowchart LR
 | scripts/audit.py | Deterministic structural and evidence-artifact checks |
 | scripts/project.py | Persistent task DAG, status transitions and evidence verification |
 | scripts/record_run.py | Explicit local command execution and process log capture |
+| knowledge/ | Curated domain cards and retrieval |
+| scripts/debate.py | Five-call review with blind solver |
+| scripts/verify_math.py | Exact rational calculations |
+| scripts/verify_debate.py | Transcript and role visibility audit |
+| benchmark/ | Public real-data tasks and matched provider evaluation |
 | evals/ | Fixed synthetic test cases and scoring rubric |
 | tests/ | Automated regression tests for audit tooling |
 
@@ -84,6 +83,20 @@ python scripts/debate.py task.txt private-config.json private-output --allow-pro
 See [adversarial review](references/adversarial.md) for provider integration and caveats. A command adapter can target different providers through user-supplied wrappers. The included HTTP bridge supports compatible chat-completions endpoints only; it does not include a native Anthropic adapter. Tests use local fixtures, not live models.
 
 The [real-data benchmark](benchmark/README.md) includes two NIST datasets and certified numerical reference values. Its public development cases and mock agent tests do not establish cross-model superiority. Keep a genuinely held-out benchmark for future claims. The optional scripts/compare_models.py runner performs randomized, matched single-call base versus evidence-first knowledge-augmented comparisons; see the benchmark README for explicit provider authorization and limitations.
+
+![Independent adversarial review: separate candidate and blind solver, critic, revision, judge](docs/figures/adversarial-review.svg)
+
+*Figure 2. Five-call adversarial review. The two initial solvers do not see each other's outputs.*
+
+## Independent verification
+
+```bash
+python scripts/verify_math.py templates/math-checks.json
+python scripts/verify_debate.py private-output
+python scripts/paired_report.py private-comparison/results.json
+```
+
+Exact rational checks cover polynomial products, BH/Holm rejection sets and conformal quantile ranks. Transcript validation checks recorded input/output hashes and blind-role visibility for new v0.4 runs. The paired report summarizes wins, losses and ties by dataset family. None of these verifies an arbitrary theorem, authenticates provider identity, or proves superiority over another model.
 
 ## Verify a run
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — Auditable research lab
+- Replaced Mermaid architecture with two editable, consistent academic SVG figures and visual design guide.
+- Exact rational verification of univariate polynomial products, BH/Holm rejection sets and split-conformal rank.
+- Preserved full role requests and frozen input in private review directories, added transcript integrity and blind visibility checks.
+- Added paired model comparison report with dataset-family macro differences and explicit incomplete-pair rejection.
+- Added regression tests and CI math verification. No live provider benchmark claimed.
+
 ## 0.3.0 — Research lab preview
 - Five source-oriented domain knowledge cards and deterministic retrieval.
 - Five-call adversarial review pipeline with explicit provider authorization and separate blind analysis.

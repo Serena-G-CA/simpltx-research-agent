@@ -1,0 +1,55 @@
+[
+  {
+    "kind": "polynomial_product",
+    "factors": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "expected": [
+      1,
+      0,
+      -1
+    ]
+  },
+  {
+    "kind": "BH",
+    "pvalues": [
+      "0.01",
+      "0.04",
+      "0.03",
+      "0.20"
+    ],
+    "alpha": "0.05",
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "Holm",
+    "pvalues": [
+      "0.01",
+      "0.04",
+      "0.03",
+      "0.20"
+    ],
+    "alpha": "0.05",
+    "expected": [
+      0
+    ]
+  },
+  {
+    "kind": "conformal_rank",
+    "n": 9,
+    "alpha": "0.05",
+    "expected": {
+      "rank": 10,
+      "infinite_threshold": true
+    }
+  }
+]

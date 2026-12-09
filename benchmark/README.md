@@ -19,3 +19,5 @@ Copy templates/compare-config.json to a private config. Set exact provider model
     python scripts/compare_models.py private-compare.json private-comparison --trials 1 --allow-provider-calls
 
 Each provider gets the same four data tasks under two single-call conditions (base vs curated evidence-first prompt plus relevant knowledge card), randomized order, identical provider configuration and trial count. Eight calls per provider per trial. All failures remain in denominators; raw responses and input/output hashes are retained. This measures a limited single-call skill treatment, not the entire multi-agent pipeline or full installed skill. Match provider token limits and tool permissions; record external provider token usage and costs separately. No hidden holdout or confidence interval is claimed. Multi-agent compute-matched comparisons are future work.
+
+For a completed comparison, run `python scripts/paired_report.py private-comparison/results.json` to report skill wins/losses, both-pass and both-fail outcomes by dataset family. The family macro delta is descriptive only; two datasets cannot support a robust cross-domain superiority claim.

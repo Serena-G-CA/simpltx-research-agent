@@ -5,7 +5,7 @@ description: Evidence-first research workflow for ML, statistics, robotics and A
 
 # SIMPLTX Research Agent
 
-Version: 0.3.0
+Version: 0.4.0
 
 ## Operating contract
 
@@ -37,6 +37,10 @@ For mixed tasks, combine modes in dependency order: inspect → literature/theor
 For domain-sensitive work, retrieve relevant curated notes using scripts/knowledge.py if available; otherwise read knowledge/index.json and the matching card. Use the source links to verify exact assumptions and current literature. These cards do not establish novelty or venue compliance.
 
 For high-stakes claims, read references/adversarial.md. With authorized provider access, use separate author, blind solver, critic, revision and judge invocations. If unavailable, perform an explicit single-model critique and label the limitation. Never imply independence merely because several role headings are present. Use deterministic checks for numerical claims and actual proofs for theorem validity.
+
+## Independent verification
+
+For relevant mathematical calculations read references/math-verification.md and run scripts/verify_math.py on explicit supported claims; never equate a numerical check with a general proof. For a completed v0.4 review run, use scripts/verify_debate.py to verify the recorded role inputs and outputs. This tests transcript integrity and recorded visibility, not provider authenticity. For comparisons, use paired outcomes by dataset family rather than treating every prompt or seed as an independent scientific replicate.
 
 ## Persistent project mode
 
