@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0
+- Added seven-stage checkpointed unified workflow with bounded named supplements, renewed review and artifact gate.
+- Added frozen input/configuration checks, explicit command-file fingerprints and mocked model integration regression.
+- Docker candidate integration and live-model scientific benchmarking remain outstanding.
+
 ## 0.16.0
 - Added optional digest-pinned Docker candidate generation/repair execution, checkpointed stage functions, artifact quality gate and named supplementary experiment execution.
 - Added a deterministic synthetic validation/test experiment and evidence-linked report; CI executes it.

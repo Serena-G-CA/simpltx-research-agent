@@ -1,0 +1,127 @@
+"""Resumable research workflow with explicit execution authorization and bounded review."""
+import argparse
+import hashlib
+import json
+import shutil
+from pathlib import Path
+from .checkpoint_workflow import run as checkpoint
+from .real_paper_eval import freeze
+from .experiment_search import run as search
+from .research_orchestrator import run as draft_run, command
+from .review_loop import review_loop
+from .supplements import run as supplements
+from .paper_build import report
+from .quality_gate import gate
+
+def dump(path, obj):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False):
+    if not allow:
+        raise ValueError("explicit authorization required for trusted commands and model transmission")
+    config, inputs, out = (Path(p).resolve() for p in (config, inputs, out))
+    if out == inputs or out.is_relative_to(inputs) or inputs.is_relative_to(out) or config.is_relative_to(out):
+        raise ValueError("disjoint inputs, configuration and output required")
+    c = load(config)
+    frozen = freeze(inputs)
+    # Pin configured command files where they are explicit absolute paths.
+    commands = [c["search"]["argv"], c["model_command"], c["experiment_command"]]
+    commands += list(c["review_models"].values())
+    commands += [v["argv"] for v in c.get("supplement_registry", {}).values()]
+    command_hashes = {}
+    for argv in commands:
+        for arg in argv:
+            p = Path(arg)
+            if p.is_absolute() and p.is_file():
+                command_hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
+    identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf], sort_keys=True).encode()).hexdigest()
+    def check_inputs():
+        if freeze(inputs) != frozen or load(config) != c:
+            raise ValueError("research inputs or configuration changed")
+        for p, h in command_hashes.items():
+            if hashlib.sha256(Path(p).read_bytes()).hexdigest() != h:
+                raise ValueError("configured command file changed")
+    def guarded(fn):
+        def wrapped(work, previous):
+            check_inputs()
+            result = fn(work, previous)
+            check_inputs()
+            return result
+        return wrapped
+    def validation(w, prev):
+        s = search(c["search"], inputs, w/"search")
+        return {"ok": s["status"] == "COMPLETE", "status": s["status"]}
+    def draft(w, prev):
+        package = w/"package"
+        shutil.copytree(inputs, package)
+        ledger = load(prev["validation"]/"search/ledger.json")
+        with (package/"simpltx-validation-ledger.json").open("x") as f:
+            json.dump(ledger, f)
+        state = draft_run(config, package, w/"draft", True, True, network)
+        if state["status"] != "DRAFT_READY":
+            return {"ok": False}
+        source = (w/"draft"/state["draft"]).resolve()
+        if not source.is_relative_to(w/"draft"):
+            raise ValueError("invalid draft path")
+        shutil.copyfile(source, w/"draft.md")
+        return {"ok": True}
+    def call(label, system, user, work):
+        rc, stdout, _ = command(c["review_models"][label], work, json.dumps({"system":system,"user":user}), c["timeout"])
+        if rc or not stdout.strip():
+            raise RuntimeError("model call failed")
+        return stdout
+    def review(w, prev):
+        ledger = load(prev["validation"]/"search/ledger.json")
+        evidence = json.dumps(ledger)
+        source = (prev["draft"]/"draft.md").read_text()
+        result, revised = review_loop(source, evidence, c["model_id"], c["reviewers"],
+            lambda l,s,u: call(l,s,u,w), w/"review", c.get("review_rounds",3))
+        return {"ok": True, "status": result["status"]}
+    def supplement(w, prev):
+        review_data = load(prev["review"]/"review/review.json")
+        requests = review_data["rounds"][-1]["reviews"] if review_data["status"] == "UNRESOLVED" else []
+        rows = supplements(requests, c.get("supplement_registry",{}), w/"jobs", c.get("max_supplements",3), True)
+        return {"ok": True, "observed": sum(x["status"] == "OBSERVED" for x in rows)}
+    def confirm(w, prev):
+        previous = load(prev["review"]/"review/review.json")
+        source = (prev["review"]/"review/revised.md").read_text()
+        rows = load(prev["supplement"]/"jobs/supplements.json")
+        observed = [x for x in rows if x["status"] == "OBSERVED"]
+        if observed:
+            evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows})
+            source = call(c["model_id"], "Revise using observed outputs only; preserve limitations and unresolved objections.", json.dumps({"draft":source,"evidence":evidence,"review":previous}), w)
+            result, source = review_loop(source,evidence,c["model_id"],c["reviewers"],lambda l,s,u:call(l,s,u,w),w/"recheck",c.get("review_rounds",3))
+        else:
+            result = previous
+        dump(w/"review.json",result)
+        (w/"revised.md").write_text(source)
+        return {"ok":True}
+    def build(w, prev):
+        ledger=load(prev["validation"]/"search/ledger.json")
+        result=report((prev["confirm"]/"revised.md").read_text(),ledger,w/"paper",pdf)
+        return {"ok":True,"status":result["status"]}
+    def verify(w, prev):
+        result=gate(prev["build"]/"paper",load(prev["confirm"]/"review.json"),load(prev["build"]/"paper/build.json"),pdf)
+        dump(w/"gate.json",result)
+        # Completion of orchestration is distinct from passing the scientific artifact gate.
+        return {"ok":True,"gate":result["status"]}
+    stages={n:guarded(f) for n,f in [("validation",validation),("draft",draft),("review",review),("supplement",supplement),("confirm",confirm),("build",build),("verify",verify)]}
+    state=checkpoint(out,identity,stages,resume)
+    if state["status"] == "COMPLETE":
+        state["artifact_gate"]=load(out/state["stages"]["verify"]["directory"]/"gate.json")
+    return state
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("config","inputs","output"): p.add_argument(name)
+    for name in ("allow-execution","allow-network","compile-pdf","resume"): p.add_argument("--"+name,action="store_true")
+    a=p.parse_args()
+    result=run(a.config,a.inputs,a.output,a.allow_execution,a.allow_network,a.compile_pdf,a.resume)
+    print(json.dumps(result,indent=2))
+    return 0 if result["status"]=="COMPLETE" and result["artifact_gate"]["status"]=="ARTIFACT_CHECK_PASS" else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
