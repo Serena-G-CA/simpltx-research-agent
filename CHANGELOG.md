@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+- Added opt-in arXiv, OpenAlex and Crossref metadata adapters with DOI grouping and provider failure accounting.
+- Added BM25 and optional caller-supplied embedding-vector fusion, four theorem sketches, seven benchmark protocols, graph-derived gap hypotheses and local exact evidence location.
+- Added mock provider and offline regression tests. Live provider availability, semantic retrieval quality, novelty, SOTA and model improvement are not established.
+
+
 ## 0.9.0
 - Expanded to 24 focused method cards and 34 typed methodological relations across five domains.
 - Added bounded one-hop graph retrieval, structural validation and regression tests; preserved lexical search API.

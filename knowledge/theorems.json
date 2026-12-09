@@ -1,0 +1,46 @@
+[
+  {
+    "id": "holm-fwer",
+    "method": "multiplicity",
+    "title": "Holm step-down FWER",
+    "assumptions": "Valid marginal null p-values; fixed family; no independence requirement.",
+    "statement": "Sort p_(1)<=...<=p_(m). Reject successively while p_(i)<=alpha/(m-i+1); stop at first failure.",
+    "proof_sketch": "Let m0 be the number of true nulls. If any true null is rejected, the smallest true-null p-value must be <=alpha/m0. Union bound over m0 valid p-values gives <=alpha.",
+    "counterexample": "If a null p-value is always zero, m=1 gives FWER 1, violating validity.",
+    "source": "https://www.jstor.org/stable/4615733",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "split-rank",
+    "method": "conformal",
+    "title": "Split conformal rank coverage",
+    "assumptions": "n calibration scores and one test score exchangeable; fixed scoring rule; use infinity if rank n+1.",
+    "statement": "For k=ceil((n+1)(1-alpha)), threshold the kth calibration score (or infinity). P(test score <= threshold)>=1-alpha.",
+    "proof_sketch": "With randomized tie-breaking the test rank is uniform on 1..n+1. Rank <=k ensures coverage; ignoring tie-breaking can only enlarge the covered event.",
+    "counterexample": "Calibration scores all zero and test score always one violates exchangeability and gives zero coverage for k<=n.",
+    "source": "https://arxiv.org/abs/2107.07511",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "convex-kkt",
+    "method": "optimization",
+    "title": "Convex KKT sufficiency",
+    "assumptions": "Differentiable convex objective and inequality functions; affine equalities; primal/dual feasibility and KKT stationarity and complementarity.",
+    "statement": "Any point satisfying KKT under these conditions is globally optimal.",
+    "proof_sketch": "The convex Lagrangian has zero gradient at the candidate, so it attains its global minimum there. Complementarity gives objective equality; for feasible competitors L<=objective.",
+    "counterexample": "For unconstrained f(x)=-x^2, x=0 is stationary but not a minimum.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "union-bound",
+    "method": "multiplicity",
+    "title": "Finite union bound",
+    "assumptions": "Finite collection of events on a common probability space.",
+    "statement": "P(union_i A_i)<=sum_i P(A_i).",
+    "proof_sketch": "Pointwise the indicator of the union is at most the sum of individual indicators; take expectations.",
+    "counterexample": "Equality need not hold: two identical events of probability 1/2 have union probability 1/2, not 1.",
+    "source": "https://www.probabilitycourse.com/chapter1/1_3_3_finding_probabilities.php",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  }
+]

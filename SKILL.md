@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 0.9.0
+Version: 0.10.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
@@ -16,6 +16,7 @@ For substantial research, read references/research-reasoning.md and references/p
 | Task | Reference |
 | --- | --- |
 | Related work | references/literature.md |
+| Research intelligence stack | references/research-intelligence.md |
 | Mathematical proof | references/theory.md |
 | Experiments | references/experiments.md |
 | Manuscript | references/manuscript.md |
@@ -52,6 +53,8 @@ Before delivery, re-read the changed passages and their dependencies. Check prev
 - For cross-method research diagnosis use scripts/knowledge_graph.py to retrieve direct methods and one-hop methodological checks or distinctions. Do not interpret graph edges as logical implications. For domain guidance use scripts/research_knowledge.py to retrieve focused method cards (assumptions, decisive checks, pitfalls and source pointers); use scripts/knowledge.py for broad orientation. Treat retrieved notes as guidance, not evidence. Inspect the original theorem or protocol and confirm applicability before citing.
 - For a long project, save private task state and artifact versions. Use scripts/project.py and scripts/record_run.py when appropriate.
 - With explicit permission and configured providers, use references/adversarial.md for separate blind review calls. Otherwise perform a skeptical second pass and label it as single-model review, not independent confirmation.
+
+For source discovery, hybrid retrieval, theorem sketches, gap hypotheses, evidence localization and benchmark protocols, read references/research-intelligence.md. Use the actual tools when warranted; metadata and retrieval scores are not evidence of scientific validity or novelty.
 
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 

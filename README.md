@@ -35,6 +35,7 @@ python scripts/paper_tasks.py verify
 | [paper_audit.py](scripts/paper_audit.py) | Reconcile mapped manuscript values with CSV evidence |
 | [project.py](scripts/project.py), [record_run.py](scripts/record_run.py) | Maintain task state and record observed command runs |
 | [Research knowledge](knowledge/README.md) | Retrieve source-linked methods and methodological relationships by research question |
+| [Research intelligence stack](references/research-intelligence.md) | Literature discovery, hybrid retrieval, theorem and benchmark registries, gap candidates and source checks |
 | [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
 ## Evaluation

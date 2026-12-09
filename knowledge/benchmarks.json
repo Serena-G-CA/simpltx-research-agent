@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ETT",
+    "domain": "forecasting",
+    "url": "https://github.com/zhouhaoyi/ETDataset",
+    "protocol": "Chronological train/validation/test; report exact dataset variant and horizons",
+    "metrics": "MAE; MSE",
+    "baselines": "Seasonal naive, linear model, matched-budget neural baseline",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "METR-LA",
+    "domain": "forecasting",
+    "url": "https://github.com/liyaguang/DCRNN",
+    "protocol": "Chronological splits; document missingness, graph and inverse normalization",
+    "metrics": "MAE; RMSE; masked MAPE with mask specified",
+    "baselines": "Persistence; DCRNN or reproducible graph baseline; non-graph capacity-matched model",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "GIFT-Eval",
+    "domain": "forecasting",
+    "url": "https://github.com/SalesforceAIResearch/gift-eval",
+    "protocol": "Use official dataset configurations, forecast horizons and evaluation protocol; freeze version",
+    "metrics": "Official task-specific metrics; report per dataset",
+    "baselines": "Official leaderboard baselines, with model version and training overlap audit",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "AgentBench",
+    "domain": "evaluation",
+    "url": "https://github.com/THUDM/AgentBench",
+    "protocol": "Freeze environment version, permissions, retries and task budget",
+    "metrics": "Task success; cost; failure rate",
+    "baselines": "Same-model without skill; matched-tool and matched-budget agents",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "SWE-bench",
+    "domain": "evaluation",
+    "url": "https://github.com/SWE-bench/SWE-bench",
+    "protocol": "Use official harness and frozen instance split; avoid test leakage",
+    "metrics": "Resolved fraction; runtime; cost",
+    "baselines": "Same model without agent scaffold, matched budget",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "Safety-Gymnasium",
+    "domain": "control",
+    "url": "https://github.com/PKU-Alignment/safety-gymnasium",
+    "protocol": "Freeze task, cost definition, episode budget and seeds",
+    "metrics": "Return; constraint cost; violation frequency",
+    "baselines": "Unconstrained RL and constrained RL under identical resources",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  },
+  {
+    "id": "NIST-StRD",
+    "domain": "statistics",
+    "url": "https://www.itl.nist.gov/div898/strd/",
+    "protocol": "Use certified datasets and documented tolerances; public answers not hidden holdout",
+    "metrics": "Numerical error; task pass",
+    "baselines": "Independent numerical implementation",
+    "sota": {
+      "status": "not verified",
+      "value": null
+    },
+    "note": "Protocol guidance; check official version before experiments."
+  }
+]
