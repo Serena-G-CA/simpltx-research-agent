@@ -1,0 +1,36 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "manuscript": {
+        "path": "manuscript.md",
+        "sha256": "a8205ac18ec0f24979a4857340373ae6f2cd119ae03593237ea144a14adac40e",
+        "line_start": 3,
+        "line_end": 3,
+        "quote": "The new method improves accuracy by 5 percentage points (from 0.52 to 0.57)."
+      },
+      "literal": "5",
+      "unit": "percentage_points",
+      "operation": "percentage_points",
+      "inputs": [
+        {
+          "path": "results.csv",
+          "sha256": "6988e33b1d6ce7ae42dd48c60274069eb016c6d304c0c87d38c11efc4467f676",
+          "where": {
+            "method": "new"
+          },
+          "column": "accuracy"
+        },
+        {
+          "path": "results.csv",
+          "sha256": "6988e33b1d6ce7ae42dd48c60274069eb016c6d304c0c87d38c11efc4467f676",
+          "where": {
+            "method": "baseline"
+          },
+          "column": "accuracy"
+        }
+      ],
+      "absolute_tolerance": "0"
+    }
+  ]
+}

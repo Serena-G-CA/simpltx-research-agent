@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+- Paper-first workflow, decisive objections, source revision and regression review.
+- Academic writing guide and revision notes template.
+- Hashed manuscript-to-CSV claim audit with synthetic worked example and regression tests.
+- Four additional paper-revision development cases.
+- Simplified README and restrained SVG diagrams.
+- No live model parity or general proof verification claim.
+
 ## 0.4.0 — Auditable research lab
 - Replaced Mermaid architecture with two editable, consistent academic SVG figures and visual design guide.
 - Exact rational verification of univariate polynomial products, BH/Holm rejection sets and split-conformal rank.
