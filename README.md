@@ -38,6 +38,7 @@ python scripts/paper_tasks.py verify
 | [Research intelligence stack](references/research-intelligence.md) | Literature discovery, hybrid retrieval, theorem and benchmark registries, gap candidates and source checks |
 | [Literature pipeline](scripts/literature_pipeline.py) | Optional metadata discovery, local PDF/text extraction and source-linked passage indexing |
 | [Paper evaluation](scripts/real_paper_eval.py) | Freeze private paper packages, plan blinded comparisons and aggregate grades |
+| [Persistent literature store](scripts/literature_store.py) | Local SQLite passage index and opt-in versioned arXiv PDF acquisition |
 | [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
 ## Evaluation

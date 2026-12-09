@@ -16,10 +16,20 @@ Embedding JSON must contain model, query_text, query (numeric vector), and docum
 
 Use literature metadata to locate primary papers, obtain source text lawfully, locate exact evidence with the local verifier, then manually assess claim entailment, assumptions and version. Do not infer novelty from missing search results. Benchmark SOTA values intentionally remain null until verified against a dated official source under matched settings. Provider credentials, rate limits and API requirements may change; errors remain visible. Mock tests check parsers, not live availability.
 
-The 40 theorem sketches are independently readable elementary arguments, not machine-checked proofs. Gap candidates are derived from the curated methodological graph, not an exhaustive automated research survey.
+The 99 theorem sketches are independently readable elementary arguments, not machine-checked proofs. Gap candidates are derived from the curated methodological graph, not an exhaustive automated research survey.
 
 ## Private literature pipeline
 
 `python scripts/literature_pipeline.py "public query" private-run --sources private-sources.json --allow-network`
 
 The source manifest is a JSON array of objects with path and reference. Obtain local PDFs or UTF-8 text lawfully first. PDFs require the optional system pdftotext tool. The pipeline snapshots extracted text, hashes original bytes, ranks literal passages by BM25 and saves line ranges. It does not download full text or establish source identity or entailment. Omit --allow-network for private queries. Store run directories outside the public repository. The theorem registry validates dependencies for existence and cycles, not mathematical proof validity.
+
+## Persistent literature store
+
+```sh
+python scripts/literature_store.py add private.sqlite paper.pdf 'arXiv:2107.07511v1'
+python scripts/literature_store.py search private.sqlite 'calibration risk'
+python scripts/literature_store.py arxiv private.sqlite 2107.07511v1 paper-v1.pdf --allow-network
+```
+
+Use a private directory outside the repository. The arXiv command accepts only explicit versioned IDs and uses a fixed HTTPS origin, no redirects, a 25 MB cap and exclusive output creation. Respect access and redistribution terms; PDF extraction requires pdftotext. Indexing retains extracted text and exact source/text hashes, with BM25 over at most 50,000 passages. It does not authenticate entailment. Live acquisition is not covered by offline fixtures.

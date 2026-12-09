@@ -556,5 +556,861 @@
     "dependencies": [],
     "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
     "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "cantelli",
+    "method": "dependence",
+    "title": "Cantelli inequality",
+    "assumptions": "Centered X, variance v, t>0",
+    "statement": "P(X>=t)<=v/(v+t²).",
+    "proof_sketch": "Apply Markov to (X+a)² on X>=t, then set a=v/t.",
+    "counterexample": "Without finite variance the bound is not informative.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "paley-zygmund",
+    "method": "dependence",
+    "title": "Paley–Zygmund inequality",
+    "assumptions": "X>=0, finite second moment, E X>0, 0<theta<1",
+    "statement": "P(X>theta E X)>=(1-theta)²(E X)²/E X².",
+    "proof_sketch": "Bound E[X 1{X>theta E X}] below by (1-theta)E X and above by Cauchy–Schwarz.",
+    "counterexample": "A signed X cannot use the nonnegative decomposition without checking assumptions.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "cauchy-schwarz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "borel-cantelli",
+    "method": "dependence",
+    "title": "First Borel–Cantelli lemma",
+    "assumptions": "Sum P(A_n)<infinity",
+    "statement": "P(A_n infinitely often)=0.",
+    "proof_sketch": "Bound the probability of any event after N by the tail sum; let N grow.",
+    "counterexample": "If A_n is the same positive-probability event for all n, the sum diverges and the conclusion fails.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "union-bound"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "borel-cantelli-independent",
+    "method": "dependence",
+    "title": "Second Borel–Cantelli lemma",
+    "assumptions": "Independent events, sum P(A_n)=infinity",
+    "statement": "P(A_n infinitely often)=1.",
+    "proof_sketch": "Probability of no event from N through M is product(1-p_n)<=exp(-sum p_n); let M grow, then union over N.",
+    "counterexample": "Identical events of probability 1/2 have divergent sum but occur infinitely often with probability 1/2.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "union-bound"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "almost-sure-probability",
+    "method": "dependence",
+    "title": "Almost sure implies probability convergence",
+    "assumptions": "X_n→X almost surely",
+    "statement": "X_n→X in probability.",
+    "proof_sketch": "Indicators of deviations above epsilon converge a.s. to zero; bounded convergence applies.",
+    "counterexample": "Independent Bernoulli(1/n) variables converge in probability to zero but not almost surely.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "borel-cantelli-independent"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "l2-probability",
+    "method": "dependence",
+    "title": "Mean-square implies probability convergence",
+    "assumptions": "E|X_n-X|²→0",
+    "statement": "X_n→X in probability.",
+    "proof_sketch": "Apply Markov to squared error.",
+    "counterexample": "X_n=n with probability 1/n and zero otherwise converges in probability but not in mean square.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "continuous-mapping",
+    "method": "dependence",
+    "title": "Continuous mapping in probability",
+    "assumptions": "X_n→X in probability; f continuous",
+    "statement": "f(X_n)→f(X) in probability.",
+    "proof_sketch": "Every subsequence admits an almost surely convergent subsubsequence; continuity preserves its limit.",
+    "counterexample": "X_n=1/n, X=0, f=1{x>0} breaks continuity.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "almost-sure-probability"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "sample-variance",
+    "method": "dependence",
+    "title": "Unbiased sample variance",
+    "assumptions": "IID finite variance, n>=2",
+    "statement": "E[sum(X_i-Xbar)²/(n-1)]=sigma².",
+    "proof_sketch": "Expand sum around the true mean minus n(Xbar-mu)²; use variance of mean.",
+    "counterexample": "Identical dependent observations give sample variance zero despite positive marginal variance.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "variance-sum"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "covariance-bound",
+    "method": "dependence",
+    "title": "Covariance Cauchy–Schwarz",
+    "assumptions": "Finite second moments",
+    "statement": "|Cov(X,Y)|<=sqrt(Var X Var Y).",
+    "proof_sketch": "Apply inner-product Cauchy–Schwarz to centered random variables in L².",
+    "counterexample": "Zero covariance does not imply independence: symmetric X and X² can be dependent.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "cauchy-schwarz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "conditional-jensen",
+    "method": "causal",
+    "title": "Conditional Jensen",
+    "assumptions": "Convex phi; X and phi(X) integrable",
+    "statement": "phi(E[X|G])<=E[phi(X)|G] a.s.",
+    "proof_sketch": "Represent convex function by affine minorants and apply conditional expectation.",
+    "counterexample": "Concave phi(x)=-x² reverses the inequality.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "jensen"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "rao-blackwell",
+    "method": "causal",
+    "title": "Rao–Blackwell squared-risk reduction",
+    "assumptions": "Square-integrable estimator T; sufficient statistic S for parameter; conditional version parameter-free",
+    "statement": "E_theta[(E[T|S]-theta)²]<=E_theta[(T-theta)²].",
+    "proof_sketch": "Conditional Jensen applied to squared error gives reduction; sufficiency permits common estimator.",
+    "counterexample": "Conditioning on a statistic with a parameter-dependent conditional law may produce an unusable estimator.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [
+      "conditional-jensen"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "cramer-rao",
+    "method": "identifiability",
+    "title": "Scalar Cramér–Rao bound",
+    "assumptions": "Regular differentiable density with parameter-independent support, valid interchange, unbiased estimator, positive finite Fisher information",
+    "statement": "Var(T)>=1/I(theta).",
+    "proof_sketch": "Differentiate E_theta T=theta; covariance with score equals one; apply Cauchy–Schwarz.",
+    "counterexample": "Uniform(0,theta) has moving support; standard regular argument fails.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [
+      "cauchy-schwarz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "ols-normal",
+    "method": "optimization",
+    "title": "Least squares normal equations",
+    "assumptions": "Real matrix X and vector y",
+    "statement": "A least-squares solution satisfies X^T X beta=X^T y and conversely.",
+    "proof_sketch": "Differentiate convex squared residual objective; stationarity is sufficient.",
+    "counterexample": "Rank deficiency can destroy uniqueness even when equations hold.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "convex-stationary"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "ols-unbiased",
+    "method": "causal",
+    "title": "Conditional OLS unbiasedness",
+    "assumptions": "Full column rank X, y=X beta+epsilon, E[epsilon|X]=0",
+    "statement": "E[beta_hat|X]=beta.",
+    "proof_sketch": "Substitute y into (X^TX)^(-1)X^Ty and condition.",
+    "counterexample": "If E[epsilon|X]=X delta, conditional bias is delta.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [
+      "ols-normal"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "gauss-markov",
+    "method": "causal",
+    "title": "Gauss–Markov theorem",
+    "assumptions": "Fixed full rank X, zero mean errors, covariance sigma² I",
+    "statement": "OLS has minimum covariance in PSD order among linear unbiased estimators.",
+    "proof_sketch": "Any linear unbiased A=A_OLS+D with DX=0. Cross terms vanish and covariance excess is sigma² DD^T.",
+    "counterexample": "Heteroskedastic errors can make weighted least squares more efficient.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [
+      "ols-normal"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "log-score",
+    "method": "distribution-forecast",
+    "title": "Log score strict propriety",
+    "assumptions": "Finite outcome alphabet, true p, forecast q positive on support p",
+    "statement": "Expected negative log score excess over truth equals KL(p||q)>=0.",
+    "proof_sketch": "Expand expected log loss difference.",
+    "counterexample": "Zero predicted mass on a positive-probability outcome gives infinite loss.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "kl-nonnegative"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "entropy-chain",
+    "method": "identifiability",
+    "title": "Entropy chain rule",
+    "assumptions": "Finite discrete X,Y",
+    "statement": "H(X,Y)=H(X)+H(Y|X).",
+    "proof_sketch": "Expand log p(x,y)=log p(x)+log p(y|x) on positive mass.",
+    "counterexample": "Differential entropy may be negative; discrete entropy bounds do not automatically transfer.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "mutual-information",
+    "method": "identifiability",
+    "title": "Mutual information nonnegativity",
+    "assumptions": "Finite discrete X,Y",
+    "statement": "I(X;Y)=KL(p_XY||p_X p_Y)>=0; zero iff independent.",
+    "proof_sketch": "Expand definition and use Gibbs inequality.",
+    "counterexample": "Zero Pearson correlation is not equivalent to independence.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "kl-nonnegative"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "entropy-max",
+    "method": "identifiability",
+    "title": "Maximum finite entropy",
+    "assumptions": "Distribution on M finite points",
+    "statement": "H(p)<=log M with equality iff uniform.",
+    "proof_sketch": "KL(p||uniform)=log M-H(p)>=0.",
+    "counterexample": "On an unbounded countable alphabet there is no finite universal entropy upper bound.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "kl-nonnegative"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "pinsker",
+    "method": "identifiability",
+    "title": "Pinsker inequality (finite alphabet)",
+    "assumptions": "Finite p,q, natural logarithms",
+    "statement": "TV(p,q)<=sqrt(KL(p||q)/2).",
+    "proof_sketch": "Coarsen to the set where p>=q by KL data processing; binary KL as function of p has second derivative >=4, hence >=2(p-q)².",
+    "counterexample": "Using log base 2 without adjusting the constant changes the statement.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "data-processing"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "le-cam",
+    "method": "identifiability",
+    "title": "Two-point testing lower bound",
+    "assumptions": "Two simple distributions P,Q on finite alphabet, equal prior",
+    "statement": "Minimum average testing error=(1-TV(P,Q))/2.",
+    "proof_sketch": "At each outcome choose larger likelihood; sum min(P,Q)/2.",
+    "counterexample": "With unequal priors the equal-prior expression need not hold.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "chisq-kl",
+    "method": "identifiability",
+    "title": "KL bounded by chi-square divergence",
+    "assumptions": "Finite p supported by q",
+    "statement": "KL(p||q)<=sum (p-q)²/q on q>0.",
+    "proof_sketch": "Apply log x<=x-1 to p/q and sum under p.",
+    "counterexample": "If support fails, finite bound cannot be asserted.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "mgf-chernoff",
+    "method": "sequential",
+    "title": "Chernoff bound",
+    "assumptions": "Real X with finite E exp(lambda X), lambda>0",
+    "statement": "P(X>=t)<=exp(-lambda t) E exp(lambda X).",
+    "proof_sketch": "Apply Markov to exp(lambda X).",
+    "counterexample": "For negative lambda, the same argument bounds a lower tail, not upper.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "subgaussian-sum",
+    "method": "sequential",
+    "title": "Independent sub-Gaussian sum",
+    "assumptions": "Independent centered X_i, E exp(lambda X_i)<=exp(lambda² v_i/2) for real lambda",
+    "statement": "Sum is sub-Gaussian with proxy sum v_i.",
+    "proof_sketch": "Factor MGF by independence and multiply bounds.",
+    "counterexample": "Identical standard normal copies sum to nX with variance n², not n.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "mgf-chernoff"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "subgaussian-tail",
+    "method": "sequential",
+    "title": "Sub-Gaussian upper tail",
+    "assumptions": "Centered X, MGF proxy v>0",
+    "statement": "P(X>=t)<=exp(-t²/(2v)) for t>0.",
+    "proof_sketch": "Chernoff with lambda=t/v.",
+    "counterexample": "Finite variance alone does not guarantee exponential tails.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "mgf-chernoff"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "max-subgaussian",
+    "method": "sequential",
+    "title": "Expected maximum of sub-Gaussians",
+    "assumptions": "m>=2 centered variables each MGF proxy v>0; no independence needed",
+    "statement": "E max X_i<=sqrt(2v log m).",
+    "proof_sketch": "exp(lambda max X_i)<=sum exp(lambda X_i); apply Jensen to log and optimize.",
+    "counterexample": "With nonzero means add a mean bound; centered formula alone may fail.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "jensen"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "martingale-variance",
+    "method": "sequential",
+    "title": "Martingale variance decomposition",
+    "assumptions": "Square-integrable martingale M_0 constant",
+    "statement": "Var(M_n)=sum E[(M_i-M_{i-1})²].",
+    "proof_sketch": "Expand squared increment sum; cross terms vanish by orthogonality.",
+    "counterexample": "Correlated nonmartingale increments can have nonzero cross terms.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "martingale-diff"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "optional-bounded",
+    "method": "sequential",
+    "title": "Optional sampling at bounded stopping time",
+    "assumptions": "Integrable discrete martingale M; stopping time T<=N",
+    "statement": "E M_T=E M_0.",
+    "proof_sketch": "Write stopped sum with predictable indicators 1{T>=i}; each increment expectation zero.",
+    "counterexample": "Symmetric random walk stopped at first +1 is a.s. finite but unbounded, and E M_T=1.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "total-expectation"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "doob-l2",
+    "method": "sequential",
+    "title": "Doob L² maximal bound",
+    "assumptions": "Square-integrable discrete martingale M_0,...,M_n",
+    "statement": "E max_{k<=n}|M_k|²<=4 E|M_n|².",
+    "proof_sketch": "First-crossing argument for submartingale |M| gives lambda P(max>=lambda)<=E[|M_n|1{max>=lambda}]; integrate and apply Cauchy–Schwarz.",
+    "counterexample": "An arbitrary process with terminal value zero can have nonzero intermediate maximum.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "cauchy-schwarz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "alpha-spending",
+    "method": "multiplicity",
+    "title": "Deterministic alpha spending",
+    "assumptions": "Valid marginal p_t at each fixed t; deterministic alpha_t>=0 summing <=alpha",
+    "statement": "P(any p_t<=alpha_t under global null)<=alpha.",
+    "proof_sketch": "Countable union bound.",
+    "counterexample": "Repeatedly testing at constant alpha has no finite spending guarantee.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "union-bound"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "bh-independent",
+    "method": "multiplicity",
+    "title": "BH FDR under independent p-values",
+    "assumptions": "Fixed m; independent p-values; true-null p-values superuniform",
+    "statement": "Step-up BH at q controls FDR<=q m0/m.",
+    "proof_sketch": "For each true i set p_i=0, obtain rejection count R_i independent of p_i; on i rejected R=R_i. Conditional probability of p_i<=q R_i/m is <=q R_i/m. Sum contributions.",
+    "counterexample": "Under arbitrary dependence the unmodified independence proof is invalid; use a dependence-robust procedure.",
+    "source": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "by-fdr",
+    "method": "multiplicity",
+    "title": "Benjamini–Yekutieli dependence correction",
+    "assumptions": "Fixed m, valid marginal true-null p-values",
+    "statement": "BH thresholds r q/(m H_m) control FDR<=q m0/m under arbitrary dependence.",
+    "proof_sketch": "For each null partition p into threshold intervals; its contribution is bounded by sum of interval probabilities weighted by inverse rank. Summation by parts and superuniformity yield q/m.",
+    "counterexample": "Invalid p-values cannot be repaired by the harmonic correction.",
+    "source": "https://doi.org/10.1214/aos/1013699998",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "clopper-zero",
+    "method": "risk-control",
+    "title": "Exact zero-failure binomial upper bound",
+    "assumptions": "n independent Bernoulli trials with common failure probability p; 0<alpha<1",
+    "statement": "After zero failures, exact one-sided upper confidence endpoint is 1-alpha^(1/n).",
+    "proof_sketch": "Invert P_p(X=0)=(1-p)^n=alpha.",
+    "counterexample": "Correlated identical trials do not have probability (1-p)^n of zero failures.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "risk-test",
+    "method": "risk-control",
+    "title": "Fixed-candidate Hoeffding risk test",
+    "assumptions": "IID losses in [0,1]; fixed model; null E loss>=r",
+    "statement": "p=min(1,exp(-2n max(r-Lbar,0)²)) is superuniform under null.",
+    "proof_sketch": "For p<=u<1, Lbar<=r-sqrt(log(1/u)/(2n)); Hoeffding bounds probability by u.",
+    "counterexample": "Selecting the model to minimize the same calibration losses can invalidate the p-value.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "hoeffding"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "randomized-rank",
+    "method": "conformal",
+    "title": "Exchangeable randomized rank",
+    "assumptions": "n exchangeable scores and independent continuous tie breakers",
+    "statement": "Rank of a specified score in lexicographic order is uniform on 1..n.",
+    "proof_sketch": "Exchangeability makes each index equally likely at each unique rank.",
+    "counterexample": "Without tie-breaking all identical scores have the same ordinary minimum rank.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "conformal-p",
+    "method": "conformal",
+    "title": "Conservative conformal p-value",
+    "assumptions": "n calibration scores plus test score exchangeable; larger scores more anomalous",
+    "statement": "p=(1+sum 1{S_i>=S_test})/(n+1) is superuniform.",
+    "proof_sketch": "Compare to uniform randomized descending rank; counting all ties only increases rank.",
+    "counterexample": "A test score systematically larger than calibration breaks exchangeability.",
+    "source": "https://arxiv.org/abs/2107.07511",
+    "dependencies": [
+      "randomized-rank"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "weighted-expectation",
+    "method": "shift",
+    "title": "Covariate-shift risk identity",
+    "assumptions": "Target X marginal supported by source X; same conditional Y|X; w=dQ_X/dP_X",
+    "statement": "E_Q loss=E_P[w(X) loss].",
+    "proof_sketch": "Condition on X, then apply change of measure to the marginal.",
+    "counterexample": "If conditional labels shift, marginal importance weights alone do not recover target risk.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "importance"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "effective-sample-size",
+    "method": "off-policy",
+    "title": "Normalized-weight ESS bounds",
+    "assumptions": "Nonnegative weights w_i, sum>0",
+    "statement": "1<=(sum w_i)^2/sum w_i²<=n.",
+    "proof_sketch": "Lower bound by nonnegative cross terms; upper by Cauchy–Schwarz.",
+    "counterexample": "ESS is not a guarantee of unbiasedness or valid uncertainty under dependent samples.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "cauchy-schwarz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "ips-variance",
+    "method": "off-policy",
+    "title": "Finite importance-weight variance",
+    "assumptions": "Finite p supported by q; bounded |f|<=B",
+    "statement": "Var_q(w f)<=B² E_q w².",
+    "proof_sketch": "Variance <= second moment; apply bound on f.",
+    "counterexample": "Unbounded ratios can make second moment infinite in continuous settings.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "importance"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "gd-descent",
+    "method": "optimization",
+    "title": "Smooth gradient descent descent lemma",
+    "assumptions": "Differentiable f with L-Lipschitz gradient on R^d; L>0",
+    "statement": "f(x-grad f(x)/L)<=f(x)-||grad f(x)||²/(2L).",
+    "proof_sketch": "Integrate gradient along segment to get quadratic upper bound; substitute step.",
+    "counterexample": "For nonsmooth f=|x| the smooth upper bound is unavailable.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "gd-stationarity",
+    "method": "optimization",
+    "title": "Nonconvex gradient descent stationarity rate",
+    "assumptions": "L-smooth f bounded below; step 1/L",
+    "statement": "min_{k<T}||grad f(x_k)||²<=2L(f(x_0)-inf f)/T.",
+    "proof_sketch": "Sum descent lemma over iterations and divide by T.",
+    "counterexample": "Small gradient norm does not imply a global minimizer.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "gd-descent"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "strong-monotone",
+    "method": "optimization",
+    "title": "Strong convex gradient monotonicity",
+    "assumptions": "Differentiable mu-strongly convex f",
+    "statement": "<grad f(x)-grad f(y),x-y>>=mu||x-y||².",
+    "proof_sketch": "Add strong convex first-order inequalities in both directions.",
+    "counterexample": "For f=-x² the gradient is decreasing.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "convex-first-order"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "convex-gradient-bound",
+    "method": "optimization",
+    "title": "Convex gradient suboptimality bound",
+    "assumptions": "Differentiable convex f; minimizer x* exists",
+    "statement": "f(x)-f(x*)<=<grad f(x),x-x*>.",
+    "proof_sketch": "Use first-order lower bound at x with y=x*.",
+    "counterexample": "Without convexity a stationary point can have positive suboptimality.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "convex-first-order"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "strong-gradient-gap",
+    "method": "optimization",
+    "title": "Strong convexity gradient gap bound",
+    "assumptions": "Differentiable mu-strongly convex f on R^d, mu>0; minimizer exists",
+    "statement": "f(x)-f*<=||grad f(x)||²/(2mu).",
+    "proof_sketch": "Minimize the strong convex quadratic lower model over displacement.",
+    "counterexample": "For f(x)=x^4 no positive global strong convexity constant exists.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "schur",
+    "method": "optimization",
+    "title": "Schur complement PSD criterion",
+    "assumptions": "Symmetric block matrix [[A,B],[B^T,D]], A positive definite",
+    "statement": "Matrix PSD iff D-B^T A^-1 B PSD.",
+    "proof_sketch": "Complete the square in the quadratic form.",
+    "counterexample": "If A is singular, the inverse formula is undefined and requires a generalized criterion.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "trace-psd",
+    "method": "optimization",
+    "title": "Trace product of PSD matrices",
+    "assumptions": "Real symmetric PSD A,B",
+    "statement": "tr(AB)>=0.",
+    "proof_sketch": "Write A^(1/2) B A^(1/2) PSD; cyclic trace gives equality.",
+    "counterexample": "A=1,B=-1 gives negative trace without PSD.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [
+      "spectral"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "operator-norm",
+    "method": "optimization",
+    "title": "Spectral norm submultiplicativity",
+    "assumptions": "Compatible real matrices",
+    "statement": "||AB||_2<=||A||_2 ||B||_2.",
+    "proof_sketch": "Apply induced norm bound twice to each unit vector, take supremum.",
+    "counterexample": "Entrywise maximum norm is not submultiplicative with constant one in general.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "neumann",
+    "method": "optimization",
+    "title": "Neumann series",
+    "assumptions": "Square matrix A with induced norm <1",
+    "statement": "(I-A)^-1=sum_{k>=0}A^k.",
+    "proof_sketch": "Series converges absolutely; multiply finite sums by I-A and take limit.",
+    "counterexample": "A=I makes both inverse and series unavailable.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [
+      "operator-norm"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "least-squares-projection",
+    "method": "optimization",
+    "title": "Least squares fitted-value projection",
+    "assumptions": "Finite real matrix X",
+    "statement": "X beta_hat is orthogonal projection of y onto col(X).",
+    "proof_sketch": "Normal equations make residual orthogonal to column space; projection unique.",
+    "counterexample": "Coefficients need not be unique when X has dependent columns.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [
+      "ols-normal",
+      "projection"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "bellman-residual",
+    "method": "online-learning",
+    "title": "Bellman residual error bound",
+    "assumptions": "Discounted Bellman contraction with gamma<1",
+    "statement": "||V-V*||_inf<=||V-TV||_inf/(1-gamma).",
+    "proof_sketch": "Triangle inequality and contraction give error<=residual+gamma error.",
+    "counterexample": "At gamma=1 residual zero need not identify unique value.",
+    "source": "http://incompleteideas.net/book/the-book-2nd.html",
+    "dependencies": [
+      "bellman-contraction"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "policy-evaluation",
+    "method": "online-learning",
+    "title": "Discounted finite policy evaluation",
+    "assumptions": "Finite stochastic P_pi, bounded rewards r, gamma<1",
+    "statement": "V=(I-gamma P_pi)^-1 r is unique.",
+    "proof_sketch": "Induced infinity norm of gamma P_pi <1; Neumann series or contraction.",
+    "counterexample": "At gamma=1 a stochastic transition matrix makes I-P singular.",
+    "source": "http://incompleteideas.net/book/the-book-2nd.html",
+    "dependencies": [
+      "neumann"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "performance-difference",
+    "method": "online-learning",
+    "title": "Discounted performance difference identity",
+    "assumptions": "Finite MDP, common initial distribution, stationary policies, gamma<1",
+    "statement": "J(pi')-J(pi)=E_{d_pi',pi'} A_pi/(1-gamma), normalized discounted occupancy d.",
+    "proof_sketch": "Sum discounted advantages along pi' trajectories; value terms telescope.",
+    "counterexample": "Using occupancy of pi in place of pi' generally changes the identity.",
+    "source": "http://incompleteideas.net/book/the-book-2nd.html",
+    "dependencies": [
+      "policy-evaluation"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "hedge-regret",
+    "method": "online-learning",
+    "title": "Hedge expert regret",
+    "assumptions": "N>=2 experts, losses in [0,1], full information, eta>0",
+    "statement": "Exponential weights expected cumulative loss minus best fixed expert <=log N/eta+eta T/8.",
+    "proof_sketch": "Bound log weight-sum ratio using Hoeffding lemma and compare total weight with best expert weight.",
+    "counterexample": "Bandit feedback does not expose all losses for this update.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "hoeffding"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "online-projection",
+    "method": "online-learning",
+    "title": "Projected online gradient regret",
+    "assumptions": "Closed convex set diameter D, convex losses with subgradient norm<=G, step eta>0",
+    "statement": "Regret to any fixed comparator <=D²/(2eta)+eta G²T/2.",
+    "proof_sketch": "Expand squared distance after gradient step, use projection nonexpansiveness and subgradient inequality, telescope.",
+    "counterexample": "Unbounded diameter removes the stated uniform initialization bound.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "projection-nonexpansive"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "cbf-invariance",
+    "method": "cbf",
+    "title": "Scalar barrier comparison",
+    "assumptions": "Absolutely continuous h(t), h(0)>=0, hdot>=-gamma h a.e., gamma>=0",
+    "statement": "h(t)>=exp(-gamma t) h(0)>=0.",
+    "proof_sketch": "Derivative of exp(gamma t)h(t) is nonnegative almost everywhere; integrate.",
+    "counterexample": "Enforcing inequality only at sample instants does not ensure the a.e. condition.",
+    "source": "https://arxiv.org/abs/1903.11199",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "lyapunov-exponential",
+    "method": "lyapunov",
+    "title": "Quadratic Lyapunov exponential bound",
+    "assumptions": "Along trajectory c1||x||²<=V<=c2||x||², dot V<=-c3 V, positive constants",
+    "statement": "||x(t)||<=sqrt(c2/c1) exp(-c3 t/2)||x(0)|| while assumptions hold.",
+    "proof_sketch": "Integrate differential inequality and use comparison bounds.",
+    "counterexample": "A merely nonincreasing V does not ensure convergence.",
+    "source": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "gronwall",
+    "method": "lyapunov",
+    "title": "Integral Grönwall inequality",
+    "assumptions": "Continuous nonnegative u, u(t)<=a+b integral_0^t u(s)ds, a,b>=0",
+    "statement": "u(t)<=a exp(bt).",
+    "proof_sketch": "Define v=a+b integral u; v'<=b v, integrate after multiplying by exp(-bt).",
+    "counterexample": "A negative b cannot be substituted into this comparison argument without additional care.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "linear-disturbance",
+    "method": "robust-control",
+    "title": "Stable linear forced response bound",
+    "assumptions": "||exp(At)||<=K exp(-lambda t), lambda>0; ||w(t)||<=W a.e.",
+    "statement": "For xdot=Ax+w, ||x(t)||<=K exp(-lambda t)||x0||+KW(1-exp(-lambda t))/lambda.",
+    "proof_sketch": "Apply variation of constants and bound convolution integral.",
+    "counterexample": "If A=0 and constant nonzero w, state grows linearly.",
+    "source": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+    "dependencies": [
+      "linear-hurwitz"
+    ],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "contraction-disturbance",
+    "method": "robust-control",
+    "title": "Discrete contraction disturbance bound",
+    "assumptions": "||x_{k+1}||<=q||x_k||+W, 0<=q<1",
+    "statement": "||x_k||<=q^k||x0||+W(1-q^k)/(1-q).",
+    "proof_sketch": "Iterate scalar inequality and sum geometric series.",
+    "counterexample": "At q=1 persistent W>0 permits linear growth.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Restricted to the hypotheses above; the stated limitation must be checked before applying the result.",
+    "status": "authored proof sketch; source pointer, not formal verification"
   }
 ]

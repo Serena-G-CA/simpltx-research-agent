@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+- Expanded theorem catalog to 99 scoped mathematical results with proof sketches, limitations and dependency links.
+- Added persistent local SQLite passage indexing, content-addressed deduplication and bounded versioned arXiv PDF acquisition without redirects.
+- Added regression fixtures. No live PDF acquisition, formal proof checking or real cross-model evaluation claimed.
+
+
 ## 0.11.0
 - Added private literature pipeline with optional metadata discovery, local PDF/text extraction, hashed source snapshots and ranked passage candidates.
 - Expanded theorem library to 40 entries with proof sketches, counterexamples, boundaries and validated acyclic dependency links.
