@@ -67,8 +67,8 @@ def decide(ledger, direction, min_gain, max_trials):
     if not rows:
         action="RUN_BASELINE"
     elif rows[0]["status"]=="CRASH":
-        action="REPAIR_BASELINE"
-    elif gain is not None and gain>=min_gain and len(good)>1:
+        action="STOP_NO_VALID_BASELINE" if len(rows)>=max_trials else "REPAIR_BASELINE"
+    elif gain is not None and gain>0 and gain>=min_gain and len(good)>1 and len(rows)<=max_trials:
         action="FREEZE_FOR_INDEPENDENT_CONFIRMATION"
     elif len(rows)>=max_trials:
         action="STOP_NO_DECISIVE_GAIN"
