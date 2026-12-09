@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2
+- Optional global_budget configuration counts model, trusted experiment and Docker candidate attempts across retries and resume. Set positive integer limits, e.g. {"model":30,"experiment":20,"candidate":3}. Keep the sibling <output>.budget.json with the checkpoint. Single workflow owner only; not a token, dollar, wall-time or concurrent execution limit. Live integration remains unverified.
+- Added persistent ledger regression tests.
+
 ## 0.17.1
 - Integrated optional Docker candidate generation and repair into the checkpointed workflow with separate authorization and strict finite metric schema.
 - Preserved candidate failures and exploratory outputs, with required-candidate blocking and resume regression fixtures.
