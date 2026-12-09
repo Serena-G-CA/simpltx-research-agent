@@ -60,6 +60,10 @@ Use `python -m scripts.evaluation_engine` for explicitly authorized private thre
 
 See [execution guide](references/execution-v018.md).
 
+## Scientific execution (0.19.0)
+
+Version 0.19.0 adds exact finite rational counterexample search, validation-only decision recommendations, private evidence-fingerprinted cross-project memory, and a PaperFig-to-TeX build pipeline. See [scientific execution guide](references/scientific-v019.md). Live provider comparisons and real publication toolchain validation remain outstanding.
+
 ## Evaluation
 
 The repository includes [numerical reference tasks](benchmark/), [file-level revision exercises](evals/paper_tasks/) and a [protocol for comparing paper revisions](evals/real-paper-protocol.md). The existing tests check code and public fixtures; no cross-model paper-quality result has been established.
