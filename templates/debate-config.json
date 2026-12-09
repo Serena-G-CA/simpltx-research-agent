@@ -1,0 +1,72 @@
+{
+  "author": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  },
+  "blind": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  },
+  "critic": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  },
+  "revision": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  },
+  "judge": {
+    "model": "REPLACE_WITH_MODEL_ID",
+    "argv": [
+      "python",
+      "scripts/provider_http.py",
+      "--endpoint-env",
+      "SIMPLTX_ENDPOINT",
+      "--key-env",
+      "SIMPLTX_API_KEY",
+      "--model",
+      "REPLACE_WITH_MODEL_ID"
+    ],
+    "timeout": 120
+  }
+}

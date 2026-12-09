@@ -1,0 +1,76 @@
+[
+  {
+    "id": "statistics",
+    "path": "knowledge/statistics.md",
+    "tags": [
+      "statistics",
+      "inference",
+      "fdr",
+      "multiplicity",
+      "bootstrap",
+      "confidence",
+      "conformal",
+      "selection",
+      "统计",
+      "检验",
+      "置信"
+    ]
+  },
+  {
+    "id": "forecasting",
+    "path": "knowledge/forecasting.md",
+    "tags": [
+      "time series",
+      "forecasting",
+      "leakage",
+      "rolling",
+      "baseline",
+      "时间序列",
+      "预测"
+    ]
+  },
+  {
+    "id": "control",
+    "path": "knowledge/control.md",
+    "tags": [
+      "robotics",
+      "control",
+      "barrier",
+      "safety",
+      "reinforcement",
+      "rl",
+      "机器人",
+      "安全",
+      "控制"
+    ]
+  },
+  {
+    "id": "theory",
+    "path": "knowledge/theory.md",
+    "tags": [
+      "proof",
+      "theorem",
+      "optimization",
+      "uniform",
+      "convergence",
+      "数学",
+      "证明",
+      "理论"
+    ]
+  },
+  {
+    "id": "evaluation",
+    "path": "knowledge/evaluation.md",
+    "tags": [
+      "benchmark",
+      "agent",
+      "reproducibility",
+      "review",
+      "paper",
+      "experiment",
+      "评测",
+      "论文",
+      "实验"
+    ]
+  }
+]

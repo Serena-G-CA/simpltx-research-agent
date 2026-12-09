@@ -1,0 +1,41 @@
+[
+  {
+    "id": "N01",
+    "dataset": "norris",
+    "prompt": "Fit ordinary least squares y = intercept + slope*x. Return JSON fields n, intercept, slope, r_squared.",
+    "fields": [
+      "n",
+      "intercept",
+      "slope",
+      "r_squared"
+    ]
+  },
+  {
+    "id": "N02",
+    "dataset": "norris",
+    "prompt": "For OLS with intercept, calculate SSE, residual standard deviation sqrt(SSE/(n-2)), and slope standard error. Return JSON fields sse, residual_sd, slope_se.",
+    "fields": [
+      "sse",
+      "residual_sd",
+      "slope_se"
+    ]
+  },
+  {
+    "id": "M01",
+    "dataset": "michelso",
+    "prompt": "Compute sample mean, sample standard deviation (n-1 denominator), and n. Return JSON fields mean, sample_sd, n.",
+    "fields": [
+      "mean",
+      "sample_sd",
+      "n"
+    ]
+  },
+  {
+    "id": "M02",
+    "dataset": "michelso",
+    "prompt": "Compute lag-one autocorrelation using sum((y[t]-mean)*(y[t-1]-mean))/sum((y[t]-mean)^2) with global mean and original order. Return JSON field lag1.",
+    "fields": [
+      "lag1"
+    ]
+  }
+]

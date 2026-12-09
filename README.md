@@ -2,7 +2,7 @@
 
 **Evidence first. Research that survives scrutiny.**
 
-Version 0.2.0 — research kernel preview.
+Version 0.3.0 — research lab preview.
 
 A portable agent skill for rigorous ML, statistics, AI and robotics research. It turns a model with available research tools into a structured collaborator: investigate, derive, implement, test, challenge, revise and deliver. No proprietary model or API key is required by the skill itself.
 
@@ -64,6 +64,26 @@ python scripts/project.py verify research-work/state.json
 ```
 
 The ledger enforces dependency ordering, legal state transitions, immutable completed tasks and hashed evidence. Resume by inspecting status and verifying the recorded files. This is a single-writer local ledger, not a multi-agent runtime. The recorder executes an explicitly supplied command without a shell and retains stdout/stderr; it is not a sandbox or a complete experiment tracker. See [project mode](references/project.md).
+
+## Domain knowledge, adversarial review and real-data benchmark
+
+```bash
+python scripts/knowledge.py "conformal prediction and FDR"
+python scripts/benchmark.py verify
+python scripts/benchmark.py prompts
+```
+
+The knowledge library contains five curated methodological cards; retrieval is keyword-based, not a live literature search. Sources and limitations are linked in each card.
+
+The optional adversarial workflow makes five separate provider invocations: author, blind solver, critic, revision, judge. Copy templates/debate-config.json to a private file, set explicit model IDs and provider commands, configure credentials through environment variables, review provider privacy and cost, then run:
+
+```bash
+python scripts/debate.py task.txt private-config.json private-output --allow-provider-calls
+```
+
+See [adversarial review](references/adversarial.md) for provider integration and caveats. A command adapter can target different providers through user-supplied wrappers. The included HTTP bridge supports compatible chat-completions endpoints only; it does not include a native Anthropic adapter. Tests use local fixtures, not live models.
+
+The [real-data benchmark](benchmark/README.md) includes two NIST datasets and certified numerical reference values. Its public development cases and mock agent tests do not establish cross-model superiority. Keep a genuinely held-out benchmark for future claims.
 
 ## Verify a run
 

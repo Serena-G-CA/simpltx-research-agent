@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — Research lab preview
+- Five source-oriented domain knowledge cards and deterministic retrieval.
+- Five-call adversarial review pipeline with explicit provider authorization and separate blind analysis.
+- Optional HTTPS chat-completions adapter; custom command interface for other providers.
+- Four real-data numerical tasks across two NIST datasets with certified reference values and a deterministic grader.
+- Regression tests for blind review, failure handling, adapter contract and independent numerical checks.
+- No live model comparison or claim of Claude parity.
+
 ## 0.2.0 — Research kernel preview
 - Fixed reference path parsing when a filename ends a Markdown sentence.
 - Added single-writer persistent task DAG, dependency gates, transition history and hashed evidence.
