@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+- Expanded to 24 focused method cards and 34 typed methodological relations across five domains.
+- Added bounded one-hop graph retrieval, structural validation and regression tests; preserved lexical search API.
+- Relations are authored guidance, not theorem implications. No live literature index or scientific validation claimed.
+
+
 ## 0.8.0
 - Added twelve structured method cards across five research domains, with source pointers, assumptions, checks and failure modes.
 - Added deterministic bilingual phrase retrieval, domain filtering, bounded card selection and regression tests; preserved the original broad-card API.

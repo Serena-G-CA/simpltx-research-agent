@@ -1,0 +1,240 @@
+[
+  {
+    "source": "risk-control",
+    "target": "multiplicity",
+    "relation": "requires_check",
+    "rationale": "If selecting among tested candidates, justify the familywise or other appropriate error objective and valid tests.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "risk-control",
+    "target": "conformal",
+    "relation": "distinguish",
+    "rationale": "Marginal predictive coverage and high-confidence risk control for a selected candidate are distinct guarantees.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "risk-control",
+    "target": "dependence",
+    "relation": "requires_check",
+    "rationale": "Correlated calibration observations may invalidate tests derived for independent units.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "risk-control",
+    "target": "adaptive-holdout",
+    "relation": "requires_check",
+    "rationale": "Repeatedly changing candidates using calibration outcomes can invalidate a frozen-family analysis.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "sequential",
+    "target": "multiplicity",
+    "relation": "complements",
+    "rationale": "Time-uniform validity and multiplicity across hypotheses address different axes of repeated testing.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "sequential",
+    "target": "dependence",
+    "relation": "requires_check",
+    "rationale": "Check conditional moment assumptions rather than presuming arbitrary serial dependence is covered.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "conformal",
+    "target": "shift",
+    "relation": "extends_under_conditions",
+    "rationale": "Weighted conformal addresses specified covariate shift only under additional weighting assumptions.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "conformal",
+    "target": "adaptive-holdout",
+    "relation": "requires_check",
+    "rationale": "Reusing calibration scores to select the scoring rule can invalidate standard split-conformal reasoning.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "equivalence",
+    "target": "multiplicity",
+    "relation": "complements",
+    "rationale": "Multiple equivalence claims can require family-level error control.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "forecast-protocol",
+    "target": "dependence",
+    "relation": "requires_check",
+    "rationale": "Overlapping forecast windows induce dependent errors.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "forecast-protocol",
+    "target": "forecast-comparison",
+    "relation": "complements",
+    "rationale": "Chronological evaluation supplies paired loss differentials for forecast comparisons.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "forecast-protocol",
+    "target": "distribution-forecast",
+    "relation": "complements",
+    "rationale": "Probabilistic forecasts need proper scores in addition to chronological splits.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "forecast-comparison",
+    "target": "dependence",
+    "relation": "requires_check",
+    "rationale": "Long-run variance and dependence-aware resampling require appropriate assumptions.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "forecast-comparison",
+    "target": "multiplicity",
+    "relation": "requires_check",
+    "rationale": "Many horizons or model comparisons introduce multiplicity.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "graph",
+    "target": "forecast-protocol",
+    "relation": "requires_check",
+    "rationale": "Evaluate graph utility without future information leakage.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "graph",
+    "target": "ablation",
+    "relation": "complements",
+    "rationale": "Factorial graph and architecture changes help distinguish structural effects from capacity.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "cbf",
+    "target": "optimization",
+    "relation": "requires_check",
+    "rationale": "QP feasibility and residual checks matter for implementing barrier inequalities.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "cbf",
+    "target": "lyapunov",
+    "relation": "distinguish",
+    "rationale": "Forward invariance and equilibrium stability are not interchangeable.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "cbf",
+    "target": "robust-control",
+    "relation": "complements",
+    "rationale": "Robust constraint handling can address bounded perturbations not covered by a nominal filter.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "cbf",
+    "target": "ablation",
+    "relation": "complements",
+    "rationale": "Separate safety constraints from progress mechanisms in controlled experiments.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "off-policy",
+    "target": "causal",
+    "relation": "distinguish",
+    "rationale": "Policy-value estimation and causal identification have related but distinct assumptions.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "off-policy",
+    "target": "dependence",
+    "relation": "requires_check",
+    "rationale": "Trajectory-level dependence determines the appropriate analysis unit.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "online-learning",
+    "target": "identifiability",
+    "relation": "complements",
+    "rationale": "Information restrictions motivate lower bounds for achievable online performance.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "online-learning",
+    "target": "forecast-protocol",
+    "relation": "requires_check",
+    "rationale": "Delayed losses must not be available to the online decision before feedback arrives.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "agent-evaluation",
+    "target": "llm-judge",
+    "relation": "requires_check",
+    "rationale": "When task success is judged by a model, measure judge bias and validate against reference outcomes.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "agent-evaluation",
+    "target": "reproducibility",
+    "relation": "requires_check",
+    "rationale": "Freeze environment, tool budgets and retry rules.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "agent-evaluation",
+    "target": "adaptive-holdout",
+    "relation": "requires_check",
+    "rationale": "Repeated tuning against evaluation environments compromises confirmatory results.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "llm-judge",
+    "target": "ablation",
+    "relation": "complements",
+    "rationale": "Order swaps and judge variation can diagnose evaluation artifacts.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "ablation",
+    "target": "reproducibility",
+    "relation": "requires_check",
+    "rationale": "Compare component variants under matched resources and preserved randomization.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "causal",
+    "target": "identifiability",
+    "relation": "requires_check",
+    "rationale": "Estimation techniques cannot solve nonidentification without additional assumptions.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "shift",
+    "target": "dependence",
+    "relation": "distinguish",
+    "rationale": "Distribution shift and serial dependence are separate violations and may coexist.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "robust-control",
+    "target": "optimization",
+    "relation": "requires_check",
+    "rationale": "Verify feasibility and solver residuals under tightened constraints.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "distribution-forecast",
+    "target": "conformal",
+    "relation": "distinguish",
+    "rationale": "Proper distribution scoring and marginal set coverage measure different properties.",
+    "status": "authored methodological guidance; not a theorem implication"
+  },
+  {
+    "source": "reproducibility",
+    "target": "adaptive-holdout",
+    "relation": "requires_check",
+    "rationale": "Record test-set access and separate exploratory from confirmatory analyses.",
+    "status": "authored methodological guidance; not a theorem implication"
+  }
+]

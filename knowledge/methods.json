@@ -273,5 +273,265 @@
     "assumptions": "Track information revealed by every evaluation and distinguish exploratory, validation and confirmatory splits.",
     "check": "Freeze a final holdout; compare development gains to untouched confirmatory results and log prior accesses.",
     "pitfall": "Renaming a repeatedly inspected test set does not restore independence."
+  },
+  {
+    "id": "conformal",
+    "domain": "statistics",
+    "tags": [
+      "split conformal",
+      "exchangeability",
+      "prediction interval",
+      "共形预测",
+      "交换性"
+    ],
+    "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+    "source": {
+      "url": "https://arxiv.org/abs/2107.07511",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Exchangeable calibration and test scores permit a finite-sample marginal coverage guarantee using a corrected empirical quantile.",
+    "assumptions": "Fix the score construction independently of calibration, verify exchangeability, distinguish marginal from conditional coverage and handle ties.",
+    "check": "Test rank correction at small n, report coverage and interval size across groups without asserting conditional validity.",
+    "pitfall": "Marginal coverage does not imply groupwise coverage or risk certification."
+  },
+  {
+    "id": "multiplicity",
+    "domain": "statistics",
+    "tags": [
+      "holm",
+      "benjamini hochberg",
+      "multiple testing",
+      "fwer",
+      "多重检验",
+      "错误发现率"
+    ],
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+    "source": {
+      "url": "https://www.jstor.org/stable/4615733",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Holm's step-down procedure controls familywise error given valid individual p-values without requiring independence.",
+    "assumptions": "Define the family and valid null p-values; separate FWER from FDR objectives.",
+    "check": "Recompute adjusted p-values and simulate all-null and mixed-null families under dependence.",
+    "pitfall": "Multiplicity correction cannot repair invalid p-values or undisclosed adaptive hypothesis generation."
+  },
+  {
+    "id": "shift",
+    "domain": "statistics",
+    "tags": [
+      "covariate shift",
+      "distribution shift",
+      "weighted conformal",
+      "分布漂移",
+      "协变量偏移"
+    ],
+    "title": "Conformal Prediction Under Covariate Shift",
+    "source": {
+      "url": "https://arxiv.org/abs/1904.06019",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Weighted conformal methods can address specified covariate shift under a suitable weighted exchangeability construction.",
+    "assumptions": "Check invariant conditional response law, overlap and availability or estimation of density ratios; exact known-weight results do not automatically apply to estimated weights.",
+    "check": "Measure weight concentration, subgroup coverage and performance under conditional shift as a negative control.",
+    "pitfall": "Do not interpret arbitrary distribution drift as covariate shift."
+  },
+  {
+    "id": "equivalence",
+    "domain": "statistics",
+    "tags": [
+      "equivalence test",
+      "noninferiority",
+      "tost",
+      "等效性",
+      "非劣效"
+    ],
+    "title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+    "source": {
+      "url": "https://doi.org/10.1177/1948550617697177",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Equivalence requires rejecting effects outside a predeclared practically negligible interval, not failing to reject a zero-effect null.",
+    "assumptions": "Justify equivalence margin, estimand, error model and direction of hypotheses before inspection.",
+    "check": "Report a confidence interval relative to the margin and power under plausible effects.",
+    "pitfall": "A nonsignificant difference is not evidence of equivalence."
+  },
+  {
+    "id": "online-learning",
+    "domain": "theory",
+    "tags": [
+      "online learning",
+      "regret",
+      "expert advice",
+      "delayed feedback",
+      "在线学习",
+      "延迟反馈"
+    ],
+    "title": "Online Learning under Delayed Feedback",
+    "source": {
+      "url": "https://proceedings.mlr.press/v28/joulani13.html",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Feedback delay changes the information available to online learners and may increase regret relative to prompt feedback.",
+    "assumptions": "Define comparator, adversary, feedback availability, delay mechanism and whether losses are full information or bandit feedback.",
+    "check": "Compare matched online and hindsight policies; sweep delays and persistence separately.",
+    "pitfall": "An oracle using unavailable future losses is not a deployable baseline."
+  },
+  {
+    "id": "identifiability",
+    "domain": "theory",
+    "tags": [
+      "identifiability",
+      "impossibility",
+      "lower bound",
+      "fano",
+      "可辨识性",
+      "不可能性",
+      "下界"
+    ],
+    "title": "Information-theoretic lower bounds for distributed statistical estimation with communication constraints",
+    "source": {
+      "url": "https://arxiv.org/abs/1405.1532",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Information-theoretic lower bounds compare statistically hard alternatives under an explicit observation and resource model.",
+    "assumptions": "Specify parameter class, loss, observation channel, permitted adaptivity and divergence bounds; establish separation of alternatives.",
+    "check": "Construct two or more hard instances and verify the information calculation under the exact transcript model.",
+    "pitfall": "A lower bound under a restricted algorithm class does not imply one for all algorithms."
+  },
+  {
+    "id": "lyapunov",
+    "domain": "control",
+    "tags": [
+      "lyapunov",
+      "stability",
+      "asymptotic stability",
+      "李雅普诺夫",
+      "稳定性"
+    ],
+    "title": "Nonlinear Systems, Hassan K. Khalil",
+    "source": {
+      "url": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Lyapunov arguments connect positivity and decrease of a candidate function to specified stability properties under suitable hypotheses.",
+    "assumptions": "Specify equilibrium, domain, regularity, invariance and whether decrease is strict or semidefinite.",
+    "check": "Check derivative sign on boundaries and characterize the largest invariant set when using LaSalle.",
+    "pitfall": "Stability of an equilibrium does not itself guarantee collision avoidance or task completion."
+  },
+  {
+    "id": "robust-control",
+    "domain": "control",
+    "tags": [
+      "robust mpc",
+      "tube mpc",
+      "recursive feasibility",
+      "constraint tightening",
+      "鲁棒控制",
+      "递归可行"
+    ],
+    "title": "Robust model predictive control of constrained linear systems with bounded disturbances",
+    "source": {
+      "url": "https://doi.org/10.1016/j.automatica.2004.08.019",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Tube-based robust MPC can separate nominal planning from bounded error dynamics to enforce constraints under specified uncertainty.",
+    "assumptions": "Verify disturbance set, invariant error tube, tightened constraints, terminal ingredients and initial feasibility.",
+    "check": "Stress disturbances at the assumed boundary and log violations and feasibility at every update.",
+    "pitfall": "Nominal feasibility is not a robust recursive feasibility certificate."
+  },
+  {
+    "id": "forecast-comparison",
+    "domain": "forecasting",
+    "tags": [
+      "diebold mariano",
+      "predictive accuracy",
+      "loss differential",
+      "预测精度检验",
+      "损失差"
+    ],
+    "title": "Comparing Predictive Accuracy",
+    "source": {
+      "url": "https://doi.org/10.1080/07350015.1995.10524599",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Forecast accuracy comparisons can test a mean loss differential while accounting for temporal dependence.",
+    "assumptions": "Choose loss and horizon in advance; verify stationarity and long-run variance assumptions and consider small-sample limitations.",
+    "check": "Report paired loss differences, dependence-aware uncertainty and sensitivity to horizon and variance estimator.",
+    "pitfall": "Testing every horizon and model pair without accounting for selection can exaggerate evidence."
+  },
+  {
+    "id": "distribution-forecast",
+    "domain": "forecasting",
+    "tags": [
+      "probabilistic forecast",
+      "proper scoring rule",
+      "crps",
+      "log score",
+      "概率预测",
+      "适当评分"
+    ],
+    "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+    "source": {
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Strictly proper scoring rules incentivize truthful predictive distributions in expected score under their stated domain.",
+    "assumptions": "Specify forecast object, observation support, score orientation and integrability; compare identical forecast targets.",
+    "check": "Report proper scores together with calibration and sharpness diagnostics.",
+    "pitfall": "A calibrated but diffuse forecast can be uninformative; point error alone cannot assess a distribution."
+  },
+  {
+    "id": "llm-judge",
+    "domain": "evaluation",
+    "tags": [
+      "llm as a judge",
+      "llm-as-a-judge",
+      "position bias",
+      "judge agreement",
+      "大模型裁判",
+      "位置偏差"
+    ],
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "source": {
+      "url": "https://arxiv.org/abs/2306.05685",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Model judges can provide scalable comparative evaluation but may exhibit systematic preference biases.",
+    "assumptions": "Specify rubric, judge version, order, ties, independence and human reference sample.",
+    "check": "Swap answer order, blind system labels and report agreement and disagreement with independently collected human judgments.",
+    "pitfall": "Agreement among similar model judges is not ground truth."
+  },
+  {
+    "id": "ablation",
+    "domain": "evaluation",
+    "tags": [
+      "ablation study",
+      "factorial design",
+      "interaction effect",
+      "component contribution",
+      "消融实验",
+      "交互效应"
+    ],
+    "title": "Design and Analysis of Experiments, NIST/SEMATECH e-Handbook",
+    "source": {
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/pri.htm",
+      "locator": "landing page / cited work; inspect original theorem or protocol before relying on it",
+      "status": "reference pointer"
+    },
+    "claim": "Factorial comparisons can separate main effects and interactions when the design supports their estimation.",
+    "assumptions": "Define factors, levels, blocking, randomization and replicate units; hold tuning resources constant.",
+    "check": "Use matched seeds or units, compare component combinations and report interactions and uncertainty.",
+    "pitfall": "One-at-a-time ablations need not identify contributions when components interact."
   }
 ]

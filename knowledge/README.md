@@ -1,13 +1,21 @@
 # Research knowledge catalog
 
-The five broad orientation cards remain available through scripts/knowledge.py. The method catalog adds twelve focused, bilingual-searchable cards. Each separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
+The five broad orientation cards remain available through scripts/knowledge.py. The method catalog contains 24 focused cards across five domains and 34 directed methodological relationships. Each card separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
 
 ```sh
-python scripts/research_knowledge.py "learn then test risk control"
-python scripts/research_knowledge.py "控制屏障 安全滤波" --domain control
+python scripts/knowledge_graph.py --verify
+python scripts/knowledge_graph.py "learn then test risk control"
+python scripts/knowledge_graph.py "控制屏障 安全滤波" --domain control
 python scripts/research_knowledge.py "optional stopping block bootstrap" --budget 3000
 ```
 
-Matching uses normalized phrase tags, deterministic ranking, optional domain filtering and a serialized-card character budget. No match returns no cards. This is lexical retrieval, not semantic embeddings or a live literature index. Budget applies to individual compact JSON card lengths, not total formatted output or model tokens.
+The graph expands only outgoing relations from direct lexical matches, prioritizing checks and distinctions over complementary methods. Related cards may cross domains. It returns explicit links and rationales; no transitive theorem inference is performed. The graph budget counts compact serialized direct cards, related cards and relations, excluding metadata and pretty-print whitespace. The earlier search API remains unchanged.
 
-For each new entry provide a stable ID, domain, specific aliases, title, primary reference URL, source locator/status, method statement, assumptions, decisive check and pitfall. Verify the original source before quoting or using exact theorem assumptions. Keep unpublished papers and private evidence outside this public catalog. Tests exercise retrieval, schema and scope, not scientific correctness or model improvement.
+| Relation | Interpretation |
+| --- | --- |
+| requires_check | Investigate an additional methodological condition, not a universal prerequisite |
+| distinguish | Do not conflate two claims or guarantees |
+| extends_under_conditions | A related method addresses a specified extension under additional assumptions |
+| complements | A useful supporting analysis, not a logical implication |
+
+For new entries provide a stable ID, domain, specific aliases, title, primary reference URL, source locator/status, method statement, assumptions, decisive check and pitfall. For edges provide existing endpoints, typed relation, rationale and status. Verify original sources before quoting or using exact theorem assumptions. References are pointers, not a full-text corpus; no live literature synchronization or semantic embeddings. Keep unpublished research outside this public catalog. Tests exercise retrieval, schema and graph consistency, not scientific truth or model improvement.

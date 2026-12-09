@@ -4,7 +4,7 @@ from scripts.knowledge import retrieve
 
 class MethodCatalogTests(unittest.TestCase):
     def test_catalog(self):
-        self.assertEqual(len(load_cards()), 12)
+        self.assertEqual(len(load_cards()), 24)
     def test_specific_queries(self):
         for query, expected in [
             ("learn then test risk control","risk-control"),

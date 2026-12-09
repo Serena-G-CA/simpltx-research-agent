@@ -34,7 +34,7 @@ python scripts/paper_tasks.py verify
 | [latex_check.py](scripts/latex_check.py) | Inspect literal LaTeX references and dependencies |
 | [paper_audit.py](scripts/paper_audit.py) | Reconcile mapped manuscript values with CSV evidence |
 | [project.py](scripts/project.py), [record_run.py](scripts/record_run.py) | Maintain task state and record observed command runs |
-| [Research knowledge](knowledge/README.md) | Retrieve source-linked method cards by research question, in English or Chinese |
+| [Research knowledge](knowledge/README.md) | Retrieve source-linked methods and methodological relationships by research question |
 | [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
 ## Evaluation
