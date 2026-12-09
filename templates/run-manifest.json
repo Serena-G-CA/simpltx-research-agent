@@ -1,0 +1,11 @@
+{
+  "run_id": "replace-me",
+  "status": "NOT_RUN",
+  "command": [],
+  "exit_code": null,
+  "environment": {},
+  "seeds": [],
+  "inputs": [],
+  "outputs": [],
+  "notes": "Replace placeholders with actual metadata. Each artifact is {path,sha256} relative to manifest."
+}
