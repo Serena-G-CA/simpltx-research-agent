@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 0.19.0
+Version: 1.0.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
@@ -68,7 +68,9 @@ For experimental code proposals, named supplementary experiments and checkpointe
 
 Use `python -m scripts.evaluation_engine` for explicitly authorized private three-condition execution, `python -m scripts.publication_bridge` for PaperFig rendering and operator-supplied venue templates, and provider_http usage ledger options for reported token accounting. These are separate executable components; live model/Docker experiments and venue compliance are not established.
 
-Version 0.19.0 adds exact finite rational counterexample search, validation-only decision recommendations, private evidence-fingerprinted cross-project memory, and a PaperFig-to-TeX build pipeline. See [scientific execution guide](references/scientific-v019.md). Live provider comparisons and real publication toolchain validation remain outstanding.
+Scientific execution includes exact finite rational counterexample search, validation-only decision recommendations, private evidence-fingerprinted cross-project memory, and a PaperFig-to-TeX build pipeline. See [scientific execution guide](references/scientific-v019.md). Live provider comparisons and real publication toolchain validation remain outstanding.
+
+For independent paired confirmation, use scripts/paired_inference.py and references/paired-inference.md. Freeze the candidate and analysis protocol before opening the confirmation data. Report the independent unit and limitations of the sign test.
 
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 
