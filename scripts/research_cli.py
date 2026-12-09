@@ -1,0 +1,15 @@
+"""Single local entry point for research tools; no implicit external execution."""
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+TOOLS={"proof":"proof_search.py","reason":"reasoning_engine.py","experiment":"sandbox_candidate.py","research":"research_orchestrator.py","benchmark":"compare_models.py","paper-eval":"real_paper_eval.py","audit":"paper_audit.py","build":"paper_build.py"}
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("tool",choices=sorted(TOOLS))
+    p.add_argument("args",nargs=argparse.REMAINDER)
+    a=p.parse_args(argv)
+    return subprocess.call([sys.executable,str(ROOT/"scripts"/TOOLS[a.tool]),*a.args])
+if __name__=="__main__": raise SystemExit(main())

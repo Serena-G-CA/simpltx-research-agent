@@ -1,0 +1,49 @@
+{
+  "variables": [
+    "x",
+    "y"
+  ],
+  "goal": [
+    {
+      "coefficient": 1,
+      "powers": [
+        2,
+        0
+      ]
+    },
+    {
+      "coefficient": -2,
+      "powers": [
+        1,
+        1
+      ]
+    },
+    {
+      "coefficient": 1,
+      "powers": [
+        0,
+        2
+      ]
+    }
+  ],
+  "certificate": [
+    {
+      "square": [
+        {
+          "coefficient": 1,
+          "powers": [
+            1,
+            0
+          ]
+        },
+        {
+          "coefficient": -1,
+          "powers": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}
