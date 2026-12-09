@@ -7,7 +7,7 @@ try:
 except ImportError:
     from quality_gate import supplemental_requests
 
-def run(reviews,registry,out,max_jobs=3,allow=False):
+def run(reviews,registry,out,max_jobs=3,allow=False,before_execute=None):
     if not allow:raise ValueError("explicit execution authorization required")
     names=supplemental_requests(reviews,registry,max_jobs)
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
@@ -17,6 +17,7 @@ def run(reviews,registry,out,max_jobs=3,allow=False):
         if not isinstance(argv,list) or not argv or any(not isinstance(x,str) or not x for x in argv) or type(timeout) is not int or not 1<=timeout<=600:
             raise ValueError("trusted registry command and bounded timeout required")
         work=out/f"job-{i:02d}";work.mkdir()
+        if before_execute is not None: before_execute()
         try:
             with (work/"stdout.log").open("wb") as stdout,(work/"stderr.log").open("wb") as stderr:
                 p=subprocess.run(argv,cwd=work,stdout=stdout,stderr=stderr,timeout=timeout,check=False)
