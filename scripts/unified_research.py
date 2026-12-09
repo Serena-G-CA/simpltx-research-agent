@@ -13,6 +13,7 @@ from .supplements import run as supplements
 from .paper_build import report
 from .quality_gate import gate
 from .sandbox_candidate import generate_and_test
+from .run_budget import RunBudget
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -47,6 +48,15 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             if p.is_absolute() and p.is_file():
                 command_hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
     identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf, allow_candidate], sort_keys=True).encode()).hexdigest()
+    budget = None
+    if "global_budget" in c:
+        if not resume and out.exists():
+            raise ValueError("output already exists")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        budget = RunBudget(out.with_name(out.name + ".budget.json"), c["global_budget"], identity, resume)
+    def reserve(kind, stage):
+        if budget is not None:
+            budget.reserve(kind, stage)
     def check_inputs():
         if freeze(inputs) != frozen or load(config) != c:
             raise ValueError("research inputs or configuration changed")
@@ -61,7 +71,16 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             return result
         return wrapped
     def validation(w, prev):
-        s = search(c["search"], inputs, w/"search")
+        if budget is None:
+            s = search(c["search"], inputs, w/"search")
+        else:
+            def evaluator(argv, work, request, timeout):
+                reserve("experiment", "validation")
+                rc, stdout, stderr = command(argv, work, json.dumps(request), timeout)
+                (work/"stdout.log").write_text(stdout)
+                (work/"stderr.log").write_text(stderr)
+                return rc
+            s = search(c["search"], inputs, w/"search", runner=evaluator)
         return {"ok": s["status"] == "COMPLETE", "status": s["status"]}
     def candidate_stage(w, prev):
         if candidate is None:
@@ -69,7 +88,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             return {"ok":True}
         rows=generate_and_test(lambda system,user: call(c["model_id"],system,user,w),
             candidate["task"],candidate["image"],w/"execution",candidate.get("attempts",3),
-            candidate.get("timeout",30),True,metric_names=candidate["metric_names"])
+            candidate.get("timeout",30),True,metric_names=candidate["metric_names"], **({"before_execute": lambda: reserve("candidate", "candidate")} if budget is not None else {}))
         successful=[x for x in rows if x["status"]=="EXECUTED"]
         payload={"status":"EXECUTED" if successful else "FAILED","attempts":rows,
                  "scope":"untrusted exploratory generated-code output; not scientific evidence"}
@@ -86,7 +105,15 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             json.dump(ledger, f)
         with (package/"simpltx-candidate-exploratory.json").open("x") as f:
             json.dump(load(prev["candidate"]/"candidate.json"),f)
-        state = draft_run(config, package, w/"draft", True, True, network)
+        if budget is None:
+            state = draft_run(config, package, w/"draft", True, True, network)
+        else:
+            def draft_runner(argv, work, payload, timeout):
+                request = json.loads(payload)
+                kind = "experiment" if "protocol" in request and "inputs" in request else "model"
+                reserve(kind, "draft")
+                return command(argv, work, payload, timeout)
+            state = draft_run(config, package, w/"draft", True, True, network, runner=draft_runner)
         if state["status"] != "DRAFT_READY":
             return {"ok": False}
         source = (w/"draft"/state["draft"]).resolve()
@@ -95,6 +122,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         shutil.copyfile(source, w/"draft.md")
         return {"ok": True}
     def call(label, system, user, work):
+        reserve("model", "review_or_candidate")
         rc, stdout, _ = command(c["review_models"][label], work, json.dumps({"system":system,"user":user}), c["timeout"])
         if rc or not stdout.strip():
             raise RuntimeError("model call failed")
@@ -109,7 +137,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
     def supplement(w, prev):
         review_data = load(prev["review"]/"review/review.json")
         requests = review_data["rounds"][-1]["reviews"] if review_data["status"] == "UNRESOLVED" else []
-        rows = supplements(requests, c.get("supplement_registry",{}), w/"jobs", c.get("max_supplements",3), True)
+        rows = supplements(requests, c.get("supplement_registry",{}), w/"jobs", c.get("max_supplements",3), True, **({"before_execute": lambda: reserve("experiment", "supplement")} if budget is not None else {}))
         return {"ok": True, "observed": sum(x["status"] == "OBSERVED" for x in rows)}
     def confirm(w, prev):
         previous = load(prev["review"]/"review/review.json")
@@ -138,6 +166,8 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
     state=checkpoint(out,identity,stages,resume)
     if state["status"] == "COMPLETE":
         state["artifact_gate"]=load(out/state["stages"]["verify"]["directory"]/"gate.json")
+    if budget is not None:
+        state["global_budget"] = budget.summary()
     return state
 
 def main():
