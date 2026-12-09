@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 0.10.0
+Version: 0.11.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
@@ -55,6 +55,8 @@ Before delivery, re-read the changed passages and their dependencies. Check prev
 - With explicit permission and configured providers, use references/adversarial.md for separate blind review calls. Otherwise perform a skeptical second pass and label it as single-model review, not independent confirmation.
 
 For source discovery, hybrid retrieval, theorem sketches, gap hypotheses, evidence localization and benchmark protocols, read references/research-intelligence.md. Use the actual tools when warranted; metadata and retrieval scores are not evidence of scientific validity or novelty.
+
+Use scripts/literature_pipeline.py to build a private source-passage index from lawfully obtained local papers. Use scripts/real_paper_eval.py to freeze evaluation packages and aggregate blinded grades. Do not claim live evaluation without actual model outputs and independent grades.
 
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 

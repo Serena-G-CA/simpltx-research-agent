@@ -8,7 +8,11 @@
     "proof_sketch": "Let m0 be the number of true nulls. If any true null is rejected, the smallest true-null p-value must be <=alpha/m0. Union bound over m0 valid p-values gives <=alpha.",
     "counterexample": "If a null p-value is always zero, m=1 gives FWER 1, violating validity.",
     "source": "https://www.jstor.org/stable/4615733",
-    "status": "authored proof sketch; source pointer, not formal verification"
+    "status": "authored proof sketch; source pointer, not formal verification",
+    "dependencies": [
+      "union-bound"
+    ],
+    "boundary": "Applies only under the stated assumptions; check source version and exact claim before use."
   },
   {
     "id": "split-rank",
@@ -19,7 +23,9 @@
     "proof_sketch": "With randomized tie-breaking the test rank is uniform on 1..n+1. Rank <=k ensures coverage; ignoring tie-breaking can only enlarge the covered event.",
     "counterexample": "Calibration scores all zero and test score always one violates exchangeability and gives zero coverage for k<=n.",
     "source": "https://arxiv.org/abs/2107.07511",
-    "status": "authored proof sketch; source pointer, not formal verification"
+    "status": "authored proof sketch; source pointer, not formal verification",
+    "dependencies": [],
+    "boundary": "Applies only under the stated assumptions; check source version and exact claim before use."
   },
   {
     "id": "convex-kkt",
@@ -30,7 +36,12 @@
     "proof_sketch": "The convex Lagrangian has zero gradient at the candidate, so it attains its global minimum there. Complementarity gives objective equality; for feasible competitors L<=objective.",
     "counterexample": "For unconstrained f(x)=-x^2, x=0 is stationary but not a minimum.",
     "source": "https://web.stanford.edu/~boyd/cvxbook/",
-    "status": "authored proof sketch; source pointer, not formal verification"
+    "status": "authored proof sketch; source pointer, not formal verification",
+    "dependencies": [
+      "convex-first-order",
+      "weak-duality"
+    ],
+    "boundary": "Applies only under the stated assumptions; check source version and exact claim before use."
   },
   {
     "id": "union-bound",
@@ -41,6 +52,509 @@
     "proof_sketch": "Pointwise the indicator of the union is at most the sum of individual indicators; take expectations.",
     "counterexample": "Equality need not hold: two identical events of probability 1/2 have union probability 1/2, not 1.",
     "source": "https://www.probabilitycourse.com/chapter1/1_3_3_finding_probabilities.php",
+    "status": "authored proof sketch; source pointer, not formal verification",
+    "dependencies": [],
+    "boundary": "Applies only under the stated assumptions; check source version and exact claim before use."
+  },
+  {
+    "id": "markov",
+    "method": "multiplicity",
+    "title": "Markov inequality",
+    "assumptions": "X>=0, E X finite, t>0",
+    "statement": "P(X>=t)<=E X/t.",
+    "proof_sketch": "X>=t 1{X>=t}; take expectations.",
+    "counterexample": "X=-1 a.s. gives a negative right side if nonnegativity is dropped.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "chebyshev",
+    "method": "dependence",
+    "title": "Chebyshev inequality",
+    "assumptions": "Finite variance, t>0",
+    "statement": "P(|X-E X|>=t)<=Var(X)/t^2.",
+    "proof_sketch": "Apply Markov to the squared centered variable.",
+    "counterexample": "A Cauchy variable lacks the required finite moments.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "jensen",
+    "method": "optimization",
+    "title": "Jensen inequality",
+    "assumptions": "Convex phi, integrable X and phi(X)",
+    "statement": "phi(E X)<=E phi(X).",
+    "proof_sketch": "Apply a supporting affine minorant at E X and take expectations (or use the defining convexity and approximation).",
+    "counterexample": "phi(x)=-x^2 and X=±1 reverses the inequality.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "cauchy-schwarz",
+    "method": "optimization",
+    "title": "Cauchy–Schwarz",
+    "assumptions": "Vectors in a real inner-product space",
+    "statement": "|<x,y>|<=||x||||y||.",
+    "proof_sketch": "Minimize ||x-ty||^2 over real t; the zero vector case is trivial.",
+    "counterexample": "A bilinear indefinite form is not an inner product; the bound need not hold.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "variance-sum",
+    "method": "dependence",
+    "title": "Variance of a sum",
+    "assumptions": "Finite second moments",
+    "statement": "Var(sum X_i)=sum Var(X_i)+2 sum_{i<j} Cov(X_i,X_j).",
+    "proof_sketch": "Expand the square of the centered sum.",
+    "counterexample": "If X_1=X_2 with variance 1, the variance of their sum is 4, not 2.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "total-expectation",
+    "method": "causal",
+    "title": "Law of iterated expectations",
+    "assumptions": "Integrable X; G subset H are sigma fields",
+    "statement": "E[E[X|H]|G]=E[X|G].",
+    "proof_sketch": "Both sides are G-measurable and have the same integrals over each G-event by conditional expectation's defining property.",
+    "counterexample": "With nonintegrable signed variables the expectations may be undefined.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "total-variance",
+    "method": "dependence",
+    "title": "Law of total variance",
+    "assumptions": "X square-integrable",
+    "statement": "Var(X)=E Var(X|G)+Var(E[X|G]).",
+    "proof_sketch": "Write X-E X as residual plus conditional mean deviation; the cross term has zero expectation.",
+    "counterexample": "Ignoring the between-group term fails when X is itself G-measurable and nonconstant.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "total-expectation"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "weak-lln",
+    "method": "dependence",
+    "title": "Weak law with finite variance",
+    "assumptions": "IID X_i with finite variance sigma^2",
+    "statement": "Sample mean converges in probability to mu.",
+    "proof_sketch": "Variance of mean equals sigma^2/n; apply Chebyshev.",
+    "counterexample": "If every X_i is the same nondegenerate X, the sample mean never concentrates.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "chebyshev",
+      "variance-sum"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "bonferroni",
+    "method": "multiplicity",
+    "title": "Bonferroni FWER",
+    "assumptions": "m fixed hypotheses; each true-null p-value super-uniform",
+    "statement": "Reject p_i<=alpha/m; FWER<=alpha.",
+    "proof_sketch": "Apply the union bound over true nulls; each event probability <=alpha/m.",
+    "counterexample": "Invalid p-values identically zero violate the guarantee.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [
+      "union-bound"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "sidak",
+    "method": "multiplicity",
+    "title": "Sidak simultaneous test",
+    "assumptions": "Independent true-null uniform p-values; m fixed tests",
+    "statement": "Threshold 1-(1-alpha)^(1/m) controls FWER at alpha.",
+    "proof_sketch": "For m0 true nulls the no-rejection probability is (1-threshold)^m0 >=1-alpha.",
+    "counterexample": "For two uniform p-values U and 1-U, disjoint rejection events at a small threshold give larger FWER than independence.",
+    "source": "https://www.stat.cmu.edu/~larry/all-of-statistics/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "pvalue-transform",
+    "method": "multiplicity",
+    "title": "Probability integral transform",
+    "assumptions": "Continuous CDF F for X",
+    "statement": "F(X) is uniform on [0,1].",
+    "proof_sketch": "Use generalized quantiles and continuity of F to compute P(F(X)<=u)=u.",
+    "counterexample": "For Bernoulli X, F(X) has atoms and is not uniform.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "ville",
+    "method": "sequential",
+    "title": "Ville maximal inequality",
+    "assumptions": "Nonnegative supermartingale M_t, E M_0<=1; discrete time",
+    "statement": "P(sup_t M_t>=1/alpha)<=alpha for 0<alpha<1.",
+    "proof_sketch": "Stop at the first crossing or a finite horizon; bounded optional sampling gives E M_stop<=1. Take increasing horizons.",
+    "counterexample": "M_t=2^t is nonnegative but not a supermartingale.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "martingale-diff",
+    "method": "sequential",
+    "title": "Orthogonality of martingale differences",
+    "assumptions": "Square-integrable adapted D_t, E[D_t|F_{t-1}]=0",
+    "statement": "For s<t, E[D_s D_t]=0.",
+    "proof_sketch": "D_s is F_{t-1}-measurable; condition on F_{t-1}.",
+    "counterexample": "Repeated identical centered increments are correlated and lack the conditional mean-zero property.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "total-expectation"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "azuma",
+    "method": "sequential",
+    "title": "Azuma–Hoeffding inequality",
+    "assumptions": "Martingale with |M_i-M_{i-1}|<=c_i a.s., deterministic c_i",
+    "statement": "P(M_n-M_0>=t)<=exp(-t^2/(2 sum c_i^2)) for t>0 and positive sum.",
+    "proof_sketch": "Conditional Hoeffding lemma bounds the increment MGF; iterate conditional expectations, apply Markov and optimize lambda.",
+    "counterexample": "Unbounded heavy-tailed increments do not satisfy the bounded increment assumption.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "markov",
+      "total-expectation"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "hoeffding",
+    "method": "sequential",
+    "title": "Hoeffding inequality",
+    "assumptions": "Independent X_i in [a_i,b_i] a.s.",
+    "statement": "P(sum(X_i-E X_i)>=t)<=exp(-2t^2/sum(b_i-a_i)^2) for positive denominator.",
+    "proof_sketch": "Apply Hoeffding's bounded-variable MGF lemma, multiply by independence, then optimize the exponential Markov bound.",
+    "counterexample": "Identical shared Bernoulli variables violate independence and need not concentrate.",
+    "source": "https://arxiv.org/abs/1810.08240",
+    "dependencies": [
+      "markov"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "kl-nonnegative",
+    "method": "identifiability",
+    "title": "Gibbs inequality",
+    "assumptions": "Probability mass functions p,q on a finite set; p supported by q",
+    "statement": "KL(p||q)>=0, equality iff p=q.",
+    "proof_sketch": "Use -log x>=1-x for x=q_i/p_i on positive p_i, sum weighted by p_i.",
+    "counterexample": "If q is an unnormalized positive measure the nonnegativity conclusion can fail.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "jensen"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "data-processing",
+    "method": "identifiability",
+    "title": "KL data processing for deterministic maps",
+    "assumptions": "Finite p,q with p absolutely continuous w.r.t. q; map T",
+    "statement": "KL(T#p||T#q)<=KL(p||q).",
+    "proof_sketch": "Group by fibers of T; conditional KL decomposition leaves a nonnegative remainder.",
+    "counterexample": "A transformation that depends on the unknown generating distribution is not a common map.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "kl-nonnegative"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "fano",
+    "method": "identifiability",
+    "title": "Fano inequality (finite labels)",
+    "assumptions": "Uniform label V on M>=2 values; estimator from Y; natural logs",
+    "statement": "P(error)>=1-(I(V;Y)+log 2)/log M.",
+    "proof_sketch": "Condition on the error indicator: H(V|Y)<=log 2+P(error) log(M-1); substitute H(V)=log M.",
+    "counterexample": "For a highly concentrated nonuniform prior, the uniform-prior expression is not valid.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "importance",
+    "method": "off-policy",
+    "title": "Importance sampling identity",
+    "assumptions": "Finite probability spaces; target p supported by proposal q; integrable f",
+    "statement": "E_q[(p/q)f]=E_p[f].",
+    "proof_sketch": "Expand the finite sum and cancel q on its support.",
+    "counterexample": "If p puts mass where q=0, the corresponding target contribution cannot be recovered.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "conditional-expectation-projection",
+    "method": "causal",
+    "title": "Conditional mean minimizes squared error",
+    "assumptions": "X square-integrable; G-measurable square-integrable predictors",
+    "statement": "E[(X-g)^2] is minimized by g=E[X|G].",
+    "proof_sketch": "Expand around the conditional mean; the mixed term vanishes by conditioning.",
+    "counterexample": "For absolute loss, a conditional median rather than mean minimizes risk.",
+    "source": "https://www.probabilitycourse.com/",
+    "dependencies": [
+      "total-expectation"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "convex-first-order",
+    "method": "optimization",
+    "title": "First-order convexity inequality",
+    "assumptions": "Differentiable convex f on an open convex domain",
+    "statement": "f(y)>=f(x)+grad f(x)^T(y-x).",
+    "proof_sketch": "Apply one-dimensional convexity to the segment from x to y and take the derivative at zero.",
+    "counterexample": "f(x)=-x^2 violates the lower tangent bound.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "convex-stationary",
+    "method": "optimization",
+    "title": "Stationary point sufficiency",
+    "assumptions": "Differentiable convex f on an open convex domain",
+    "statement": "grad f(x*)=0 implies global minimality.",
+    "proof_sketch": "Use the first-order convexity inequality at x*.",
+    "counterexample": "For f(x)=-x^2, zero is a stationary maximum.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "convex-first-order"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "strong-convex-unique",
+    "method": "optimization",
+    "title": "Strong convexity and uniqueness",
+    "assumptions": "mu>0 strongly convex f on a convex set; minimizer exists",
+    "statement": "The minimizer is unique.",
+    "proof_sketch": "If two distinct minimizers existed, the midpoint strong convexity bound would be strictly below their common minimum.",
+    "counterexample": "A constant convex function has infinitely many minimizers.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "weak-duality",
+    "method": "optimization",
+    "title": "Lagrangian weak duality",
+    "assumptions": "Minimization with inequalities g<=0, equalities h=0; lambda>=0",
+    "statement": "inf_x L(x,lambda,nu)<=primal optimal value.",
+    "proof_sketch": "For each feasible x, L(x)<=f(x); take infima.",
+    "counterexample": "For min x subject to x>=0, a negative multiplier may produce an invalid lower-bound argument.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "projection",
+    "method": "optimization",
+    "title": "Euclidean projection characterization",
+    "assumptions": "Nonempty closed convex C in finite-dimensional Euclidean space",
+    "statement": "p=proj_C(x) iff p in C and <x-p,y-p><=0 for all y in C.",
+    "proof_sketch": "Necessity: derivative of squared distance along p-to-y segment; sufficiency: expand ||x-y||^2.",
+    "counterexample": "For C={-1,1}, x=0, projections are not unique and the characterization fails.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "projection-nonexpansive",
+    "method": "optimization",
+    "title": "Projection nonexpansiveness",
+    "assumptions": "Nonempty closed convex C in Euclidean space",
+    "statement": "||P_C x-P_C y||<=||x-y||.",
+    "proof_sketch": "Add the two projection variational inequalities to get ||p-q||^2<=<x-y,p-q>; apply Cauchy–Schwarz.",
+    "counterexample": "Projection on a disconnected set can jump across a tie.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [
+      "projection",
+      "cauchy-schwarz"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "spectral",
+    "method": "optimization",
+    "title": "Real symmetric spectral theorem",
+    "assumptions": "Real symmetric square matrix A",
+    "statement": "There is an orthonormal eigenbasis and real eigenvalues.",
+    "proof_sketch": "Maximize Rayleigh quotient on the unit sphere; its stationary maximizer is an eigenvector. Orthogonal complement is invariant; induct.",
+    "counterexample": "A real rotation by 90 degrees has no real eigenvectors.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "rayleigh",
+    "method": "optimization",
+    "title": "Rayleigh quotient bounds",
+    "assumptions": "Real symmetric A; x nonzero",
+    "statement": "lambda_min<=x^T A x/||x||^2<=lambda_max.",
+    "proof_sketch": "Expand x in an orthonormal eigenbasis; quotient is a convex combination of eigenvalues.",
+    "counterexample": "For a nonsymmetric matrix, the quadratic form reflects its symmetric part, not necessarily its eigenvalues.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [
+      "spectral"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "psd-gram",
+    "method": "optimization",
+    "title": "Gram matrices are PSD",
+    "assumptions": "Real vectors v_i; G_ij=<v_i,v_j>",
+    "statement": "G is symmetric PSD.",
+    "proof_sketch": "For any a, a^T G a=||sum a_i v_i||^2>=0.",
+    "counterexample": "An arbitrary symmetric matrix such as diag(1,-1) is not a Gram matrix.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "rank-nullity",
+    "method": "optimization",
+    "title": "Rank–nullity",
+    "assumptions": "Linear map T on finite-dimensional domain V",
+    "statement": "dim V=dim ker T+dim im T.",
+    "proof_sketch": "Extend a kernel basis to a domain basis; images of added basis elements form an image basis.",
+    "counterexample": "Infinite-dimensional spaces require cardinal dimension arguments; finite arithmetic does not apply.",
+    "source": "https://linear.axler.net/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "banach",
+    "method": "optimization",
+    "title": "Banach contraction theorem",
+    "assumptions": "Nonempty complete metric space; self-map T with Lipschitz constant q<1",
+    "statement": "Unique fixed point; iterates converge geometrically.",
+    "proof_sketch": "Successive distances decay as q^k, so iterates are Cauchy; completeness gives limit, continuity gives fixed point; contraction gives uniqueness.",
+    "counterexample": "T(x)=x/2 on (0,1) is a contraction but has no fixed point in that incomplete space.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "bellman-contraction",
+    "method": "online-learning",
+    "title": "Discounted Bellman optimality contraction",
+    "assumptions": "Finite MDP; bounded reward; discount 0<=gamma<1",
+    "statement": "||TV-TW||_infty<=gamma||V-W||_infty; unique fixed point.",
+    "proof_sketch": "Difference of maxima bounded by max difference; stochastic transition rows average differences. Apply Banach.",
+    "counterexample": "At gamma=1, a zero-reward self-loop has every constant as a fixed point.",
+    "source": "http://incompleteideas.net/book/the-book-2nd.html",
+    "dependencies": [
+      "banach"
+    ],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "lyapunov-stability",
+    "method": "lyapunov",
+    "title": "Local Lyapunov stability",
+    "assumptions": "Autonomous locally Lipschitz dynamics, equilibrium 0; C1 positive-definite V near 0; dot V<=0",
+    "statement": "Equilibrium is Lyapunov stable locally.",
+    "proof_sketch": "Choose a sufficiently small compact sublevel inside any prescribed neighborhood using positivity on its boundary; nonincrease prevents exit.",
+    "counterexample": "For dot x=x, V=x^2 has positive derivative and equilibrium is unstable.",
+    "source": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "linear-hurwitz",
+    "method": "lyapunov",
+    "title": "Hurwitz linear stability",
+    "assumptions": "Finite real matrix A with all eigenvalues strictly negative real part",
+    "statement": "dot x=A x is exponentially stable.",
+    "proof_sketch": "Jordan form gives polynomial times decaying exponential terms, bounded by a slower exponential.",
+    "counterexample": "A zero eigenvalue permits constant nonzero solutions; nonpositive real parts alone do not imply decay.",
+    "source": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "discrete-lyapunov",
+    "method": "lyapunov",
+    "title": "Discrete Lyapunov decrease",
+    "assumptions": "V positive definite near equilibrium; V(F(x))<=rho V(x), 0<=rho<1; invariant local domain",
+    "statement": "V(x_k)<=rho^k V(x_0).",
+    "proof_sketch": "Iterate the one-step bound; positive definiteness gives convergence on compact sublevels.",
+    "counterexample": "V(F(x))<=V(x) alone allows F(x)=x.",
+    "source": "https://www.egr.msu.edu/~khalil/NonlinearSystems/",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
+    "status": "authored proof sketch; source pointer, not formal verification"
+  },
+  {
+    "id": "brier-proper",
+    "method": "distribution-forecast",
+    "title": "Binary Brier score propriety",
+    "assumptions": "Y Bernoulli(p); forecast q in [0,1]",
+    "statement": "Expected squared forecast loss minimized uniquely at q=p.",
+    "proof_sketch": "E(q-Y)^2=(q-p)^2+p(1-p).",
+    "counterexample": "Threshold accuracy does not uniquely reward truthful probabilities.",
+    "source": "https://doi.org/10.1198/016214506000001437",
+    "dependencies": [],
+    "boundary": "Do not extend beyond the stated assumptions; the counterexample illustrates a limitation.",
     "status": "authored proof sketch; source pointer, not formal verification"
   }
 ]

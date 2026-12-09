@@ -40,7 +40,7 @@ class ResearchStackTests(unittest.TestCase):
             self.assertEqual(locate(p,"claim","bad")["status"],"hash_mismatch")
             self.assertEqual(r["entailment"],"not assessed")
     def test_registries(self):
-        self.assertEqual(len(load("theorems")),4)
+        self.assertEqual(len(load("theorems")),40)
         self.assertEqual(len(load("benchmarks")),7)
         self.assertEqual(lookup("benchmarks","METR-LA")[0]["id"],"METR-LA")
     def test_gap(self):

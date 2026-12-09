@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+- Added private literature pipeline with optional metadata discovery, local PDF/text extraction, hashed source snapshots and ranked passage candidates.
+- Expanded theorem library to 40 entries with proof sketches, counterexamples, boundaries and validated acyclic dependency links.
+- Added private paper package freezing, randomized blind IDs and complete paired-score aggregation with fatal and failed outcomes retained.
+- No live full-text download, cross-model experiment, or formal theorem verification claimed.
+
+
 ## 0.10.0
 - Added opt-in arXiv, OpenAlex and Crossref metadata adapters with DOI grouping and provider failure accounting.
 - Added BM25 and optional caller-supplied embedding-vector fusion, four theorem sketches, seven benchmark protocols, graph-derived gap hypotheses and local exact evidence location.
