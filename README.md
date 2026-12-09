@@ -19,6 +19,16 @@ Python 3.10 or later is sufficient for the local checks. External models and exe
 
 For manuscript revision, supply the manuscript, source and experimental evidence. Specify the target venue and the permitted experiment budget.
 
+## Local tools
+
+```sh
+python scripts/research_cli.py proof examples/polynomial-proof.json
+python scripts/research_cli.py workbench /path/to/runs dashboard.html
+python scripts/research_cli.py paper-run --help
+```
+
+The paper runner collects actual provider outputs only after explicit authorization; independent grading is still required. The dashboard is a read-only local HTML report.
+
 ## Components
 
 | Component | Reference |
@@ -41,4 +51,4 @@ Keep unpublished research and credentials outside the repository. A redistributi
 
 ## Version
 
-1.0.0. See [release notes](CHANGELOG.md).
+1.1.0. See [release notes](CHANGELOG.md).

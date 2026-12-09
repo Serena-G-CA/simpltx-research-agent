@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.1.0
+
+- Exact rational polynomial certificates and nonlinear counterexample search.
+- Unified CLI and local read-only research dashboard.
+- Authorized paper comparison execution with frozen inputs and blind output collection.
+- Live provider scores remain unmeasured; license selection remains pending.
+
+
 ## 1.0.0
 
 Initial numbered release of the research framework.
