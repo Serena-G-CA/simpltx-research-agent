@@ -13,3 +13,7 @@ private-output/
 
 private-compare.json
 private-comparison/
+
+context.json
+private-context*.json
+private-issues*.json

@@ -10,3 +10,5 @@ For small edits, use only the relevant steps.
 6. Deliver revised source and PDF when requested and feasible, concise changes, verification status and material blockers. A clean compilation is not scientific validation. If file tools are missing, provide an exact patch or revised text and say what was not applied.
 
 For LaTeX, run `python scripts/latex_check.py path/to/main.tex` before compiling. It follows literal local input/include references and checks explicit labels, citations and graphics; inspect warnings for unsupported dynamic macros. It is not a substitute for a TeX build or rendered-page review. Keep original data immutable. See the public file-level revision exercises under evals/paper_tasks/ for examples of evidence-bound repairs.
+
+For repeated revisions use references/revision-memory.md. For a bounded sequence of experiments use references/experiment-loop.md. Maintain stable issue IDs and re-inspect changed source or data when hashes differ; do not let a summary replace the underlying evidence.

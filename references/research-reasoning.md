@@ -23,3 +23,7 @@ For a manuscript change, inspect dependent statements in the abstract, introduct
 ## Working with a single model
 
 A second pass should use the original sources and evaluate the final candidate, not simply repeat the initial answer. Try to refute it using a different derivation, independently authored calculation or alternative hypothesis. When tools exist, verify with code and real evidence. Do not describe this as an independent model review. External reviews are optional, not a prerequisite for the normal skill.
+
+## Choose between candidate directions
+
+When the central claim is weak, compare at least two genuinely different repairs: a stronger result with justified new assumptions, a narrower but rigorous claim, or a different mechanism. For each, identify the unresolved lemma or experiment, cost, and what would make the direction fail. Prefer the repair that changes the scientific conclusion over additional cosmetic ablations. If evidence supports only a negative result, consider whether that result is itself important, without manufacturing a positive mechanism. Keep the final choice grounded in the paper's question rather than venue prestige.

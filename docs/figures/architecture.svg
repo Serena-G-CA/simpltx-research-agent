@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="176" viewBox="0 0 960 176" role="img" aria-labelledby="t"><title id="t">Paper revision workflow</title><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#656565"/></marker></defs><rect width="960" height="176" fill="white"/><g font-family="'Times New Roman','Liberation Serif',serif" fill="#252525"><rect x="20" y="24" width="200" height="66" fill="#fff" stroke="#9b9b9b" stroke-width="1"/><text x="120" y="51" font-size="20" font-weight="bold" text-anchor="middle">Read the paper</text><text x="120" y="73" font-size="16" font-weight="normal" text-anchor="middle">Source and results</text><rect x="260" y="24" width="200" height="66" fill="#fff" stroke="#9b9b9b" stroke-width="1"/><text x="360" y="51" font-size="20" font-weight="bold" text-anchor="middle">Find the weak claim</text><text x="360" y="73" font-size="16" font-weight="normal" text-anchor="middle">Theory or evidence</text><rect x="500" y="24" width="200" height="66" fill="#fff" stroke="#9b9b9b" stroke-width="1"/><text x="600" y="51" font-size="20" font-weight="bold" text-anchor="middle">Test and revise</text><text x="600" y="73" font-size="16" font-weight="normal" text-anchor="middle">Run or narrow claims</text><rect x="740" y="24" width="200" height="66" fill="#eef1ee" stroke="#9b9b9b" stroke-width="1"/><text x="840" y="51" font-size="20" font-weight="bold" text-anchor="middle">Verify and deliver</text><text x="840" y="73" font-size="16" font-weight="normal" text-anchor="middle">Source and open issues</text><path d="M220 57H260" fill="none" stroke="#656565" stroke-width="1.3" marker-end="url(#a)"/><path d="M460 57H500" fill="none" stroke="#656565" stroke-width="1.3" marker-end="url(#a)"/><path d="M700 57H740" fill="none" stroke="#656565" stroke-width="1.3" marker-end="url(#a)"/><path d="M840 90V136H600V90" fill="none" stroke="#656565" stroke-width="1.3" marker-end="url(#a)"/><text x="720" y="159" font-size="15" font-weight="normal" text-anchor="middle">Unresolved claims return to revision</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence-linked paper revision</title>
+  <desc id="desc">The manuscript and underlying research enter a joint review, followed by a source revision and verification. Unresolved objections return to investigation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#59636a"/></marker>
+    <style>
+      text {font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif; fill:#20272a;}
+      .head {font-size:23px; font-weight:bold;}
+      .body {font-size:18px; fill:#4b555a;}
+      .note {font-size:17px; font-style:italic; fill:#52605e;}
+      .edge {fill:none;stroke:#59636a;stroke-width:1.6;stroke-linejoin:round;marker-end:url(#arrow);}
+    </style>
+  </defs>
+  <rect width="1000" height="290" fill="#ffffff"/>
+  <g stroke="#c0c8ca" stroke-width="1.1" fill="#ffffff">
+    <rect x="24" y="29" width="225" height="88"/>
+    <rect x="24" y="147" width="225" height="88"/>
+    <rect x="354" y="83" width="265" height="99" fill="#f5f6f5"/>
+    <rect x="720" y="83" width="256" height="99" fill="#edf2ee" stroke="#7c9488"/>
+  </g>
+  <g>
+    <text class="head" x="41" y="59">Manuscript</text>
+    <text class="body" x="41" y="84">Claims, definitions,</text>
+    <text class="body" x="41" y="104">theorem statements</text>
+    <text class="head" x="41" y="177">Evidence</text>
+    <text class="body" x="41" y="202">Proofs, code, data,</text>
+    <text class="body" x="41" y="222">related work</text>
+    <text class="head" x="373" y="117">Investigate and test</text>
+    <text class="body" x="373" y="143">Counterexamples, controls,</text>
+    <text class="body" x="373" y="163">recomputation</text>
+    <text class="head" x="739" y="117">Revise and verify</text>
+    <text class="body" x="739" y="143">Source changes, checked</text>
+    <text class="body" x="739" y="163">claims, remaining issues</text>
+  </g>
+  <path class="edge" d="M249 73H299V132H354"/>
+  <path class="edge" d="M249 191H299V132H354"/>
+  <path class="edge" d="M619 132H720"/>
+  <path class="edge" d="M848 182V249H486V182" stroke-dasharray="5 4"/>
+  <text class="note" x="667" y="272" text-anchor="middle">Revisit unresolved objections</text>
+</svg>

@@ -1,39 +1,47 @@
 # SIMPLTX Research Agent
 
-A skill for developing and revising research papers in machine learning, statistics and related fields. It works with a language model that can read files and use research tools.
+A research skill for developing and revising papers in machine learning, statistics and related fields.
 
-## Use
+![A paper revision links claims to evidence, tests objections, and updates the source.](docs/figures/architecture.svg)
 
-Install this repository in an Agent Skills-compatible host. In an ordinary chat, ask the assistant to read [SKILL.md](SKILL.md) and the relevant references. A link alone does not activate the skill.
+## Getting started
 
-Give it the current paper, source files, experiment outputs and target venue. For example:
+Install the repository directory in an Agent Skills-compatible host, or ask a tool-enabled assistant to read [SKILL.md](SKILL.md) and the relevant references. A link alone does not activate a skill.
 
-> Use SIMPLTX to revise this paper for ICML. Find the central weakness, check the theory and experimental evidence, carry out feasible repairs and revise the actual source. Return the revised files and any unresolved issues.
+For a paper revision, provide the current manuscript, source and experiment outputs:
 
-The core skill requires no separate model API key. Optional external model calls require explicit permission and provider credentials.
+> Use SIMPLTX to revise this paper for ICML. Find the weakest central claim, investigate it, carry out feasible repairs and return the revised source and remaining issues.
 
-## Files
+The core workflow requires no additional model API. External model calls are optional.
 
-- [SKILL.md](SKILL.md): core instructions.
-- [Paper workflow](references/paper-workflow.md), [writing](references/writing-style.md), [research reasoning](references/research-reasoning.md).
-- [Local verification tools](scripts/), [domain notes](knowledge/), [project templates](templates/).
-- [Artifact revision exercises](evals/paper_tasks/), [numerical benchmark](benchmark/).
+## Working on a paper
 
-## Checks
+Use [paper-workflow.md](references/paper-workflow.md) for substantial revisions, [research-reasoning.md](references/research-reasoning.md) for theory and experimental reasoning, and [writing-style.md](references/writing-style.md) for prose. For long manuscripts or repeated revisions, [revision-memory.md](references/revision-memory.md) explains how to preserve source locations, file hashes and unresolved findings between sessions.
 
-Python 3.10+; standard library only.
+Python 3.10+ is sufficient for the local checks (standard library only).
 
 ```sh
+git clone https://github.com/Serena-G-CA/simpltx-research-agent.git
+cd simpltx-research-agent
 python -m unittest discover -s tests -v
-python scripts/audit.py skill .
-python scripts/benchmark.py verify
-python scripts/latex_check.py path/to/paper/main.tex
-python scripts/paper_audit.py examples/paper-audit/audit.json
 python scripts/paper_tasks.py verify
 ```
 
-The LaTeX checker is a static preflight, not a compiler. The artifact exercises are public synthetic fixtures, not a held-out benchmark or evidence of model superiority.
+| Tool | Use |
+| --- | --- |
+| [context_pack.py](scripts/context_pack.py) | Collect selected line ranges from a private manuscript and its evidence |
+| [revision_check.py](scripts/revision_check.py) | Check issue continuity and resolution evidence across revisions |
+| [latex_check.py](scripts/latex_check.py) | Inspect literal LaTeX references and dependencies |
+| [paper_audit.py](scripts/paper_audit.py) | Reconcile mapped manuscript values with CSV evidence |
+| [project.py](scripts/project.py), [record_run.py](scripts/record_run.py) | Maintain task state and record observed command runs |
+| [Other checks](scripts/) | Exact arithmetic, knowledge retrieval, optional model review |
 
-See [project setup](references/project.md) for persistent task state and [adversarial review](references/adversarial.md) for optional independent provider calls. Keep unpublished papers, data and credentials in a private workspace.
+## Evaluation
 
-The skill cannot guarantee a proof, novelty, publication or parity with another model. See [CHANGELOG.md](CHANGELOG.md). A redistribution license has not been designated.
+The repository includes [numerical reference tasks](benchmark/), [file-level revision exercises](evals/paper_tasks/) and a [protocol for comparing paper revisions](evals/real-paper-protocol.md). The existing tests check code and public fixtures; no cross-model paper-quality result has been established.
+
+Keep research artifacts and credentials outside this public repository. The skill does not replace scientific judgment, formal proof, or a TeX build. See [CHANGELOG.md](CHANGELOG.md) for changes. A redistribution license has not been designated.
+
+## Related projects
+
+The instruction structure follows the progressive-loading approach of [Anthropic's Agent Skills](https://github.com/anthropics/skills). The fixed-budget experiment loop draws on [autoresearch](https://github.com/karpathy/autoresearch). These projects are references, not dependencies or endorsements.

@@ -1,0 +1,14 @@
+{
+  "ranges": [
+    {
+      "path": "main.tex",
+      "start": 1,
+      "end": 30
+    },
+    {
+      "path": "results.csv",
+      "start": 1,
+      "end": 10
+    }
+  ]
+}

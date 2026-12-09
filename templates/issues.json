@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "issues": [
+    {
+      "id": "R1",
+      "severity": "MAJOR",
+      "status": "OPEN",
+      "finding": "State the specific objection and its source location.",
+      "disposition": "Pending inspection",
+      "evidence": []
+    }
+  ]
+}

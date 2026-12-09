@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+- Restored one evidence-linked diagram in the README and simplified its presentation.
+- Added explicit source-range context packs with bounded extraction and fingerprint verification.
+- Added cross-version issue continuity and closure-evidence checks.
+- Added bounded experiment iteration and a private-paper comparison protocol.
+- Added regression tests. No live cross-model comparison claimed.
+
 ## 0.6.0
 - Removed README diagrams and condensed usage; retained SVG sources in docs.
 - Reorganized the core skill for practical single-model research, with a targeted reasoning reference.
