@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from scripts.research.literature_pipeline import ingest
 from scripts.evaluation.real_paper_eval import freeze,plan,score,DIMENSIONS
-from scripts.research.knowledge_registry import load
+from scripts.research.research_knowledge import load_registry as load
 
 class PipelineTests(unittest.TestCase):
     def test_ingest(self):
