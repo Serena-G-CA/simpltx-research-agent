@@ -1,6 +1,6 @@
 # Scientific Writing Benchmark
 
-This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). The initial ten official-proceedings records are metadata registrations only; none is a completed benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
+This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). Ten official-proceedings records are registered. Two have public exploratory comparison records; eight remain metadata-only. None is a completed controlled benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
 
 ## Construct a reconstruction task
 
@@ -21,3 +21,7 @@ python -m scripts.evaluation.writing_benchmark score /private/run/private-schedu
 ```
 
 Freeze output JSON before unblinding; record exact provider versions, call budgets and actual usage separately. The scoring command requires grades as {"graders":["g1","g2"],"grades":[{"blind_id":"case-0001","grader":"g1","fatal":false,"dimensions":{"fidelity":2,"argument":2,"section_function":2,"precision":2,"economy":1,"evidence":2,"readability":2},"rationale":"specific reason","locator":"specific paragraph and supporting fact"}]}. Failed executions require no grades. Each successful output needs all configured graders, and its bytes must match the runner digest. Results are paper-level descriptive comparisons, not inferential superiority. Record new policy changes from development failures only; then test on a fresh private holdout. No live run or independent grades are bundled.
+
+## Public development record 001
+
+[Case A](development/A-analysis.md) studies a statistical introduction and records the original fact packet, pre-reveal draft, comparison and revised draft. [Case B](development/B-analysis.md) applies the resulting rule to a different forecasting benchmark, with both drafts committed before inspecting the full target introduction. Public abstract/search exposure, same-model authorship and assessment, and incomplete fact packets prevent blind or independent claims. These examples are excluded from the 40-paper private holdout. No numerical superiority score is reported.

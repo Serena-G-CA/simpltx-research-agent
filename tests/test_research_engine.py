@@ -43,6 +43,7 @@ class AgentTests(unittest.TestCase):
                         self.assertIn("## Abstract",system)
                         self.assertIn("## Introduction",system)
                         self.assertIn("## Method",system)
+                        self.assertIn("## Introduction: decision, obstruction, mechanism",system)
                         writing_stages.append(stage)
                     else:
                         self.assertNotIn("## Abstract",system)
