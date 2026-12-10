@@ -1,6 +1,5 @@
 """Freeze private paper packages and aggregate blinded, independently assigned scores."""
 import argparse
-import hashlib
 import json
 import random
 from pathlib import Path
@@ -8,26 +7,16 @@ from pathlib import Path
 DIMENSIONS=("claims","math_experiment","evidence","revision","prose")
 CONDITIONS=("base","skill","alternative")
 
-def digest(path):
-    h=hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda:f.read(1024*1024),b""):
-            h.update(block)
-    return h.hexdigest()
+try:
+    from .audit import sha256 as digest, snapshot_files
+except ImportError:
+    from audit import sha256 as digest, snapshot_files
 
 def freeze(root):
     root=Path(root).resolve()
     if not root.is_dir():
         raise ValueError("package must be a directory")
-    files={}
-    for p in sorted(root.rglob("*")):
-        if p.is_symlink():
-            raise ValueError("symlink in package")
-        if p.is_file():
-            files[p.relative_to(root).as_posix()]=digest(p)
-    if not files:
-        raise ValueError("empty package")
-    return files
+    return snapshot_files(root)
 
 def plan(papers,seed=17):
     if not papers or len(set(papers))!=len(papers) or any(not isinstance(x,str) or not x.strip() for x in papers):
@@ -36,12 +25,18 @@ def plan(papers,seed=17):
     random.Random(seed).shuffle(jobs)
     return [{"blind_id":"case-%04d"%i,"paper":p,"condition":c} for i,(p,c) in enumerate(jobs,1)]
 
-def score(schedule,grades):
-    keys={x["blind_id"] for x in schedule}
-    pairs={(x["paper"],x["condition"]) for x in schedule}
-    papers=sorted({x["paper"] for x in schedule})
-    if not papers or len(keys)!=len(schedule) or pairs!={(p,c) for p in papers for c in CONDITIONS} or len(pairs)!=len(schedule):
+def schedule_index(schedule):
+    ids = {x["blind_id"]: (x["paper"], x["condition"]) for x in schedule}
+    papers = sorted({p for p, c in ids.values()})
+    if (not papers or len(ids) != len(schedule)
+            or len(ids) != len(papers) * len(CONDITIONS)
+            or set(ids.values()) != {(p, c) for p in papers for c in CONDITIONS}):
         raise ValueError("invalid or incomplete schedule")
+    return ids, papers
+
+def score(schedule,grades):
+    ids, papers = schedule_index(schedule)
+    keys = set(ids)
     by={}
     for row in grades:
         k=row["blind_id"]

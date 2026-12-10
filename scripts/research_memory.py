@@ -1,14 +1,15 @@
 """Local SQLite research memory; evidence references are not scientific certification."""
 import argparse
-import hashlib
 import json
 import os
 import re
 import sqlite3
 from pathlib import Path
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+try:
+    from .audit import sha256 as digest
+except ImportError:
+    from audit import sha256 as digest
 
 def connect(db):
     db=Path(db)

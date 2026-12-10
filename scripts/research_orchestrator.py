@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 try:
     from .project import write_state
+    from .audit import sha256 as sha
     from .real_paper_eval import freeze
     from .knowledge_graph import investigate
     from .research_gap import propose
@@ -16,6 +17,7 @@ try:
     from .writing_policy import writing_policy, editorial_system
 except ImportError:
     from project import write_state
+    from audit import sha256 as sha
     from real_paper_eval import freeze
     from knowledge_graph import investigate
     from research_gap import propose
@@ -38,8 +40,6 @@ TASKS={
 "review":"Critically review the draft against protocol, observed results and assumptions; identify fatal issues.",
 "revision":"Return a revised Markdown manuscript with unresolved issues retained. Do not declare submission readiness."
 }
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 def load_config(path):
     c=json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(c["question"],str) or not c["question"].strip() or len(c["question"])>20000:

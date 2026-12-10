@@ -59,6 +59,19 @@ def sha256(path):
             digest.update(chunk)
     return digest.hexdigest()
 
+def snapshot_files(root, *, symlink_error="symlink in package", empty_error="empty package"):
+    root = Path(root)
+    files = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(symlink_error)
+        if path.is_file():
+            files[path.relative_to(root).as_posix()] = sha256(path)
+    if not files:
+        raise ValueError(empty_error)
+    return files
+
+
 def audit_run(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):

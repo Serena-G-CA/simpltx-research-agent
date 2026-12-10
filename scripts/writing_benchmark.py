@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 from statistics import mean
 try:
-    from .real_paper_eval import freeze, digest, CONDITIONS
+    from .real_paper_eval import freeze, digest, CONDITIONS, schedule_index
 except ImportError:
-    from real_paper_eval import freeze, digest, CONDITIONS
+    from real_paper_eval import freeze, digest, CONDITIONS, schedule_index
 
 DIMENSIONS = ("fidelity", "argument", "section_function", "precision", "economy", "evidence", "readability")
 
@@ -38,10 +38,7 @@ def freeze_pair(writer, reference):
     return {"writer":a,"reference":b,"scope":"file separation only; curator must verify semantic leakage"}
 
 def score(schedule, execution, grades, blind):
-    ids = {x["blind_id"]: (x["paper"],x["condition"]) for x in schedule}
-    papers = sorted({p for p,c in ids.values()})
-    if not papers or len(ids) != len(schedule) or set(ids.values()) != {(p,c) for p in papers for c in CONDITIONS} or len(ids)!=len(papers)*len(CONDITIONS):
-        raise ValueError("incomplete or duplicate schedule")
+    ids, papers = schedule_index(schedule)
     runs = {x["blind_id"]:x for x in execution["rows"]}
     if set(runs)!=set(ids) or len(runs)!=len(execution["rows"]):
         raise ValueError("execution coverage mismatch")
