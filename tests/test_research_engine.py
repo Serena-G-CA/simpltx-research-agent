@@ -41,6 +41,7 @@ class AgentTests(unittest.TestCase):
                         self.assertIn("accuracy,0.5",evidence["text"])
                     if stage in ("draft","review","revision"):
                         self.assertIn("## Abstract",system)
+                        self.assertIn("### Abstract evidence anchors",system)
                         self.assertIn("## Introduction",system)
                         self.assertIn("## Method",system)
                         self.assertIn("## Introduction: decision, obstruction, mechanism",system)

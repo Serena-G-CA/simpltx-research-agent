@@ -1,6 +1,6 @@
 # Scientific Writing Benchmark
 
-This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). Ten official-proceedings records are registered. Four have public exploratory comparison records; six remain metadata-only. None is a completed controlled benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
+This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). Ten official-proceedings records are registered. Six have public exploratory comparison records; four remain metadata-only. None is a completed controlled benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
 
 ## Construct a reconstruction task
 
@@ -29,3 +29,7 @@ Freeze output JSON before unblinding; record exact provider versions, call budge
 ## Public development record 002
 
 [Case C](development/C-analysis.md) compares a latent safety-filter introduction and extracts a mechanism/assurance distinction. [Case D](development/D-analysis.md) tests transfer to tactile manipulation with paired drafts frozen before full introduction inspection. Both are exposed-abstract, same-model exercises on preprint versions of accepted papers. Neither counts as a private holdout or controlled comparison. Keep these records and previous failures when changing policy.
+
+## Public development record 003
+
+[Case E](development/E-analysis.md) compares an agent benchmark abstract with a retrospective rewrite and learns a metric/aggregation/boundary diagnostic. [Case F](development/F-analysis.md) applies the same rule to crowd navigation and checks relative versus absolute changes against the preprint table. Both target abstracts were exposed before generation; neither is a pre-reveal reconstruction or a holdout. Current counts: six public exploratory records, four metadata-only, zero controlled independent comparisons.
