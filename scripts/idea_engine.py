@@ -160,7 +160,7 @@ def run(packet_path, root, out, author, challenger, allow=False, runner=subproce
         "with novelty or claim exhaustive search. Return JSON array with id, question, gap, gap_type (assumption, "
         "negative_result, theory, evaluation, mechanism, cost), gap_evidence and closest_evidence (passage IDs), "
         "breakthrough, hypothesis, closest_difference, decisive_test, falsifier, resources, failure_mode, countersearch_query. "
-        "Each proposal must cite two recent top-venue papers. Proposed countersearch is not a search result.",
+        "Each proposal must cite two recent top-venue papers. Proposed countersearch is not a search result."
         " Apply the following reasoning directions without treating them as established evidence:\n"+REASONING_POLICY.read_text(encoding="utf-8"),
         context),refs,recent)
     reviews=[]
@@ -200,3 +200,4 @@ def main():
 
 if __name__=="__main__":
     main()
+
