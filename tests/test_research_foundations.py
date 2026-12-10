@@ -1,5 +1,6 @@
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,8 +9,7 @@ from scripts.writing.debate import debate, command_adapter, ORDER
 from scripts.evaluation.benchmark import reference, grade, prompts, ROOT
 import xml.etree.ElementTree as ET
 from scripts.mathematics.verify_math import verify, adjusted_rejections, conformal_rank
-from scripts.writing.debate import debate, ORDER
-from scripts.writing.verify_debate import verify as verify_transcript
+from scripts.writing.debate import verify as verify_transcript
 from scripts.evaluation.compare_models import summarize_pairs
 
 class ResearchTests(unittest.TestCase):
@@ -85,6 +85,9 @@ class MathematicalAndComparisonTests(unittest.TestCase):
             root=Path(tmp)/"run"
             debate("task",lambda role,s,u:role,root,dict.fromkeys(ORDER,"mock"))
             self.assertEqual(verify_transcript(root)["verified_roles"],5)
+            receipt=subprocess.run([sys.executable,"-m","scripts.writing.debate","--verify",str(root)],cwd=Path(__file__).resolve().parents[1],capture_output=True,text=True,timeout=20)
+            self.assertEqual(receipt.returncode,0,receipt.stderr)
+            self.assertEqual(json.loads(receipt.stdout)["verified_roles"],5)
             (root/"blind.txt").write_text("changed")
             with self.assertRaises(ValueError):
                 verify_transcript(root)

@@ -29,3 +29,7 @@ Consolidated recent DBLP screening into `research.literature_engine --recent`. B
 Added optional `adaptive --portfolio` mode for bounded model-proposed hypothesis batches over operator-approved numeric candidates, matched validation, diagnostic feedback, early stopping and one independent confirmation request. Shared configuration and streaming evaluator fingerprint; old adaptive invocation remains valid.
 
 Extended adaptive portfolio with preapproved research trees, declared-cost frontier planning, matched exploratory ablations, hash-matched scoped memory and optional unified research delivery. Existing flat portfolio remains supported. No new runtime module or dependency.
+
+Shared observation integrity, command adapters, budget validation and reviewer evidence assembly; flat adaptive studies now reject mismatched validation baseline observations as portfolio studies already did. No CLI command removed.
+
+Merged transcript verification into `writing.debate --verify DIRECTORY`; recording and verification share one role visibility contract. The former direct `writing.verify_debate` module is retired; transcript format and local-only verification remain supported.
