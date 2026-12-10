@@ -16,6 +16,8 @@ Embedding JSON must contain model, query_text, query (numeric vector), and docum
 
 Use literature metadata to locate primary papers, obtain source text lawfully, locate exact evidence with the local verifier, then manually assess claim entailment, assumptions and version. Do not infer novelty from missing search results. Benchmark SOTA values intentionally remain null until verified against a dated official source under matched settings. Provider credentials, rate limits and API requirements may change; errors remain visible. Mock tests check parsers, not live availability.
 
+For open-ended topic discovery, use [literature-first idea discovery](idea-discovery.md) and its evidence-linked executable challenge loop rather than treating method-graph suggestions as established gaps.
+
 The 100 theorem sketches are independently readable elementary arguments, not machine-checked proofs. Gap candidates are derived from the curated methodological graph, not an exhaustive automated research survey.
 
 ## Private literature pipeline
