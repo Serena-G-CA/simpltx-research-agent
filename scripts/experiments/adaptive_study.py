@@ -6,14 +6,15 @@ The holdout is called once after selection. This is not a security sandbox.
 import argparse
 import json
 import math
-import hashlib
 import subprocess
-import sys
+import time
+from fractions import Fraction
 from pathlib import Path
 from scripts.mathematics.paired_inference import paired
 from scripts.core.project import write_state
+from scripts.core.audit import sha256
 
-def run(config,out,evaluate):
+def settings(config):
     values=config["candidates"]
     if not isinstance(values,list) or not 2<=len(values)<=50 or any(type(x) not in (int,float) or not math.isfinite(x) for x in values) or len(set(values))!=len(values):
         raise ValueError("2..50 unique finite candidates required")
@@ -23,6 +24,10 @@ def run(config,out,evaluate):
     if direction not in ("min","max"): raise ValueError("invalid direction")
     margin=config.get("margin",0)
     if type(margin) not in (int,float) or not math.isfinite(margin) or margin<0: raise ValueError("invalid margin")
+    return values,trials,direction,margin
+
+def run(config,out,evaluate):
+    values,trials,direction,margin=settings(config)
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     state={"status":"RUNNING","config":config,"trials":[],"confirmation":None}
     def save(): write_state(out/"study.json",state)
@@ -43,7 +48,7 @@ def run(config,out,evaluate):
             rows,result=observed("validation",x)
             if x==baseline and any(a["baseline"]!=a["candidate"] for a in rows):
                 raise ValueError("baseline self comparison must agree")
-            gain=float(__import__("fractions").Fraction(result["median_gain"]))
+            gain=Fraction(result["median_gain"])
             row.update(status="OBSERVED",rows=rows,analysis=result)
             if best is None or gain>best[1]: best=(x,gain)
         except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
@@ -65,9 +70,122 @@ def run(config,out,evaluate):
         state["status"]="CONFIRMATION_FAILED";state["error"]=type(exc).__name__
     save();return state
 
+def portfolio(config,out,evaluate,propose):
+    """Compete over operator-approved candidates, reflect on pilots, confirm once."""
+    values,trials,direction,margin=settings(config)
+    question=config["question"]
+    calls=config["model_calls"]; batch=config.get("batch_size",3)
+    patience=config.get("patience",trials); target=config.get("target_gain")
+    if not isinstance(question,str) or not question.strip() or len(question)>12000:
+        raise ValueError("bounded scientific question required")
+    if any(type(v) is not int or not 1<=v<=cap for v,cap in ((calls,20),(batch,6),(patience,50))):
+        raise ValueError("invalid proposal or patience budget")
+    if target is not None and (type(target) not in (int,float) or not math.isfinite(target) or target<=margin):
+        raise ValueError("target_gain must exceed margin")
+    out=Path(out);out.mkdir(parents=True,exist_ok=False,mode=0o700)
+    state={"status":"RUNNING","scope":"exploratory competition; operator must isolate independent confirmation",
+           "config":config,"trials":[],"proposals":[],"confirmation":None,"model_calls":0,"evaluator_calls":0}
+    started=time.monotonic()
+    def save():
+        state["seconds"]=time.monotonic()-started
+        write_state(out/"study.json",state)
+    def finish(status,reason):
+        state.update(status=status,stop_reason=reason)
+        save()
+        return state
+    baseline=values[0];available=list(values[1:]);validation=None
+    best=None;stale=0;reason="candidate_space_exhausted"
+    def pilot(item):
+        nonlocal validation,best,stale
+        x=item["candidate"];row=dict(item,status="RUNNING")
+        state["trials"].append(row);state["evaluator_calls"]+=1;save()
+        try:
+            rows=evaluate("validation",baseline,x)
+            result=paired(rows,direction,margin)
+            observed={r["unit"]:r["baseline"] for r in rows}
+            if validation is None:
+                if x!=baseline or any(r["baseline"]!=r["candidate"] for r in rows):
+                    raise ValueError("baseline_self_mismatch")
+                validation=observed
+            elif observed!=validation:
+                raise ValueError("validation_units_or_baseline_mismatch")
+            gain=Fraction(result["median_gain"])
+            row.update(status="OBSERVED",rows=rows,analysis=result)
+            if best is None or gain>best[1]:
+                best=(x,gain);stale=0
+                row["diagnosis"]="new_incumbent"
+            else:
+                stale+=1;row["diagnosis"]="no_incumbent_improvement"
+        except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            code=str(exc) if isinstance(exc,ValueError) and str(exc) in ("baseline_self_mismatch","validation_units_or_baseline_mismatch") else type(exc).__name__
+            row.update(status="FAILED",diagnosis=code);stale+=1
+        save()
+    pilot({"candidate":baseline,"hypothesis":"baseline self-check","falsifier":"nonidentical paired observations"})
+    if best is None:
+        return finish("BASELINE_FAILED","invalid_baseline")
+    while available and len(state["trials"])<trials and state["model_calls"]<calls:
+        limit=min(batch,trials-len(state["trials"]),len(available))
+        feedback=[{k:t[k] for k in ("candidate","hypothesis","falsifier","status","diagnosis")} |
+                  ({"median_gain":t["analysis"]["median_gain"],"wins":t["analysis"]["wins"],"losses":t["analysis"]["losses"]} if t["status"]=="OBSERVED" else {}) for t in state["trials"]]
+        request={"question":question,"available":available.copy(),"baseline":baseline,"direction":direction,
+                 "margin":margin,"incumbent":best[0],"feedback":feedback,"max_proposals":limit,
+                 "previous_batch_failures":[p["diagnosis"] for p in state["proposals"] if p["status"]=="FAILED"]}
+        entry={"request":request,"status":"RUNNING"}
+        state["proposals"].append(entry);state["model_calls"]+=1;save()
+        try:
+            raw=propose(request)
+            if not isinstance(raw,str) or len(raw)>30000:
+                raise ValueError("invalid_response")
+            entry["response"]=raw
+            proposals=json.loads(raw)
+            if not isinstance(proposals,list) or not 1<=len(proposals)<=limit:
+                raise ValueError("invalid_batch_size")
+            seen=set()
+            for p in proposals:
+                if not isinstance(p,dict) or set(p)!={"candidate","hypothesis","falsifier"}:
+                    raise ValueError("invalid_proposal_fields")
+                x=p["candidate"]
+                if type(x) not in (int,float) or x not in available or x in seen:
+                    raise ValueError("duplicate_or_unapproved_candidate")
+                if any(not isinstance(p[k],str) or not p[k].strip() or len(p[k])>1000 for k in ("hypothesis","falsifier")):
+                    raise ValueError("invalid_hypothesis")
+                seen.add(x)
+            entry["status"]="ACCEPTED";save()
+        except (ValueError,TypeError,KeyError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            entry.update(status="FAILED",diagnosis=str(exc) if type(exc) is ValueError and str(exc) in
+                         ("invalid_response","invalid_batch_size","invalid_proposal_fields","duplicate_or_unapproved_candidate","invalid_hypothesis") else type(exc).__name__)
+            save();continue
+        for item in proposals:
+            available.remove(item["candidate"])
+            pilot(item)
+        if target is not None and best[1]>=Fraction(str(target)):
+            reason="target_gain_reached";break
+        if stale>=patience:
+            reason="no_progress_patience";break
+    else:
+        if len(state["trials"])>=trials:reason="validation_budget"
+        elif state["model_calls"]>=calls:reason="model_budget"
+    state["selected"]=best[0]
+    state["validation_median_gain"]=str(best[1])
+    state["validation_gain_per_model_call"]=str(best[1]/state["model_calls"]) if state["model_calls"] else None
+    if best[0]==baseline or best[1]<=Fraction(str(margin)):
+        return finish("NO_VALIDATION_GAIN",reason)
+    state.update(status="FROZEN_FOR_CONFIRMATION",stop_reason=reason)
+    state["evaluator_calls"]+=1;save()
+    try:
+        rows=evaluate("confirmation",baseline,best[0])
+        result=paired(rows,direction,margin)
+        if set(validation).intersection(r["unit"] for r in rows):
+            raise ValueError("overlapping validation and confirmation units")
+        state["confirmation"]={"rows":rows,"analysis":result}
+        return finish("CONFIRMATION_OBSERVED",reason)
+    except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
+        state["error"]=type(exc).__name__
+        return finish("CONFIRMATION_FAILED",reason)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("config",type=Path);p.add_argument("output",type=Path);p.add_argument("--allow-execution",action="store_true")
+    p.add_argument("config",type=Path);p.add_argument("output",type=Path);p.add_argument("--allow-execution",action="store_true");p.add_argument("--portfolio",action="store_true");p.add_argument("--allow-provider-calls",action="store_true")
     a=p.parse_args()
     if not a.allow_execution: p.error("explicit trusted evaluator authorization required")
     c=json.loads(a.config.read_text());argv=c["argv"]
@@ -76,12 +194,25 @@ def main():
     if type(timeout) is not int or not 1<=timeout<=300: p.error("invalid timeout")
     evaluator=Path(c["evaluator_file"]).resolve()
     if str(evaluator) not in argv or not evaluator.is_file(): p.error("explicit evaluator file required")
-    digest=hashlib.sha256(evaluator.read_bytes()).hexdigest()
+    digest=sha256(evaluator)
     def evaluate(split,baseline,candidate):
-        if hashlib.sha256(evaluator.read_bytes()).hexdigest()!=digest: raise ValueError("evaluator changed")
+        if sha256(evaluator)!=digest: raise ValueError("evaluator changed")
         p=subprocess.run(argv,input=json.dumps({"split":split,"baseline":baseline,"candidate":candidate}),text=True,capture_output=True,timeout=timeout)
         if p.returncode or len(p.stdout)>1000000: raise ValueError("invalid evaluator response")
-        if hashlib.sha256(evaluator.read_bytes()).hexdigest()!=digest: raise ValueError("evaluator changed")
+        if sha256(evaluator)!=digest: raise ValueError("evaluator changed")
         return json.loads(p.stdout)
-    print(json.dumps(run(c,a.output,evaluate),indent=2))
+    if a.portfolio:
+        if not a.allow_provider_calls:p.error("explicit model transmission authorization required")
+        model=c["model_command"]
+        if not isinstance(model,list) or not model or any(not isinstance(x,str) or not x for x in model):p.error("trusted model argv required")
+        def propose(request):
+            payload={"system":"Propose falsifiable competing hypotheses over the allowed candidate values only. Use observed diagnostic feedback. Return JSON array of candidate, hypothesis, falsifier objects. Never invent results, commands or confirmation evidence.",
+                     "user":json.dumps(request)}
+            p=subprocess.run(model,input=json.dumps(payload),text=True,capture_output=True,timeout=timeout)
+            if p.returncode or len(p.stdout)>30000:raise ValueError("invalid_response")
+            return p.stdout
+        result=portfolio(c,a.output,evaluate,propose)
+    else:
+        result=run(c,a.output,evaluate)
+    print(json.dumps(result,indent=2))
 if __name__=="__main__": main()
