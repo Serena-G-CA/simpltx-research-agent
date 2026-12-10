@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 from scripts.publication.publication_assets import bibliography, figures, observed_table
 from scripts.publication.publication_bridge import assemble
-from scripts.publication.latex_check import check, strip_comments, COMMAND
+from scripts.publication.latex_check import check, strip_comments, COMMAND, format_policy, inspect_pdf
 from scripts.core.checkpoint_workflow import snapshot
 
 def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=False):
@@ -21,6 +21,7 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
     if out.exists() or any(out.is_relative_to(p) or p.is_relative_to(out) for p in (template,body,assets)):
         raise ValueError("fresh disjoint output required")
     cfg=json.loads(assets.read_text(encoding="utf-8"))
+    policy=format_policy(cfg.get("latex_policy"))
     source=body.read_text(encoding="utf-8")
     used=set()
     for m in COMMAND.finditer(strip_comments(source)):
@@ -58,21 +59,31 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
     if (paper/"main.pdf").exists():
         raise ValueError("template contains stale PDF")
     status="SOURCE_READY"
+    quality=None
     if compile_pdf:
         tool=shutil.which("latexmk")
         if not tool:
             status="NOT_RUN"
         else:
-            p=subprocess.run([tool,"-norc","-pdf","-pdflatex=pdflatex -no-shell-escape %O %S","-interaction=nonstopmode","-halt-on-error","main.tex"],cwd=paper,capture_output=True,timeout=240,check=False)
-            (out/"compile.log").write_bytes(p.stdout+p.stderr)
-            pdf=paper/"main.pdf"
-            log=(paper/"main.log").read_text(errors="replace") if (paper/"main.log").is_file() else ""
-            bad=re.search(r"(?:Citation .* undefined|Reference .* undefined|There were undefined (?:references|citations))",log,re.I)
-            status="PDF_BUILT" if p.returncode==0 and pdf.is_file() and pdf.read_bytes()[:5]==b"%PDF-" and not bad else "COMPILE_FAILED"
+            engine=policy["engine"]
+            mode={"pdflatex":"-pdf","xelatex":"-xelatex","lualatex":"-lualatex"}[engine]
+            try:
+                p=subprocess.run([tool,"-norc",mode,f"-{engine}={engine} -no-shell-escape %O %S",
+                                  "-interaction=nonstopmode","-halt-on-error","main.tex"],
+                                 cwd=paper,capture_output=True,timeout=240,check=False)
+                (out/"compile.log").write_bytes(p.stdout+p.stderr)
+                status="COMPILE_FAILED"
+                if p.returncode==0:
+                    quality=inspect_pdf(paper/"main.pdf",policy)
+                    status={"PASS":"PDF_BUILT","BLOCKED":"FORMAT_CHECK_FAILED",
+                            "NOT_RUN":"FORMAT_CHECK_NOT_RUN"}[quality["status"]]
+            except (OSError,subprocess.TimeoutExpired) as exc:
+                (out/"compile.log").write_text(str(exc))
+                status="COMPILE_FAILED"
     if snapshot(template)!=before:
         raise ValueError("template changed during build")
     result={"status":status,"venue":venue,"citations":sorted(used),"figures":rendered,
-            "tables":len(table_sources),"table_sources":table_sources,"preflight":preflight,"assembly":assembly,
+            "tables":len(table_sources),"table_sources":table_sources,"preflight":preflight,"format":quality,"assembly":assembly,
             "artifacts":snapshot(out),"scope":"artifact build only; verify metadata, evidence, visual quality and official venue rules"}
     (out/"manifest.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result

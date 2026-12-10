@@ -45,7 +45,7 @@ class ScientificTests(unittest.TestCase):
             def compiler(argv,**kw):
                 (kw["cwd"]/"main.pdf").write_bytes(b"%PDF-fixture")
                 return SimpleNamespace(returncode=0,stdout=b"",stderr=b"")
-            with patch("scripts.publication.full_publication.figures",side_effect=figure),patch("scripts.publication.full_publication.shutil.which",return_value="fixture"),patch("scripts.publication.full_publication.subprocess.run",side_effect=compiler):
+            with patch("scripts.publication.full_publication.figures",side_effect=figure),patch("scripts.publication.full_publication.shutil.which",return_value="fixture"),patch("scripts.publication.full_publication.subprocess.run",side_effect=compiler),patch("scripts.publication.full_publication.inspect_pdf",return_value={"status":"PASS"}):
                 result=run(t,b,s,p/"out","ICML","fixture",True,True)
             self.assertEqual(result["status"],"PDF_BUILT")
             self.assertIn("paper/main.pdf",result["artifacts"])
