@@ -17,3 +17,5 @@ The old path-based evaluation adapters require migration to system/user JSON. Th
 Quadratic certificates are now internal to proof_search; gap proposals use `python scripts/research_cli.py reason QUESTION --gaps`. The CLI uses one module dispatcher for all commands. Knowledge-graph retrieval ranks a single validated method catalog snapshot per query.
 
 Source layout: six domain packages plus shared core. Stable CLI command names are retained; direct module imports and adapter paths migrate to the corresponding engine directory. See README. No old flat-module aliases are retained.
+
+The shared budget module now owns both attempt reservations and reported provider usage; the editorial policy loader is part of the review engine. No duplicate modules remain for those responsibilities.

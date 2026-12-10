@@ -5,7 +5,7 @@ import subprocess
 import time
 from pathlib import Path
 from scripts.evaluation.real_paper_eval import freeze, plan, digest
-from scripts.writing.writing_policy import writing_policy
+from scripts.writing.review_loop import writing_policy
 
 def run(config, packages, output, authorized=False, runner=subprocess.run):
     if not authorized: raise ValueError("explicit provider authorization required")

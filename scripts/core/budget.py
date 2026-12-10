@@ -1,9 +1,10 @@
-"""Persistent, fail-closed command attempt budget for a single workflow owner.
+"""Persistent attempt budgets and reported provider token/cost accounting.
 
 Reserve before invocation: crashes and failed commands consume their reservation.
 This is an accounting limit, not an OS sandbox or provider token/cost limit.
 """
 import json
+from decimal import Decimal
 from pathlib import Path
 from scripts.core.project import write_state
 
@@ -53,3 +54,27 @@ class RunBudget:
     def summary(self):
         return {k: {"limit": v, "used": self.used(k), "remaining": v-self.used(k)}
                 for k, v in self.limits.items()}
+
+
+def account(usage, input_rate, output_rate):
+    if not isinstance(usage,dict):
+        return {"status":"UNKNOWN","cost_usd":None}
+    counts=[usage.get("prompt_tokens"),usage.get("completion_tokens")]
+    if any(type(x) is not int or x<0 for x in counts):
+        return {"status":"UNKNOWN","cost_usd":None}
+    result={"status":"REPORTED","input_tokens":counts[0],"output_tokens":counts[1],"cost_usd":None}
+    if input_rate is None or output_rate is None:
+        return result
+    rates=[Decimal(str(x)) for x in (input_rate,output_rate)]
+    if any(not x.is_finite() or x<0 for x in rates):
+        raise ValueError("finite nonnegative USD per million rates required")
+    result["cost_usd"]=str(sum(r*n for r,n in zip(rates,counts))/Decimal(1000000))
+    return result
+
+def record(path, row):
+    path=Path(path)
+    rows=json.loads(path.read_text()) if path.exists() else []
+    if not isinstance(rows,list):
+        raise ValueError("invalid usage ledger")
+    rows.append(row)
+    write_state(path,rows)

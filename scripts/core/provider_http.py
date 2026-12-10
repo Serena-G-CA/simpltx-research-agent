@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.core.usage_accounting import account, record
+from scripts.core.budget import account, record
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 

@@ -1,7 +1,15 @@
 """Separate-model reviews with bounded revisions and explicit unresolved objections."""
 import json
 from pathlib import Path
-from scripts.writing.writing_policy import writing_policy, editorial_system
+
+def writing_policy():
+    path = Path(__file__).resolve().parents[2] / "references" / "writing-style.md"
+    return path.read_text(encoding="utf-8")
+
+
+def editorial_system(system, policy=None):
+    return system + "\n\nApply these editorial standards to the requested task, not as a rigid output template:\n" + (writing_policy() if policy is None else policy)
+
 
 def review_loop(draft,evidence,author,reviewers,call,out,rounds=3):
     if type(rounds) is not int or not 1<=rounds<=4:

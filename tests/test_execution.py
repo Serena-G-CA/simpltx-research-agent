@@ -7,7 +7,7 @@ from scripts.publication.quality_gate import gate,supplemental_requests
 from scripts.experiments.sandbox_candidate import check_source
 from types import SimpleNamespace
 from scripts.evaluation.paper_eval_runner import run as run_evaluation
-from scripts.core.usage_accounting import account
+from scripts.core.budget import account
 from scripts.publication.publication_bridge import assemble
 from scripts.experiments.sandbox_candidate import diagnose_failure
 

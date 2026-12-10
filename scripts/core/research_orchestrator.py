@@ -12,7 +12,7 @@ from scripts.research.hybrid_rag import retrieve
 from scripts.research.literature_engine import discover
 from scripts.research.fresh_literature import search as recent_search
 from scripts.research.reasoning_engine import obligations, propose
-from scripts.writing.writing_policy import writing_policy, editorial_system
+from scripts.writing.review_loop import writing_policy, editorial_system
 
 STAGES=("question","literature","method","theory","protocol","experiment","analysis","draft","review","revision")
 MODEL_STAGES=set(STAGES)-{"experiment"}
