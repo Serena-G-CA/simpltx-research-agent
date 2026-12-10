@@ -31,6 +31,10 @@ The [section-level editorial guide](references/writing-style.md) covers titles, 
 
 The [idea-discovery workflow](references/idea-discovery.md) starts from recent primary papers and frozen passages, proposes falsifiable breakthroughs and challenges candidates in a separate model call. Run `python scripts/research_cli.py ideas --help`. Live primary-source screening and targeted countersearch remain host/operator tasks; the engine checks evidence linkage, not novelty.
 
+## Idea reconstruction
+
+Use the [reconstruction protocol](references/idea-reconstruction.md) and `python scripts/research_cli.py reconstruct --help` to freeze problem-only predictions, reveal published solutions separately and retain structured comparisons. The [initial development notes](evals/idea-reconstruction/dev-notes.md) distinguish exploratory abstract comparisons from controlled holdout evaluation. The transferable reasoning policy is loaded by the idea engine.
+
 ## Local tools
 
 ```sh

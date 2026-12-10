@@ -1,6 +1,6 @@
 # Literature-first idea discovery
 
-For open-ended topic selection, before locking a question:
+For open-ended topic selection, before locking a question, apply [mechanism-first reasoning](idea-reasoning.md). Learn from [idea reconstruction](idea-reconstruction.md) on separate development cases, not from held-out references:
 
 1. Search relevant top venues live, current year first and preceding two years, using `python -m scripts.fresh_literature "public terms" --allow-network` and official proceedings/publishers. Include synonyms, competing methods, negative findings, follow-ups and necessary foundational work. Record all queries, date, scope and failures. Distinguish main track, journal, workshop and preprint.
 2. Read closest papers' methods, assumptions, theorem conditions, experiments, limitations and appendices, not only abstracts. Freeze lawfully obtained UTF-8 text, record official publication identity and exact passages with SHA-256. Look for restrictive assumptions, contradictory results, evaluation gaps, theoretical gaps, mechanism failures and cost tradeoffs. Distinguish author-stated limitations from inferred gaps. Future work does not prove novelty.

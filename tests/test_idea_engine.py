@@ -35,6 +35,8 @@ class IdeaTests(unittest.TestCase):
             calls=[]
             def fake(argv,**kwargs):
                 calls.append(argv)
+                if argv==["author"]:
+                    self.assertIn("limiting assumption or invariant",json.loads(kwargs["input"])["system"])
                 response=[idea] if argv==["author"] else [
                     dict(id="i",verdict="unresolved",strongest_objection="alternative",
                          novelty_risk="unknown",feasibility="CPU",next_check="search",evidence=["p1:1"])]

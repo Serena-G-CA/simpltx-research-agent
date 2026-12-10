@@ -30,6 +30,10 @@ For substantial research, read references/research-reasoning.md and references/p
 
 For a short edit, make the edit directly. For a complex request, inspect actual materials, choose a small dependency-aware plan and execute feasible work before responding. Do not ask for information already present. If a constraint blocks one branch, finish other useful work and state the exact blocker.
 
+## Scientific idea reconstruction
+
+When improving idea generation against published papers, follow references/idea-reconstruction.md. Freeze a problem-only prediction before revealing the actual contribution; compare the artifact, preserve alternatives and record leakage limitations. Apply the transferable reasoning policy in references/idea-reasoning.md to future ideas. Never treat a full abstract or public-paper reconstruction as independent scientific discovery.
+
 ## Literature-first topic selection
 
 For open-ended Idea generation, follow references/idea-discovery.md before fixing the question. Search the latest relevant top venues live, inspect closest primary papers and freeze actual passages. Use scripts/idea_engine.py for evidence-linked proposals and skeptical challenge; do not claim novelty without targeted countersearch and independent review. If source access is blocked, label ideas preliminary rather than inventing gaps.
