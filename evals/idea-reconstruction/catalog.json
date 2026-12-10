@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "cutoff": "2026-12-09",
+  "targets": {
+    "theory": {
+      "development": 15,
+      "holdout": 10
+    },
+    "algorithm": {
+      "development": 15,
+      "holdout": 10
+    },
+    "empirical": {
+      "development": 12,
+      "holdout": 8
+    },
+    "agent": {
+      "development": 9,
+      "holdout": 6
+    },
+    "robotics": {
+      "development": 9,
+      "holdout": 6
+    }
+  },
+  "development": [
+    {
+      "id": "T01",
+      "domain": "theory",
+      "title": "Multivariate Conformal Selection",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/bai25d.html",
+      "family": "conformal-selection",
+      "split": "development",
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T02",
+      "domain": "theory",
+      "title": "Provably Label-Efficient Conformal Prediction",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/ilyas26a.html",
+      "family": "adaptive-calibration",
+      "split": "development",
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T03",
+      "domain": "theory",
+      "title": "Online Conformal Prediction via Online Optimization",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/areces25a.html",
+      "family": "online-conformal",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T04",
+      "domain": "theory",
+      "title": "Conformal Tail Risk Control for Large Language Model Alignment",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/chen25bd.html",
+      "family": "conformal-risk",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T05",
+      "domain": "theory",
+      "title": "Refined Risk Bounds for Unbounded Losses via Transductive Priors",
+      "venue": "JMLR",
+      "year": 2026,
+      "url": "https://www.jmlr.org/beta/papers/v27/25-2745.html",
+      "family": "transductive-risk",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T06",
+      "domain": "theory",
+      "title": "The Distribution of Ridgeless Least Squares Interpolators",
+      "venue": "JMLR",
+      "year": 2026,
+      "url": "https://www.jmlr.org/beta/papers/v27/25-0458.html",
+      "family": "ridgeless-inference",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M01",
+      "domain": "algorithm",
+      "title": "A First-order Generative Bilevel Optimization Framework for Diffusion Models",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/xiao25i.html",
+      "family": "diffusion-bilevel",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M02",
+      "domain": "algorithm",
+      "title": "A General Framework for Inference-time Scaling and Steering of Diffusion Models",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/singhal25b.html",
+      "family": "diffusion-steering",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M03",
+      "domain": "algorithm",
+      "title": "Efficient Diffusion Models via Time Step Optimization with Consistent Training and Inference Constraints",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/wu26i.html",
+      "family": "diffusion-efficiency",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M04",
+      "domain": "algorithm",
+      "title": "Support-Proximity Augmented Diffusion Estimation for Offline Black-Box Optimization",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/yang26dd.html",
+      "family": "offline-black-box",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M05",
+      "domain": "algorithm",
+      "title": "Unsupervised Diffusion Solver for Combinatorial Optimization via Combinatorial Adjoint Matching",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/feng26o.html",
+      "family": "combinatorial-optimization",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M06",
+      "domain": "algorithm",
+      "title": "FlowState: Sampling-Rate-Equivariant Time-Series Forecasting",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/graf26a.html",
+      "family": "forecasting-equivariance",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E01",
+      "domain": "empirical",
+      "title": "Rethinking Multimodal Time-Series Forecasting Evaluation",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/liu26go.html",
+      "family": "multimodal-forecasting",
+      "split": "development",
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E02",
+      "domain": "empirical",
+      "title": "It's TIME: Towards the Next Generation of Time Series Forecasting Benchmarks",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/qiao26g.html",
+      "family": "forecasting-benchmarks",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E03",
+      "domain": "empirical",
+      "title": "Context is Key: A Benchmark for Forecasting with Essential Textual Information",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/williams25a.html",
+      "family": "multimodal-forecasting",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E04",
+      "domain": "empirical",
+      "title": "Beyond Model Ranking: Predictability-Aligned Evaluation for Time Series Forecasting",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/feng26u.html",
+      "family": "forecasting-benchmarks",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E05",
+      "domain": "empirical",
+      "title": "Are LLMs Prescient? A Continuous Evaluation using Daily News as the Oracle",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/dai25l.html",
+      "family": "temporal-evaluation",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A01",
+      "domain": "agent",
+      "title": "PaperBench: Evaluating AI’s Ability to Replicate AI Research",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/starace25a.html",
+      "family": "research-agents",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A02",
+      "domain": "agent",
+      "title": "RE-Bench: Evaluating Frontier AI R&D Capabilities of Language Model Agents against Human Experts",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/wijk25a.html",
+      "family": "research-agents",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A03",
+      "domain": "agent",
+      "title": "AgentSuite: Toward More Reliable Agent Evaluation with a Component-Based Benchmark Auditing Pipeline",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/suh26a.html",
+      "family": "agent-evaluation-validity",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A04",
+      "domain": "agent",
+      "title": "UltraHorizon: Benchmarking Agent Capabilities in Ultra Long-Horizon Scenarios",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/luo26ai.html",
+      "family": "long-horizon-agent",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R01",
+      "domain": "robotics",
+      "title": "Conformal Policy Control",
+      "venue": "ICML",
+      "year": 2026,
+      "url": "https://proceedings.mlr.press/v306/prinster26a.html",
+      "family": "safe-policy-control",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R02",
+      "domain": "robotics",
+      "title": "Constraint-Aware Diffusion Guidance for Robotics: Real-Time Obstacle Avoidance for Autonomous Racing",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/ma25a.html",
+      "family": "safe-diffusion-guidance",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R03",
+      "domain": "robotics",
+      "title": "Uncertainty-aware Latent Safety Filters for Avoiding Out-of-Distribution Failures",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/seo25a.html",
+      "family": "latent-safety",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R04",
+      "domain": "robotics",
+      "title": "Towards Generalizable Safety in Crowd Navigation via Conformal Uncertainty Handling",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/yao25a.html",
+      "family": "safe-navigation",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

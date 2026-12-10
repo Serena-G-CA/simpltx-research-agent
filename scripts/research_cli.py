@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-TOOLS={"reconstruct":"idea_reconstruction.py","ideas":"idea_engine.py","confirmation":"confirmation.py","proof":"proof_search.py","adaptive":"adaptive_study.py","algorithm":"algorithm_loop.py","hypothesis":"hypothesis_loop.py","submission":"submission_bundle.py","discover":"discovery.py","reason":"reasoning_engine.py","experiment":"sandbox_candidate.py","research":"research_orchestrator.py","benchmark":"compare_models.py","paper-eval":"real_paper_eval.py","paper-run":"paper_eval_runner.py","workbench":"workbench.py","audit":"paper_audit.py","build":"paper_build.py"}
+TOOLS={"idea-benchmark":"idea_benchmark.py","reconstruct":"idea_reconstruction.py","ideas":"idea_engine.py","confirmation":"confirmation.py","proof":"proof_search.py","adaptive":"adaptive_study.py","algorithm":"algorithm_loop.py","hypothesis":"hypothesis_loop.py","submission":"submission_bundle.py","discover":"discovery.py","reason":"reasoning_engine.py","experiment":"sandbox_candidate.py","research":"research_orchestrator.py","benchmark":"compare_models.py","paper-eval":"real_paper_eval.py","paper-run":"paper_eval_runner.py","workbench":"workbench.py","audit":"paper_audit.py","build":"paper_build.py"}
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)

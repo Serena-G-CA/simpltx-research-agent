@@ -35,6 +35,10 @@ The [idea-discovery workflow](references/idea-discovery.md) starts from recent p
 
 Use the [reconstruction protocol](references/idea-reconstruction.md) and `python scripts/research_cli.py reconstruct --help` to freeze problem-only predictions, reveal published solutions separately and retain structured comparisons. The [initial development notes](evals/idea-reconstruction/dev-notes.md) distinguish exploratory abstract comparisons from controlled holdout evaluation. The transferable reasoning policy is loaded by the idea engine.
 
+## Scientific Idea Benchmark
+
+The [100-paper benchmark plan and development catalog](evals/idea-reconstruction/README.md) track paper registration separately from actual comparisons. Run `python scripts/research_cli.py idea-benchmark` for progress; private holdout identities remain outside the repository.
+
 ## Local tools
 
 ```sh
