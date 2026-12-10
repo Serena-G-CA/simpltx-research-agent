@@ -57,6 +57,10 @@ Use `python scripts/research_cli.py hypothesis --help` to propose polynomial con
 | Evaluation, cost accounting and publication tools | [Execution guide](references/execution-v018.md) |
 | Paired experimental inference | [Statistical checks](references/paired-inference.md) |
 
+## Frozen confirmation designs
+
+Use `python scripts/research_cli.py confirmation --help` to freeze comparison families and independent units before evaluating outcomes. See [confirmation protocol](references/confirmation.md).
+
 ## Validation
 
 The repository contains numerical reference tasks, source-level revision exercises, synthetic experiments and regression tests. See the [evaluation protocol](evals/real-paper-protocol.md) for blinded comparisons on private papers.

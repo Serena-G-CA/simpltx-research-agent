@@ -72,6 +72,8 @@ Scientific execution includes exact finite rational counterexample search, valid
 
 For independent paired confirmation, use scripts/paired_inference.py and references/paired-inference.md. Freeze the candidate and analysis protocol before opening the confirmation data. Report the independent unit and limitations of the sign test.
 
+For confirmatory comparisons, use scripts/confirmation.py and references/confirmation.md to freeze the comparison family and units, then verify against an independently recorded design fingerprint.
+
 A failed check blocks the affected claim. Preserve unresolved issues. Hashes, unit tests and agreement between models do not establish scientific validity.
 
 ## Respond
