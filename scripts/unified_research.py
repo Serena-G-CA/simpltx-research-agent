@@ -15,6 +15,7 @@ from .quality_gate import gate
 from .sandbox_candidate import generate_and_test
 from .run_budget import RunBudget
 from .scientific_loop import decide
+from .writing_policy import writing_policy, editorial_system
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -38,6 +39,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         if not isinstance(candidate.get("metric_names"),list) or not candidate["metric_names"]:
             raise ValueError("candidate requires explicit metric schema")
     frozen = freeze(inputs)
+    policy = writing_policy()
     # Pin configured command files where they are explicit absolute paths.
     commands = [c["search"]["argv"], c["model_command"], c["experiment_command"]]
     commands += list(c["review_models"].values())
@@ -48,7 +50,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
             p = Path(arg)
             if p.is_absolute() and p.is_file():
                 command_hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
-    identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf, allow_candidate], sort_keys=True).encode()).hexdigest()
+    identity = hashlib.sha256(json.dumps([str(config), c, str(inputs), frozen, command_hashes, network, pdf, allow_candidate, policy], sort_keys=True).encode()).hexdigest()
     budget = None
     if "global_budget" in c:
         if not resume and out.exists():
@@ -59,7 +61,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         if budget is not None:
             budget.reserve(kind, stage)
     def check_inputs():
-        if freeze(inputs) != frozen or load(config) != c:
+        if freeze(inputs) != frozen or load(config) != c or writing_policy() != policy:
             raise ValueError("research inputs or configuration changed")
         for p, h in command_hashes.items():
             if hashlib.sha256(Path(p).read_bytes()).hexdigest() != h:
@@ -154,7 +156,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         observed = [x for x in rows if x["status"] == "OBSERVED"]
         if observed:
             evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows,"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
-            source = call(c["model_id"], "Revise using observed outputs only; preserve limitations and unresolved objections.", json.dumps({"draft":source,"evidence":evidence,"review":previous}), w)
+            source = call(c["model_id"], editorial_system("Revise using observed outputs only; preserve limitations and unresolved objections.", policy), json.dumps({"draft":source,"evidence":evidence,"review":previous}), w)
             result, source = review_loop(source,evidence,c["model_id"],c["reviewers"],lambda l,s,u:call(l,s,u,w),w/"recheck",c.get("review_rounds",3))
         else:
             result = previous

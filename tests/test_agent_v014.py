@@ -24,7 +24,18 @@ class AgentTests(unittest.TestCase):
             root=Path(d);inputs=root/"inputs";inputs.mkdir();(inputs/"paper.txt").write_text("fixture")
             cfg=root/"config.json";cfg.write_text(json.dumps({"question":"risk control","model_id":"fixture","model_command":["model"],"experiment_command":["experiment"],"experiment_outputs":["results.csv"],"timeout":5,"max_model_calls":9}))
             out=root/"output"
+            writing_stages=[]
             def fake(argv,cwd,payload,timeout):
+                if argv[0]=="model":
+                    stage=cwd.name.split("-attempt-")[0]
+                    system=json.loads(payload)["system"]
+                    if stage in ("draft","review","revision"):
+                        self.assertIn("## Abstract",system)
+                        self.assertIn("## Introduction",system)
+                        self.assertIn("## Method",system)
+                        writing_stages.append(stage)
+                    else:
+                        self.assertNotIn("## Abstract",system)
                 if argv[0]=="experiment":
                     (cwd/"results.csv").write_text("metric,value\naccuracy,0.5")
                 return 0,"fixture output",""
@@ -34,6 +45,7 @@ class AgentTests(unittest.TestCase):
             s=run(cfg,inputs,out,True,True,resume=True,runner=fake)
             self.assertEqual(s["status"],"DRAFT_READY")
             self.assertEqual(s["calls"],9)
+            self.assertEqual(writing_stages,["draft","review","revision"])
             self.assertTrue(all(s["stages"][k]["status"]=="DONE" for k in STAGES))
             (out/s["draft"]).write_text("changed")
             with self.assertRaises(ValueError):run(cfg,inputs,out,True,True,resume=True,runner=fake)

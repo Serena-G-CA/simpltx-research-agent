@@ -23,6 +23,10 @@ For manuscript revision, supply the manuscript, source and experimental evidence
 
 The [full paper workflow](references/full-paper.md) defines fresh top-venue literature screening, primary-source citation verification, real experiments, PaperFig integration, best-value tables and official-template delivery. `python -m scripts.fresh_literature "public research terms" --allow-network` searches current and recent publication years. The publication asset helpers generate screened BibTeX, deterministic booktabs tables and evidence-grounded PaperFig bundles. The integrated publication entry point is `python -m scripts.full_publication --help`; it assembles the verified references, multiple PaperFig figures, observed tables and official template in one build. Publication tables are generated directly from hash-checked CSV evidence, with source copies and provenance retained; inline numerical rows are rejected. Official source verification, venue templates and live tool execution remain required.
 
+## Writing standards
+
+The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality.
+
 ## Local tools
 
 ```sh

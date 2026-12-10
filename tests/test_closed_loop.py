@@ -27,6 +27,9 @@ class ClosedLoopTests(unittest.TestCase):
             calls=[]
             def call(label,system,user):
                 calls.append(label)
+                self.assertIn("## Abstract",system)
+                self.assertIn("## Introduction",system)
+                self.assertIn("## Experiments and results",system)
                 if label=="author":return "revised"
                 return json.dumps({"fatal":False,"objections":["issue"] if len(calls)<3 else [],"rationale":"fixture"})
             result,draft=review_loop("draft","evidence","author",["r1","r2"],call,Path(d)/"r",2)
