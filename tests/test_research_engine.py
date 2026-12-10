@@ -2,14 +2,14 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.research_orchestrator import run,STAGES
-from scripts.retrieval_benchmark import metrics,evaluate
-from scripts.citation_graph import graph
-from scripts.reasoning_engine import obligations
+from scripts.core.research_orchestrator import run,STAGES
+from scripts.evaluation.retrieval_benchmark import metrics,evaluate
+from scripts.research.citation_graph import graph
+from scripts.research.reasoning_engine import obligations
 import hashlib
-from scripts.semantic_index import build,query_index,catalog
-from scripts.claim_review import candidates,audit
-from scripts.formal_math import polynomial_identity,lean_check
+from scripts.research.semantic_index import build,query_index,catalog
+from scripts.writing.claim_review import candidates,audit
+from scripts.mathematics.formal_math import polynomial_identity,lean_check
 
 class AgentTests(unittest.TestCase):
     def test_metrics(self):

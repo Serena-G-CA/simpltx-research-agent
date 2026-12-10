@@ -3,7 +3,7 @@
     "model": "REPLACE_WITH_MODEL_ID",
     "argv": [
       "python",
-      "scripts/provider_http.py",
+      "scripts/core/provider_http.py",
       "--endpoint-env",
       "SIMPLTX_ENDPOINT",
       "--key-env",

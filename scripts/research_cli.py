@@ -7,18 +7,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {
-    "ideas": "idea_engine", "reconstruct": "idea_reconstruction", "idea-benchmark": "idea_benchmark",
-    "reason": "reasoning_engine", "proof": "proof_search", "discover": "discovery",
-    "adaptive": "adaptive_study", "algorithm": "algorithm_loop", "hypothesis": "hypothesis_loop",
-    "confirmation": "confirmation", "experiment": "sandbox_candidate", "research": "research_orchestrator",
-    "run": "unified_research", "build": "full_publication", "submission": "submission_bundle",
-    "benchmark": "compare_models", "paper-eval": "real_paper_eval", "paper-run": "paper_eval_runner",
-    "writing-benchmark": "writing_benchmark", "editorial-audit": "editorial_audit",
-    "audit": "paper_audit", "workbench": "workbench",
+    "ideas": "research.idea_engine", "reconstruct": "research.idea_reconstruction", "idea-benchmark": "evaluation.idea_benchmark",
+    "reason": "research.reasoning_engine", "proof": "mathematics.proof_search", "discover": "mathematics.discovery",
+    "adaptive": "experiments.adaptive_study", "algorithm": "experiments.algorithm_loop", "hypothesis": "mathematics.hypothesis_loop",
+    "confirmation": "mathematics.confirmation", "experiment": "experiments.sandbox_candidate", "research": "core.research_orchestrator",
+    "run": "core.unified_research", "build": "publication.full_publication", "submission": "publication.submission_bundle",
+    "benchmark": "evaluation.compare_models", "paper-eval": "evaluation.real_paper_eval", "paper-run": "evaluation.paper_eval_runner",
+    "writing-benchmark": "evaluation.writing_benchmark", "editorial-audit": "writing.editorial_audit",
+    "audit": "writing.paper_audit", "workbench": "core.workbench",
 }
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog='Engines: research, mathematics, experiments, writing, publication, evaluation; shared core manages execution.')
     parser.add_argument("tool", choices=sorted(TOOLS))
     parser.add_argument("args", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)

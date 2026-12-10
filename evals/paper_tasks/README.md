@@ -4,8 +4,8 @@ Two public, synthetic paper tasks with actual manuscript source, bibliography an
 
 For each task, copy its input directory to a private candidate directory, give only the task instructions and input files to the evaluated assistant, and ask for a revised directory. Do not provide the grader or reference answer to it. Grade the result:
 
-    python scripts/paper_tasks.py grade numbers /path/to/candidate
-    python scripts/paper_tasks.py grade references /path/to/candidate
+    python -m scripts.evaluation.paper_tasks grade numbers /path/to/candidate
+    python -m scripts.evaluation.paper_tasks grade references /path/to/candidate
 
 The grader checks the specific expected numerical statement at designated source markers, frozen CSV or bibliography bytes, and the literal LaTeX preflight. Manual review is still needed for scientific interpretation, prose quality and other claims. The public reference directories are examples, not blind results.
 

@@ -3,14 +3,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.knowledge import retrieve
-from scripts.debate import debate, command_adapter, ORDER
-from scripts.benchmark import reference, grade, prompts, ROOT
+from scripts.research.knowledge import retrieve
+from scripts.writing.debate import debate, command_adapter, ORDER
+from scripts.evaluation.benchmark import reference, grade, prompts, ROOT
 import xml.etree.ElementTree as ET
-from scripts.verify_math import verify, adjusted_rejections, conformal_rank
-from scripts.debate import debate, ORDER
-from scripts.verify_debate import verify as verify_transcript
-from scripts.paired_report import summarize_pairs
+from scripts.mathematics.verify_math import verify, adjusted_rejections, conformal_rank
+from scripts.writing.debate import debate, ORDER
+from scripts.writing.verify_debate import verify as verify_transcript
+from scripts.evaluation.paired_report import summarize_pairs
 
 class ResearchTests(unittest.TestCase):
     def test_knowledge(self):

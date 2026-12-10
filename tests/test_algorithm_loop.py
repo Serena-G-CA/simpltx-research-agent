@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.algorithm_loop import run
-from scripts.arbitration import arbitrate
+from scripts.experiments.algorithm_loop import run
+from scripts.writing.arbitration import arbitrate
 
 class AlgorithmLoop(unittest.TestCase):
     def test_repair_and_confirm(self):

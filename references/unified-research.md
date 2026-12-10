@@ -3,7 +3,7 @@
 Run from the repository root with a private copy of templates/closed-loop-config.json:
 
 ```sh
-python -m scripts.unified_research private-config.json /private/inputs /private/run --allow-execution
+python -m scripts.core.unified_research private-config.json /private/inputs /private/run --allow-execution
 ```
 
 Optional flags: --resume, --allow-network, --compile-pdf. Eight checkpointed stages cover validation search, optional Docker candidate execution, draft, separate-model review, named supplements, renewed review, report generation and artifact gate. Failed attempts are preserved; successful stages are hash-verified before reuse. Use a new run for changed inputs, configuration or explicit absolute command files. Single writer only.

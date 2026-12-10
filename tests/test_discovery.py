@@ -1,7 +1,7 @@
 import unittest
 import json
 from pathlib import Path
-from scripts.discovery import discover
+from scripts.mathematics.discovery import discover
 
 class DiscoveryTest(unittest.TestCase):
     def test_family(self):

@@ -10,7 +10,7 @@ Add real research tasks with frozen artifacts, checkable answers and independent
 
 Use blinded human or independent graders to fill a JSON array of records, each containing case_id, condition, trial, must (one boolean per criterion in case order), and fatal (one boolean per fatal criterion in case order). See evals/grades.example.json. The scorer checks complete matched coverage across conditions and aggregates supplied judgments; it does not grade model text or establish model parity.
 
-    python scripts/score_evals.py evals/cases.example.json evals/grades.example.json
+    python -m scripts.evaluation.score_evals evals/cases.example.json evals/grades.example.json
 
 The example uses a separate tiny fixture and is illustrative only; use evals/cases.example.json instead of cases.json with the example grades. Do not train or tune on these public smoke cases when claiming held-out performance.
 

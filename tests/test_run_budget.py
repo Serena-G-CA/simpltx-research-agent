@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.run_budget import RunBudget, BudgetExceeded
+from scripts.core.run_budget import RunBudget, BudgetExceeded
 
 class BudgetTests(unittest.TestCase):
     def test_reservations_survive_resume(self):

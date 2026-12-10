@@ -2,9 +2,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.experiment_search import run
-from scripts.paper_build import report
-from scripts.review_loop import review_loop
+from scripts.experiments.experiment_search import run
+from scripts.publication.paper_build import report
+from scripts.writing.review_loop import review_loop
 
 class ClosedLoopTests(unittest.TestCase):
     def test_search_and_build(self):

@@ -2,8 +2,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.record_run import record
-from scripts.audit import audit_run
+from scripts.core.record_run import record
+from scripts.core.audit import audit_run
 
 class RecorderTests(unittest.TestCase):
     def setUp(self):

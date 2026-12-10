@@ -2,12 +2,12 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.latex_check import check
-from scripts.paper_tasks import grade,verify,ROOT
+from scripts.publication.latex_check import check
+from scripts.evaluation.paper_tasks import grade,verify,ROOT
 import copy
 import hashlib
-from scripts.context_pack import build, verify as verify_context
-from scripts.revision_check import check as check_revision
+from scripts.writing.context_pack import build, verify as verify_context
+from scripts.writing.revision_check import check as check_revision
 
 class RevisionTests(unittest.TestCase):
     def test_fixture_reference_and_input(self):

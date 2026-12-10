@@ -2,7 +2,7 @@
 
 Use one observation per independent experimental unit. Freeze the candidate, baseline, metric direction, practical margin and comparison family before accessing independent confirmation data.
 
-Run `python -m scripts.paired_inference confirmation.json`.
+Run `python -m scripts.mathematics.paired_inference confirmation.json`.
 
 ```json
 {"split":"confirmation","comparisons":{"primary":{"direction":"max","margin":0,"rows":[{"unit":"dataset-a","baseline":0.7,"candidate":0.8},{"unit":"dataset-b","baseline":0.6,"candidate":0.65}]}}}

@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scripts.confirmation import freeze, confirm
+from scripts.mathematics.confirmation import freeze, confirm
 
 
 class ConfirmationTests(unittest.TestCase):

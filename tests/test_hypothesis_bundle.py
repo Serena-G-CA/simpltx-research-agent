@@ -3,8 +3,8 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from scripts.hypothesis_loop import run
-from scripts.submission_bundle import bundle
+from scripts.mathematics.hypothesis_loop import run
+from scripts.publication.submission_bundle import bundle
 
 class HypothesisBundle(unittest.TestCase):
     def test_hypothesis(self):
