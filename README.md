@@ -45,6 +45,8 @@ The [100-paper benchmark plan and development catalog](evals/idea-reconstruction
 
 ## Local tools
 
+See the [compact tool index](references/tools.md) for commands grouped by capability.
+
 ```sh
 python scripts/research_cli.py proof examples/polynomial-proof.json
 python scripts/research_cli.py workbench /path/to/runs dashboard.html
