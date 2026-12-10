@@ -1,5 +1,6 @@
 """Explicit opt-in public literature metadata search. No full-text or novelty claims."""
 import argparse
+import datetime as dt
 import json
 import re
 import time
@@ -75,15 +76,61 @@ def discover(query,providers=PROVIDERS,limit=8,transport=fetch):
             "status":"partial" if errors and records else "failed" if errors else "complete",
             "retrieved_unix":int(time.time()),"scope":"metadata search only; not exhaustive or full-text verified"}
 
+VENUES = ("NeurIPS", "ICML", "ICLR", "AAAI", "IJCAI", "AISTATS", "UAI", "KDD",
+          "ACL", "EMNLP", "CVPR", "ICCV", "ECCV", "ICRA", "IROS", "CoRL",
+          "JMLR", "TMLR", "IEEE Trans. Pattern Anal. Mach. Intell.",
+          "IEEE Trans. Robotics", "IEEE Robotics Autom. Lett.", "Nature Machine Intelligence")
+
+def recent_search(query, venues=VENUES, years=2, limit=80, transport=fetch, today=None):
+    today = today or dt.date.today()
+    if not isinstance(query, str) or not query.strip() or len(query)>500:
+        raise ValueError("explicit public search terms required")
+    if not 1 <= years <= 5 or not 1 <= limit <= 100 or not venues:
+        raise ValueError("invalid search bounds")
+    allowed = {v.casefold() for v in venues}
+    records, requests, errors = {}, [], []
+    for year in range(today.year, today.year-years-1, -1):
+        q = f"{query} year:{year}:"
+        url = "https://dblp.org/search/publ/api?" + urllib.parse.urlencode(
+            {"q": q, "format": "json", "h": limit, "c": 0})
+        requests.append(url)
+        try:
+            hits = json.loads(transport(url))["result"]["hits"]
+            for hit in hits.get("hit", []):
+                i = hit["info"]
+                if str(i.get("year")) != str(year) or str(i.get("venue","")).casefold() not in allowed:
+                    continue
+                if i.get("type") not in ("Conference and Workshop Papers", "Journal Articles"):
+                    continue
+                key = i["key"]
+                if key.startswith("journals/corr/"):
+                    continue
+                records[key] = i
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append({"year": year, "error": type(exc).__name__})
+    return {"retrieved_on":today.isoformat(), "queries":requests, "errors":errors,
+            "status":"partial" if errors else "screened",
+            "candidates":sorted(records.values(),key=lambda x:(-int(x["year"]),x["key"])),
+            "scope":"bounded DBLP metadata screening; check official main-track proceedings, publisher, relevance and exact dates; not exhaustive"}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("query");p.add_argument("--limit",type=int,default=8)
     p.add_argument("--provider",action="append",choices=PROVIDERS)
+    p.add_argument("--recent",action="store_true",help="screen recent DBLP records by venue")
+    p.add_argument("--venue",action="append")
     p.add_argument("--allow-network",action="store_true")
     a=p.parse_args()
     if not a.allow_network:
         p.error("explicit --allow-network required; use public search terms only")
-    result=discover(a.query,tuple(a.provider or PROVIDERS),a.limit)
+    if a.recent:
+        if a.provider:
+            p.error("--provider does not apply to --recent")
+        result=recent_search(a.query,a.venue or VENUES)
+    else:
+        if a.venue:
+            p.error("--venue requires --recent")
+        result=discover(a.query,tuple(a.provider or PROVIDERS),a.limit)
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return int(result["status"]=="failed")
 if __name__=="__main__":

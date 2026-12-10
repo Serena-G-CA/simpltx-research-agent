@@ -9,8 +9,7 @@ from scripts.core.audit import sha256 as sha
 from scripts.evaluation.real_paper_eval import freeze
 from scripts.research.knowledge_graph import investigate
 from scripts.research.hybrid_rag import retrieve
-from scripts.research.literature_engine import discover
-from scripts.research.fresh_literature import search as recent_search
+from scripts.research.literature_engine import discover, recent_search
 from scripts.research.reasoning_engine import obligations, propose
 from scripts.writing.review_loop import writing_policy, editorial_system
 

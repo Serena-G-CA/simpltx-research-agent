@@ -1,7 +1,7 @@
 import datetime as dt
 import json
 import unittest
-from scripts.research.fresh_literature import search
+from scripts.research.literature_engine import recent_search as search
 from scripts.publication.publication_assets import metric_cells, bibliography, evidence_matches, table
 
 class AssetsTests(unittest.TestCase):

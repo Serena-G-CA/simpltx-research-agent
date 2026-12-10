@@ -12,18 +12,23 @@ def tokens(s):
     return re.findall(r"[a-z0-9]+|[\u3400-\u9fff]",s.casefold())
 
 def bm25(query,docs):
-    counts={k:collections.Counter(tokens(v)) for k,v in docs.items()}
-    lengths={k:sum(c.values()) for k,c in counts.items()}
-    avg=sum(lengths.values())/max(1,len(counts))
     terms=sorted(set(tokens(query)))
+    if not terms:
+        return []
+    postings={t:[] for t in terms}
+    lengths={}
+    for k,text in docs.items():
+        words=tokens(text)
+        lengths[k]=len(words)
+        for t,f in collections.Counter(w for w in words if w in postings).items():
+            postings[t].append((k,f))
+    avg=max(1,sum(lengths.values())/max(1,len(lengths)))
     out={}
-    for t in terms:
-        df=sum(t in c for c in counts.values())
-        idf=math.log(1+(len(counts)-df+.5)/(df+.5))
-        for k,c in counts.items():
-            f=c[t]
-            if f:
-                out[k]=out.get(k,0)+idf*f*2.2/(f+1.2*(.25+.75*lengths[k]/max(avg,1)))
+    for t,rows in postings.items():
+        df=len(rows)
+        idf=math.log(1+(len(lengths)-df+.5)/(df+.5))
+        for k,f in rows:
+            out[k]=out.get(k,0)+idf*f*2.2/(f+1.2*(.25+.75*lengths[k]/avg))
     return sorted(out,key=lambda k:(-out[k],k))
 
 def vector_rank(query,docs):
