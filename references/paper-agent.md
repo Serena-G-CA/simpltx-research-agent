@@ -3,7 +3,7 @@
 Run from a private working directory. Install or configure a trusted model bridge and a trusted experiment script. Copy templates/agent-config.json outside the repository and edit the exact model ID, absolute command paths, research question, experiment output names, timeout and call budget. The configured model bridge receives JSON on stdin with system and user fields and returns text on stdout. The experiment command receives JSON on stdin containing absolute inputs, protocol and output paths; it must create the named artifacts in its fresh working directory. It is not sandboxed. Never execute commands proposed by a model without separate review.
 
 ```sh
-python scripts/research_orchestrator.py private-config.json /private/inputs /private/run --allow-model --allow-experiment
+python -m scripts.core.research_orchestrator private-config.json /private/inputs /private/run --allow-model --allow-experiment
 ```
 
 Add --allow-network only to search public terms explicitly set in public_search_query. Add --resume to continue a blocked or failed run with unchanged configuration and frozen inputs. Model calls may transmit selected private text to the configured provider. The input directory must not contain secrets. The runner uses bounded text previews, not complete reading of every paper or binary dataset. Experiment outputs are checked for existence, size and hashes, not scientific validity.

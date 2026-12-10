@@ -1,5 +1,5 @@
 import unittest
-from scripts.proof_search import solve
+from scripts.mathematics.proof_search import solve
 
 def t(c,*p): return {"coefficient":c,"powers":list(p)}
 

@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.adaptive_study import run
-from scripts.proof_search import solve
+from scripts.experiments.adaptive_study import run
+from scripts.mathematics.proof_search import solve
 
 class AdaptiveTest(unittest.TestCase):
     def test_confirmation_once(self):

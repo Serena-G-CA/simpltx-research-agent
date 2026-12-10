@@ -2,7 +2,7 @@ import unittest
 import tempfile
 import json
 from pathlib import Path
-from scripts.workbench import render
+from scripts.core.workbench import render
 class WorkbenchTest(unittest.TestCase):
     def test_escape(self):
         with tempfile.TemporaryDirectory() as d:

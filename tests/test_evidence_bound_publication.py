@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.checkpoint_workflow import run
-from scripts.publication_assets import observed_table
+from scripts.core.checkpoint_workflow import run
+from scripts.publication.publication_assets import observed_table
 
 
 class EvidenceTableTests(unittest.TestCase):

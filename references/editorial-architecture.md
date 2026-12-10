@@ -28,7 +28,7 @@ Choose a cohort of closest accepted papers from the target community and current
 For substantive source revisions, an operator freezes a JSON inventory before editing. Paths are relative to the evidence root. The inventory contains baseline_sha256 and claims, each with id, quote (unique exact baseline passage), required (boolean), and evidence (nonempty list of path, sha256, quote). The revision mapping contains revised_sha256 and claims (same IDs, disposition retained/weakened/removed, quote, reason). Retained/weakened quotes must be unique exact passages in the revised manuscript; removed claims use an empty quote. Reasons are required for changed or removed text. The operator must explicitly decide the inventory coverage and review whether the new text preserves meaning.
 
 ```sh
-python -m scripts.editorial_audit baseline.tex revised.tex inventory.json revision.json --evidence-root evidence
+python -m scripts.writing.editorial_audit baseline.tex revised.tex inventory.json revision.json --evidence-root evidence
 ```
 
 The audit checks snapshot identity, exact passage location, one-to-one accounting and disappearance of required claims. Any modified claim needs human semantic review even when the structural audit passes. A removed optional claim is tracked, not silently dropped. Evidence excerpts must be extracted from local frozen UTF-8 files (e.g. CSV, source, verified text extracts); PDF files must first be converted and checked separately. Inventory completeness and entailment cannot be established mechanically. The existing claim_review, paper_audit, latex_check and full_publication tools remain applicable; this audit does not replace them.

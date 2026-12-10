@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.audit import audit_claims, audit_run, audit_skill, sha256
+from scripts.core.audit import audit_claims, audit_run, audit_skill, sha256
 
 class AuditTests(unittest.TestCase):
     def setUp(self):

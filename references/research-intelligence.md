@@ -4,13 +4,13 @@ The stack remains dependency-free for local operations. Network metadata search 
 
 | Component | Command | Scope |
 | --- | --- | --- |
-| Literature | python scripts/literature_engine.py "conformal risk control" --allow-network | arXiv, OpenAlex, Crossref metadata, exact DOI grouping, per-provider failures |
-| Retrieval | python scripts/hybrid_rag.py "risk control" | BM25 over method cards |
-| Hybrid | python scripts/hybrid_rag.py "risk control" --embeddings private-vectors.json | BM25 + cosine ranking + reciprocal rank fusion |
-| Theorems | python scripts/knowledge_registry.py theorems conformal | Assumptions, statement, proof sketch, counterexample |
+| Literature | python -m scripts.research.literature_engine "conformal risk control" --allow-network | arXiv, OpenAlex, Crossref metadata, exact DOI grouping, per-provider failures |
+| Retrieval | python -m scripts.research.hybrid_rag "risk control" | BM25 over method cards |
+| Hybrid | python -m scripts.research.hybrid_rag "risk control" --embeddings private-vectors.json | BM25 + cosine ranking + reciprocal rank fusion |
+| Theorems | python -m scripts.research.knowledge_registry theorems conformal | Assumptions, statement, proof sketch, counterexample |
 | Gaps | python scripts/research_cli.py reason "control barrier function" --gaps | Hypotheses and checks, not novelty conclusions |
-| Evidence | python scripts/evidence_verify.py source.txt "exact quotation" | SHA-256, line and character locations; no entailment judgment |
-| Benchmarks | python scripts/knowledge_registry.py benchmarks forecasting | Official links, protocol pointers, metrics and candidate baselines |
+| Evidence | python -m scripts.core.evidence_verify source.txt "exact quotation" | SHA-256, line and character locations; no entailment judgment |
+| Benchmarks | python -m scripts.research.knowledge_registry benchmarks forecasting | Official links, protocol pointers, metrics and candidate baselines |
 
 Embedding JSON must contain model, query_text, query (numeric vector), and documents (object mapping every method ID to an equal-length numeric vector). Generate vectors for the actual query and current catalog using the same embedding model. Fixture vectors in tests are not semantic quality evidence. Keep private vectors and source documents out of the public repository.
 
@@ -22,16 +22,16 @@ The 100 theorem sketches are independently readable elementary arguments, not ma
 
 ## Private literature pipeline
 
-`python scripts/literature_pipeline.py "public query" private-run --sources private-sources.json --allow-network`
+`python -m scripts.research.literature_pipeline "public query" private-run --sources private-sources.json --allow-network`
 
 The source manifest is a JSON array of objects with path and reference. Obtain local PDFs or UTF-8 text lawfully first. PDFs require the optional system pdftotext tool. The pipeline snapshots extracted text, hashes original bytes, ranks literal passages by BM25 and saves line ranges. It does not download full text or establish source identity or entailment. Omit --allow-network for private queries. Store run directories outside the public repository. The theorem registry validates dependencies for existence and cycles, not mathematical proof validity.
 
 ## Persistent literature store
 
 ```sh
-python scripts/literature_store.py add private.sqlite paper.pdf 'arXiv:2107.07511v1'
-python scripts/literature_store.py search private.sqlite 'calibration risk'
-python scripts/literature_store.py arxiv private.sqlite 2107.07511v1 paper-v1.pdf --allow-network
+python -m scripts.research.literature_store add private.sqlite paper.pdf 'arXiv:2107.07511v1'
+python -m scripts.research.literature_store search private.sqlite 'calibration risk'
+python -m scripts.research.literature_store arxiv private.sqlite 2107.07511v1 paper-v1.pdf --allow-network
 ```
 
 Use a private directory outside the repository. The arXiv command accepts only explicit versioned IDs and uses a fixed HTTPS origin, no redirects, a 25 MB cap and exclusive output creation. Respect access and redistribution terms; PDF extraction requires pdftotext. Indexing retains extracted text and exact source/text hashes, with BM25 over at most 50,000 passages. It does not authenticate entailment. Live acquisition is not covered by offline fixtures.
@@ -41,12 +41,12 @@ Use a private directory outside the repository. The arXiv command accepts only e
 Install optional dependencies in your own environment (SymPy or sentence-transformers). Use a trusted local model snapshot, not a remote model name. The index builder fingerprints every model file and the catalog; it refuses stale indexes. Keep the model and index private.
 
 ```sh
-python scripts/semantic_index.py /local/model private-vectors.json
-python scripts/semantic_index.py /local/model private-vectors.json --query 'selective risk control'
-python scripts/claim_review.py extract manuscript.tex
-python scripts/claim_review.py audit /private/project private-ledger.json
-python scripts/formal_math.py sympy check.json
-python scripts/formal_math.py lean trusted.lean --allow-execution
+python -m scripts.research.semantic_index /local/model private-vectors.json
+python -m scripts.research.semantic_index /local/model private-vectors.json --query 'selective risk control'
+python -m scripts.writing.claim_review extract manuscript.tex
+python -m scripts.writing.claim_review audit /private/project private-ledger.json
+python -m scripts.mathematics.formal_math sympy check.json
+python -m scripts.mathematics.formal_math lean trusted.lean --allow-execution
 ```
 
 Claim ledger: array of {claim_id, claim, evidence:[{path,sha256,quote}]}. Claim extraction is heuristic; audit confirms literal location and version, not scientific entailment. SymPy check JSON: variables (array), left and right (arrays of {powers,coefficient}); coefficients are integers or rational strings. Lean runs only trusted source with explicit authorization; inspect axioms, sorry, imports and correspondence before calling a theorem verified. The core tests do not require optional dependencies; missing tools are not successful checks. No real model comparison has yet been executed.

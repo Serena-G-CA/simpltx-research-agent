@@ -1,12 +1,12 @@
 # Research knowledge catalog
 
-The five broad orientation cards remain available through scripts/knowledge.py. The method catalog contains 24 focused cards across five domains and 34 directed methodological relationships. Each card separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
+The five broad orientation cards remain available through scripts/research/knowledge.py. The method catalog contains 24 focused cards across five domains and 34 directed methodological relationships. Each card separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
 
 ```sh
-python scripts/knowledge_graph.py --verify
-python scripts/knowledge_graph.py "learn then test risk control"
-python scripts/knowledge_graph.py "控制屏障 安全滤波" --domain control
-python scripts/research_knowledge.py "optional stopping block bootstrap" --budget 3000
+python -m scripts.research.knowledge_graph --verify
+python -m scripts.research.knowledge_graph "learn then test risk control"
+python -m scripts.research.knowledge_graph "控制屏障 安全滤波" --domain control
+python -m scripts.research.research_knowledge "optional stopping block bootstrap" --budget 3000
 ```
 
 The graph expands only outgoing relations from direct lexical matches, prioritizing checks and distinctions over complementary methods. Related cards may cross domains. It returns explicit links and rationales; no transitive theorem inference is performed. The graph budget counts compact serialized direct cards, related cards and relations, excluding metadata and pretty-print whitespace. The earlier search API remains unchanged.

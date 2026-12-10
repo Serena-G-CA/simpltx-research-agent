@@ -2,12 +2,12 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.literature_engine import discover
-from scripts.hybrid_rag import bm25, vector_rank, retrieve
-from scripts.evidence_verify import locate
-from scripts.reasoning_engine import propose
-from scripts.knowledge_registry import load, lookup
-from scripts.research_knowledge import load_cards
+from scripts.research.literature_engine import discover
+from scripts.research.hybrid_rag import bm25, vector_rank, retrieve
+from scripts.core.evidence_verify import locate
+from scripts.research.reasoning_engine import propose
+from scripts.research.knowledge_registry import load, lookup
+from scripts.research.research_knowledge import load_cards
 
 class ResearchStackTests(unittest.TestCase):
     def test_providers(self):

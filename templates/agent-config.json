@@ -3,7 +3,7 @@
   "model_id": "replace-with-exact-model-id",
   "model_command": [
     "python",
-    "/absolute/path/to/scripts/provider_http.py",
+    "/absolute/path/to/scripts/core/provider_http.py",
     "--endpoint-env",
     "RESEARCH_ENDPOINT",
     "--key-env",

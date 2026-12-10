@@ -2,14 +2,14 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.checkpoint_workflow import run
-from scripts.quality_gate import gate,supplemental_requests
-from scripts.sandbox_candidate import check_source
+from scripts.core.checkpoint_workflow import run
+from scripts.publication.quality_gate import gate,supplemental_requests
+from scripts.experiments.sandbox_candidate import check_source
 from types import SimpleNamespace
-from scripts.paper_eval_runner import run as run_evaluation
-from scripts.usage_accounting import account
-from scripts.publication_bridge import assemble
-from scripts.sandbox_candidate import diagnose_failure
+from scripts.evaluation.paper_eval_runner import run as run_evaluation
+from scripts.core.budget import account
+from scripts.publication.publication_bridge import assemble
+from scripts.experiments.sandbox_candidate import diagnose_failure
 
 class CheckpointExecutionTests(unittest.TestCase):
     def test_checkpoint(self):

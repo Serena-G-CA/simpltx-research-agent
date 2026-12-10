@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.paper_audit import audit
+from scripts.writing.paper_audit import audit
 EXAMPLE=Path(__file__).resolve().parents[1]/"examples/paper-audit"
 
 class PaperAuditTests(unittest.TestCase):

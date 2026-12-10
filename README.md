@@ -4,6 +4,24 @@ Research software for developing, testing and revising papers in machine learnin
 
 ![Research workflow](docs/figures/architecture.svg)
 
+## Architecture
+
+The unified CLI remains `python scripts/research_cli.py <command>`. Six domain engines and a shared core replace the former flat script directory.
+
+```text
+scripts/
+  research_cli.py    # stable command dispatcher
+  research/          # literature, ideas, knowledge, scientific reasoning
+  mathematics/       # proofs, statistical inference, confirmation
+  experiments/       # search, candidate execution, supplements
+  writing/           # editorial policy, reviews, claims and revision
+  publication/       # figures, evidence tables, LaTeX, PDF and bundles
+  evaluation/        # benchmarks, blind comparisons and scoring
+  core/              # orchestration, state, integrity, budgets and provider
+```
+
+Run individual modules as `python -m scripts.<engine>.<module>` from the repository root, rather than running moved files directly. The provider bridge also supports its absolute file path in trusted adapter configurations. Update existing adapter paths to `scripts/core/provider_http.py`; do not reuse old import paths. No parallel legacy implementations or alias files are kept. The grouping is a package organization refactor, not a claim that all internal dependencies are acyclic.
+
 ## Getting started
 
 Install this directory in an Agent Skills-compatible host, or ask a tool-enabled assistant to read [SKILL.md](SKILL.md). A repository link alone does not activate the skill.
@@ -12,7 +30,7 @@ Install this directory in an Agent Skills-compatible host, or ask a tool-enabled
 git clone https://github.com/Serena-G-CA/simpltx-research-agent.git
 cd simpltx-research-agent
 python -m unittest discover -s tests -v
-python scripts/paper_tasks.py verify
+python -m scripts.evaluation.paper_tasks verify
 ```
 
 Python 3.10 or later is sufficient for the local checks. External models and execution tools are optional.
@@ -21,15 +39,15 @@ For manuscript revision, supply the manuscript, source and experimental evidence
 
 ## Idea to paper
 
-The [full paper workflow](references/full-paper.md) defines fresh top-venue literature screening, primary-source citation verification, real experiments, PaperFig integration, best-value tables and official-template delivery. `python -m scripts.fresh_literature "public research terms" --allow-network` searches current and recent publication years. The publication asset helpers generate screened BibTeX, deterministic booktabs tables and evidence-grounded PaperFig bundles. The integrated publication entry point is `python -m scripts.full_publication --help`; it assembles the verified references, multiple PaperFig figures, observed tables and official template in one build. Publication tables are generated directly from hash-checked CSV evidence, with source copies and provenance retained; inline numerical rows are rejected. Official source verification, venue templates and live tool execution remain required.
+The [full paper workflow](references/full-paper.md) defines fresh top-venue literature screening, primary-source citation verification, real experiments, PaperFig integration, best-value tables and official-template delivery. `python -m scripts.research.fresh_literature "public research terms" --allow-network` searches current and recent publication years. The publication asset helpers generate screened BibTeX, deterministic booktabs tables and evidence-grounded PaperFig bundles. The integrated publication entry point is `python -m scripts.publication.full_publication --help`; it assembles the verified references, multiple PaperFig figures, observed tables and official template in one build. Publication tables are generated directly from hash-checked CSV evidence, with source copies and provenance retained; inline numerical rows are rejected. Official source verification, venue templates and live tool execution remain required.
 
 ## Writing standards
 
-The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality. The [editorial architecture protocol](references/editorial-architecture.md) adds evidence-first outlining, paper-type-specific argument design, compression, a frozen claim inventory and a blinded evaluation protocol. Run `python -m scripts.editorial_audit --help` to audit literal claim/evidence lineage across revisions; it does not verify semantic entailment.
+The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality. The [editorial architecture protocol](references/editorial-architecture.md) adds evidence-first outlining, paper-type-specific argument design, compression, a frozen claim inventory and a blinded evaluation protocol. Run `python -m scripts.writing.editorial_audit --help` to audit literal claim/evidence lineage across revisions; it does not verify semantic entailment.
 
 ## Scientific Writing Benchmark
 
-The [writing benchmark](evals/writing/README.md) registers real proceedings papers and separates fact-only writer packages from private reference packages. Use `python -m scripts.writing_benchmark --help` for snapshot and two-grader scoring checks, and `paper_eval_runner.py` in writing mode for matched authorized calls. Metadata registration is not a completed blind comparison.
+The [writing benchmark](evals/writing/README.md) registers real proceedings papers and separates fact-only writer packages from private reference packages. Use `python -m scripts.evaluation.writing_benchmark --help` for snapshot and two-grader scoring checks, and `paper_eval_runner.py` in writing mode for matched authorized calls. Metadata registration is not a completed blind comparison.
 
 ## Literature-first idea discovery
 

@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.literature_store import add,search,arxiv_download
-from scripts.knowledge_registry import load
+from scripts.research.literature_store import add,search,arxiv_download
+from scripts.research.knowledge_registry import load
 
 class StoreTests(unittest.TestCase):
     def test_persistent(self):

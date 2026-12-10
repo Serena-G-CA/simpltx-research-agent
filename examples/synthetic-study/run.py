@@ -23,7 +23,7 @@ def main():
     result={"selection":scores,"chosen_slope":chosen,"test_mse":evaluate(chosen,test),"baseline_test_mse":evaluate(0,test),"n_validation":200,"n_test":200,"scope":"actual synthetic numerical experiment; not a model-quality evaluation"}
     (a.out/"results.json").write_text(json.dumps(result,indent=2))
     sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-    from scripts.paper_build import report
+    from scripts.publication.paper_build import report
     best=float("inf");trials=[]
     for i,row in enumerate(scores):
         value=row["validation_mse"];status="KEEP" if value<best else "DISCARD";best=min(best,value)

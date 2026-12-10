@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.real_paper_eval import plan, digest
-from scripts.writing_benchmark import freeze_pair, score, DIMENSIONS
+from scripts.evaluation.real_paper_eval import plan, digest
+from scripts.evaluation.writing_benchmark import freeze_pair, score, DIMENSIONS
 
 class WritingBenchmarkTests(unittest.TestCase):
     def setUp(self):

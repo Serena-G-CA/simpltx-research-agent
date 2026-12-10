@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.project import init, load, transition, verify, validate_plan
+from scripts.core.project import init, load, transition, verify, validate_plan
 
 class ProjectTests(unittest.TestCase):
     def setUp(self):

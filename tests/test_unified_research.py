@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from scripts.unified_research import run
+from scripts.core.unified_research import run
 
 class UnifiedTests(unittest.TestCase):
     def test_resume_and_gate(self):
@@ -17,7 +17,7 @@ class UnifiedTests(unittest.TestCase):
                 o.mkdir(); (o/"draft.md").write_text("Draft"); return {"status":"DRAFT_READY","draft":"draft.md"}
             def command(spec,out,request,timeout):
                 return 0,json.dumps({"fatal":False,"objections":[],"rationale":"fixture"}),""
-            with patch("scripts.unified_research.search",side_effect=search) as s, patch("scripts.unified_research.draft_run",side_effect=draft), patch("scripts.unified_research.command",side_effect=command):
+            with patch("scripts.core.unified_research.search",side_effect=search) as s, patch("scripts.core.unified_research.draft_run",side_effect=draft), patch("scripts.core.unified_research.command",side_effect=command):
                 out=root/"run"
                 with self.assertRaises(ValueError): run(cfg,inp,out)
                 result=run(cfg,inp,out,True)
@@ -42,7 +42,7 @@ class UnifiedTests(unittest.TestCase):
             cfg=root/"config.json"; cfg.write_text(json.dumps({"candidate":{"task":"test","image":"fixture","metric_names":["loss"]},"search":{"argv":["fixture"]},"model_command":["fixture"],"experiment_command":["fixture"],"review_models":{"a":["fixture"]},"model_id":"a"}))
             def search(c,i,o):
                 o.mkdir(); (o/"ledger.json").write_text("{}"); return {"status":"COMPLETE"}
-            with patch("scripts.unified_research.search",side_effect=search) as s, patch("scripts.unified_research.generate_and_test",return_value=[{"status":"FAILED"}]) as g:
+            with patch("scripts.core.unified_research.search",side_effect=search) as s, patch("scripts.core.unified_research.generate_and_test",return_value=[{"status":"FAILED"}]) as g:
                 for resume in (False,True):
                     result=run(cfg,inp,root/"run",True,resume=resume,allow_candidate=True)
                     self.assertEqual(result["status"],"BLOCKED")

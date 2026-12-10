@@ -1,5 +1,5 @@
 import unittest
-from scripts.score_evals import score
+from scripts.evaluation.score_evals import score
 
 class ScoreTests(unittest.TestCase):
     def setUp(self):

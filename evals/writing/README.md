@@ -15,9 +15,9 @@ Run the existing paper_eval_runner with config field "mode": "writing" and the u
 Use at least two predeclared graders. Each grades every blind ID with seven integer scores 0–2 (0 absent or wrong, 1 partial, 2 strong and supported): fidelity, argument, section_function, precision, economy, evidence, readability. Evidence locators and rationale are mandatory, and fatal status must be explicit. A fabricated result, invalid central theorem scope, or a material invented citation is fatal. A failed model attempt stays in the denominator with zero scores. A fatal flag by either grader conservatively vetoes the output; disagreements are reported, not hidden. The original paper is an editorial reference, not an infallible gold answer. Grade it separately if desired, never pretend that it is a model output.
 
 ```sh
-python -m scripts.writing_benchmark freeze /private/writer /private/reference
-python scripts/paper_eval_runner.py config.json /private/writer /private/run --allow-provider-calls
-python -m scripts.writing_benchmark score /private/run/private-schedule.json /private/run/execution.json /private/grades.json /private/run/blind
+python -m scripts.evaluation.writing_benchmark freeze /private/writer /private/reference
+python -m scripts.evaluation.paper_eval_runner config.json /private/writer /private/run --allow-provider-calls
+python -m scripts.evaluation.writing_benchmark score /private/run/private-schedule.json /private/run/execution.json /private/grades.json /private/run/blind
 ```
 
 Freeze output JSON before unblinding; record exact provider versions, call budgets and actual usage separately. The scoring command requires grades as {"graders":["g1","g2"],"grades":[{"blind_id":"case-0001","grader":"g1","fatal":false,"dimensions":{"fidelity":2,"argument":2,"section_function":2,"precision":2,"economy":1,"evidence":2,"readability":2},"rationale":"specific reason","locator":"specific paragraph and supporting fact"}]}. Failed executions require no grades. Each successful output needs all configured graders, and its bytes must match the runner digest. Results are paper-level descriptive comparisons, not inferential superiority. Record new policy changes from development failures only; then test on a fresh private holdout. No live run or independent grades are bundled.

@@ -1,6 +1,6 @@
 import unittest
-from scripts.paired_inference import paired, holm, evaluate
-from scripts.scientific_loop import decide
+from scripts.mathematics.paired_inference import paired, holm, evaluate
+from scripts.mathematics.scientific_loop import decide
 
 class PairedInferenceTests(unittest.TestCase):
     def test_all_wins(self):

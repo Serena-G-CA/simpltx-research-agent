@@ -2,8 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.compare_models import run
-from scripts.benchmark import prompts, reference
+from scripts.evaluation.compare_models import run
+from scripts.evaluation.benchmark import prompts, reference
 
 class CompareTests(unittest.TestCase):
     def test_matched_and_raw_outputs(self):

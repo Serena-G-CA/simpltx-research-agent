@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.idea_reconstruction import freeze, compare, DIMENSIONS
+from scripts.research.idea_reconstruction import freeze, compare, DIMENSIONS
 
 
 class ReconstructionTests(unittest.TestCase):

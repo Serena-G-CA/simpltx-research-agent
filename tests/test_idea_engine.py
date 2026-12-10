@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from scripts.idea_engine import sources, validate_ideas, run
+from scripts.research.idea_engine import sources, validate_ideas, run
 
 
 class IdeaTests(unittest.TestCase):

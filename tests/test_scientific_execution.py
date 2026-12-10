@@ -5,9 +5,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from scripts.scientific_loop import falsify, decide
-from scripts.research_memory import add, search
-from scripts.full_publication import run
+from scripts.mathematics.scientific_loop import falsify, decide
+from scripts.research.research_memory import add, search
+from scripts.publication.full_publication import run
 
 class ScientificTests(unittest.TestCase):
     def test_counterexample(self):
@@ -44,7 +44,7 @@ class ScientificTests(unittest.TestCase):
             def compiler(argv,**kw):
                 (kw["cwd"]/"main.pdf").write_bytes(b"%PDF-fixture")
                 return SimpleNamespace(returncode=0,stdout=b"",stderr=b"")
-            with patch("scripts.full_publication.figures",side_effect=figure),patch("scripts.full_publication.shutil.which",return_value="fixture"),patch("scripts.full_publication.subprocess.run",side_effect=compiler):
+            with patch("scripts.publication.full_publication.figures",side_effect=figure),patch("scripts.publication.full_publication.shutil.which",return_value="fixture"),patch("scripts.publication.full_publication.subprocess.run",side_effect=compiler):
                 result=run(t,b,s,p/"out","ICML","fixture",True,True)
             self.assertEqual(result["status"],"PDF_BUILT")
             self.assertIn("paper/main.pdf",result["artifacts"])

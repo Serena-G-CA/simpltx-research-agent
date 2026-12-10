@@ -1,7 +1,7 @@
 import copy
 import json
 import unittest
-from scripts.idea_benchmark import CATALOG, validate
+from scripts.evaluation.idea_benchmark import CATALOG, validate
 
 
 class CatalogTests(unittest.TestCase):

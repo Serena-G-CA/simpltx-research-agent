@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
-from scripts.knowledge_graph import investigate, load_edges
-from scripts.research_knowledge import load_cards, ROOT
+from scripts.research.knowledge_graph import investigate, load_edges
+from scripts.research.research_knowledge import load_cards, ROOT
 
 class KnowledgeGraphTests(unittest.TestCase):
     def test_integrity(self):
@@ -43,7 +43,7 @@ class KnowledgeGraphTests(unittest.TestCase):
                 load_edges(root)
 
     def test_one_catalog_read(self):
-        with patch('scripts.knowledge_graph.load_cards', wraps=load_cards) as read:
+        with patch('scripts.research.knowledge_graph.load_cards', wraps=load_cards) as read:
             result=investigate('risk control',budget=16000)
         self.assertTrue(result['direct'])
         self.assertEqual(read.call_count,1)

@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.editorial_audit import audit, digest
+from scripts.writing.editorial_audit import audit, digest
 
 class EditorialAuditTests(unittest.TestCase):
     def setUp(self):

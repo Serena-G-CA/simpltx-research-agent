@@ -1,8 +1,8 @@
 import datetime as dt
 import json
 import unittest
-from scripts.fresh_literature import search
-from scripts.publication_assets import metric_cells, bibliography, evidence_matches, table
+from scripts.research.fresh_literature import search
+from scripts.publication.publication_assets import metric_cells, bibliography, evidence_matches, table
 
 class AssetsTests(unittest.TestCase):
     def test_best(self):
