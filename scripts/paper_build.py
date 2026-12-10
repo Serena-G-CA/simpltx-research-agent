@@ -32,7 +32,13 @@ def report(draft,ledger,out,compile_pdf=False,compiler=None):
         w=csv.writer(f);w.writerow(["trial","validation_metric","decision"])
         w.writerows((r["trial"],r["value"],r["status"]) for r in rows)
     body="\n\n".join(tex(p) for p in draft.split("\n\n"))
-    tab="\n".join(f'{r["trial"]} & {r["value"]:.8g} & {tex(r["status"])} \\\\' for r in rows)
+    direction=ledger.get("direction")
+    if direction in ("min","max"):
+        from .publication_assets import metric_cells
+        cells=metric_cells([r["value"] for r in rows],direction,6)
+    else:
+        cells=[format(r["value"],".8g") for r in rows]
+    tab="\n".join(f'{r["trial"]} & {cells[i]} & {tex(r["status"])} \\\\' for i,r in enumerate(rows))
     source=r"""\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
