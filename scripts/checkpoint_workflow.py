@@ -18,6 +18,17 @@ def snapshot(root):
     if not rows:raise ValueError("empty stage output")
     return rows
 
+def verify_completed(root, state):
+    for name, row in state["stages"].items():
+        if row["status"] != "DONE":
+            continue
+        work = root / row["directory"]
+        if (work.parent != root or work.is_symlink()
+                or not work.resolve().is_relative_to(root)
+                or not work.name.startswith(name + "-attempt-")
+                or snapshot(work) != row["hashes"]):
+            raise ValueError("completed stage artifacts changed: " + name)
+
 def run(root,identity,stages,resume=False):
     root=Path(root).resolve();statefile=root/"checkpoint.json"
     names=list(stages)
@@ -27,11 +38,7 @@ def run(root,identity,stages,resume=False):
         state=json.loads(statefile.read_text())
         if state["identity"]!=identity or state["order"]!=names:
             raise ValueError("workflow identity changed")
-        for row in state["stages"].values():
-            if row["status"]=="DONE":
-                work=(root/row["directory"]).resolve()
-                if not work.is_relative_to(root) or snapshot(work)!=row["hashes"]:
-                    raise ValueError("completed stage artifacts changed")
+        verify_completed(root, state)
     else:
         root.mkdir(parents=True,exist_ok=False,mode=0o700)
         state={"identity":identity,"order":names,"stages":{},"status":"RUNNING"}
@@ -43,8 +50,10 @@ def run(root,identity,stages,resume=False):
         row={"status":"RUNNING","directory":work.name}
         state["stages"][name]=row;state["status"]="RUNNING";write_state(statefile,state)
         try:
+            verify_completed(root, state)
             previous={k:root/v["directory"] for k,v in state["stages"].items() if v["status"]=="DONE"}
             result=fn(work,previous)
+            verify_completed(root, state)
             if not isinstance(result,dict) or result.get("ok") is not True:
                 raise RuntimeError("stage did not satisfy acceptance contract")
             (work/"stage-result.json").write_text(json.dumps(result,indent=2))
