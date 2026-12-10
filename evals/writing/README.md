@@ -1,6 +1,6 @@
 # Scientific Writing Benchmark
 
-This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). Ten official-proceedings records are registered. Two have public exploratory comparison records; eight remain metadata-only. None is a completed controlled benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
+This is a development corpus and a matched evaluation protocol, not a reported performance result. The 100-paper target is 60 development / 40 private holdout, stratified into theory/statistics (15/10), ML methods (15/10), empirical/benchmarks (12/8), agents (9/6) and robotics/systems (9/6). Ten official-proceedings records are registered. Four have public exploratory comparison records; six remain metadata-only. None is a completed controlled benchmark task. The seed cohort intentionally emphasizes robotics, so it is not yet balanced. Keep paper families and overlapping datasets in view when selecting holdouts; avoid papers previously used to develop the policy.
 
 ## Construct a reconstruction task
 
@@ -25,3 +25,7 @@ Freeze output JSON before unblinding; record exact provider versions, call budge
 ## Public development record 001
 
 [Case A](development/A-analysis.md) studies a statistical introduction and records the original fact packet, pre-reveal draft, comparison and revised draft. [Case B](development/B-analysis.md) applies the resulting rule to a different forecasting benchmark, with both drafts committed before inspecting the full target introduction. Public abstract/search exposure, same-model authorship and assessment, and incomplete fact packets prevent blind or independent claims. These examples are excluded from the 40-paper private holdout. No numerical superiority score is reported.
+
+## Public development record 002
+
+[Case C](development/C-analysis.md) compares a latent safety-filter introduction and extracts a mechanism/assurance distinction. [Case D](development/D-analysis.md) tests transfer to tactile manipulation with paired drafts frozen before full introduction inspection. Both are exposed-abstract, same-model exercises on preprint versions of accepted papers. Neither counts as a private holdout or controlled comparison. Keep these records and previous failures when changing policy.
