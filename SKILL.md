@@ -32,7 +32,7 @@ For a short edit, make the edit directly. For a complex request, inspect actual 
 
 ## Scientific idea reconstruction
 
-When improving idea generation against published papers, follow references/idea-reconstruction.md. Freeze a problem-only prediction before revealing the actual contribution; compare the artifact, preserve alternatives and record leakage limitations. Apply the transferable reasoning policy in references/idea-reasoning.md to future ideas. Never treat a full abstract or public-paper reconstruction as independent scientific discovery.
+When improving idea generation against published papers, follow references/idea-reconstruction.md. Freeze a problem-only prediction before revealing the actual contribution; compare the artifact, preserve alternatives and record leakage limitations. Apply the transferable reasoning policy in references/idea-reasoning.md to future ideas. Use scripts/idea_benchmark.py to track public development cases separately from private holdout progress; do not treat metadata registration as evaluation. Never treat a full abstract or public-paper reconstruction as independent scientific discovery.
 
 ## Literature-first topic selection
 

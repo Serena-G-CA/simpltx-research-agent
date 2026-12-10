@@ -2,6 +2,8 @@
 
 The goal is to learn transferable research reasoning, not reproduce a famous paper. Public papers can be memorized by pretrained models; even masked prompts are not proof of independent discovery.
 
+See the [100-paper catalog and holdout design](../evals/idea-reconstruction/README.md). Publicly exposed cases are development-only.
+
 ## Protocol
 
 - Select a paper family, publication date and prior-work cutoff in advance. Split development and held-out families; exclude near duplicates and do not tune on held-out reviews.
