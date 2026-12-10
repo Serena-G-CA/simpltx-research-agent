@@ -11,6 +11,7 @@ try:
     from .research_gap import propose
     from .hybrid_rag import retrieve
     from .literature_engine import discover
+    from .fresh_literature import search as recent_search
     from .reasoning_engine import obligations
 except ImportError:
     from project import write_state
@@ -19,6 +20,7 @@ except ImportError:
     from research_gap import propose
     from hybrid_rag import retrieve
     from literature_engine import discover
+    from scripts.fresh_literature import search as recent_search
     from reasoning_engine import obligations
 
 STAGES=("question","literature","method","theory","protocol","experiment","analysis","draft","review","revision")
@@ -30,7 +32,7 @@ TASKS={
 "theory":"State assumptions, derivation, unresolved proof obligations and counterexamples.",
 "protocol":"Predeclare evaluation unit, splits, baselines, metrics, selection, uncertainty and stopping rule.",
 "analysis":"Analyze actual experiment artifacts only; distinguish verified quantities from unresolved claims.",
-"draft":"Draft a paper in Markdown with explicit limitations, real evidence locators and no invented citations or results.",
+"draft":"Draft a complete paper in Markdown with explicit limitations, real evidence locators and no invented citations or results. Prefer verified current top-venue work; include foundational exceptions, exact bibliographic metadata and metric directions.",
 "review":"Critically review the draft against protocol, observed results and assumptions; identify fatal issues.",
 "revision":"Return a revised Markdown manuscript with unresolved issues retained. Do not declare submission readiness."
 }
@@ -138,6 +140,8 @@ def run(config_path,inputs,output,allow_model=False,allow_experiment=False,allow
                         if not public.strip():
                             raise ValueError("explicit public search query required")
                         context["metadata"]=discover(public)
+                        context["recent_top_venue_candidates"]=recent_search(public, c["top_venues"]) if c.get("top_venues") else recent_search(public)
+                        context["citation_policy"]="Verify official proceedings or publisher, author order, title, year, venue, DOI and passage. Prefer relevant latest papers; candidates are not verified citations."
                 if stage=="analysis":
                     # Bounded text previews; binary data remains available to the operator.
                     observed=json.loads(previous["experiment"])["outputs"]

@@ -19,6 +19,10 @@ Python 3.10 or later is sufficient for the local checks. External models and exe
 
 For manuscript revision, supply the manuscript, source and experimental evidence. Specify the target venue and the permitted experiment budget.
 
+## Idea to paper
+
+The [full paper workflow](references/full-paper.md) defines fresh top-venue literature screening, primary-source citation verification, real experiments, PaperFig integration, best-value tables and official-template delivery. `python -m scripts.fresh_literature "public research terms" --allow-network` searches current and recent publication years. The publication asset helpers generate screened BibTeX, deterministic booktabs tables and evidence-grounded PaperFig bundles. Official source verification, venue templates and live tool execution remain required.
+
 ## Local tools
 
 ```sh

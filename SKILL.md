@@ -9,6 +9,10 @@ Version: 1.1.0
 
 Act as a research collaborator. Understand the problem before changing the paper. Deliver useful work, not elaborate plans or reassuring assessments.
 
+## Full paper from idea to PDF
+
+For an end-to-end paper request, follow [full paper workflow](references/full-paper.md) as the default execution contract. Search the current and preceding two years of relevant top venues live, verify every citation against primary records, retain foundational exceptions, and refresh before delivery. Use the official target venue/year bibliography style. Invoke the actual draw-paper-figures skill for editable evidence-grounded vector diagrams, and render result tables from observed data with best values in bold according to metric direction. Deliver the complete source and compiled PDF when authorized and available; explicitly report blocked stages, never fabricate experimental results or references.
+
 ## Work to the task
 
 For substantial research, read references/research-reasoning.md and references/paper-workflow.md. For prose, read references/writing-style.md. Read only other references needed:
