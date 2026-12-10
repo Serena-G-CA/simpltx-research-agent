@@ -3,14 +3,22 @@ import json
 import math
 import random
 import time
-import hashlib
 import subprocess
 from pathlib import Path
 from scripts.evaluation.real_paper_eval import freeze
 from scripts.core.project import write_state
 
-def digest(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+from scripts.core.audit import sha256 as digest
+
+def unseen_neighbors(center,space,seen):
+    choices={}
+    for k in sorted(space):
+        for value in space[k]:
+            trial=dict(center, **{k:value})
+            key=json.dumps(trial,sort_keys=True)
+            if key not in seen:
+                choices[key]=trial
+    return list(choices.values())
 
 def run(config,inputs,out,runner=None):
     inputs=Path(inputs).resolve();out=Path(out).resolve()
@@ -46,20 +54,18 @@ def run(config,inputs,out,runner=None):
     for i in range(n):
         remaining=budget-(time.monotonic()-started)
         if remaining<timeout:
+            state["stop_reason"]="wall_budget"
             break
         if freeze(inputs)!=frozen or digest(evaluator)!=eh:
             state["status"]="INTEGRITY_FAILURE";save();return state
         if i==0:
             candidate=dict(baseline)
         else:
-            candidate=None
-            for _ in range(1000):
-                trial=dict(best["parameters"] if best else baseline)
-                k=rng.choice(sorted(space))
-                trial[k]=rng.choice(space[k])
-                if json.dumps(trial,sort_keys=True) not in seen:
-                    candidate=trial;break
-            if candidate is None:break
+            choices=unseen_neighbors(best["parameters"] if best else baseline,space,seen)
+            if not choices:
+                state["stop_reason"]="local_neighborhood_exhausted"
+                break
+            candidate=rng.choice(choices)
         seen.add(json.dumps(candidate,sort_keys=True))
         work=out/("trial-%03d"%i);work.mkdir()
         request={"parameters":candidate,"inputs":str(inputs),"split":"validation","seed":config.get("seed",17)}
@@ -92,4 +98,5 @@ def run(config,inputs,out,runner=None):
         if freeze(inputs)!=frozen or digest(evaluator)!=eh:
             state["status"]="INTEGRITY_FAILURE";save();return state
         save()
+    state.setdefault("stop_reason","trial_budget")
     state["status"]="COMPLETE" if best else "NO_VALID_RESULT";save();return state

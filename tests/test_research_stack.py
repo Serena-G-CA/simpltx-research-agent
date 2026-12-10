@@ -1,9 +1,12 @@
 import json
+import collections
+import math
+import random
 import tempfile
 import unittest
 from pathlib import Path
 from scripts.research.literature_engine import discover
-from scripts.research.hybrid_rag import bm25, vector_rank, retrieve
+from scripts.research.hybrid_rag import bm25, vector_rank, retrieve, tokens
 from scripts.core.audit import locate
 from scripts.research.reasoning_engine import propose
 from scripts.research.research_knowledge import load_registry as load, lookup_registry as lookup
@@ -50,3 +53,21 @@ class ResearchStackTests(unittest.TestCase):
         self.assertTrue(r["hypotheses"])
         self.assertTrue(all("novelty not established" in h["status"] for h in r["hypotheses"]))
         self.assertFalse(propose("astronomy")["hypotheses"])
+
+    def test_sparse_bm25_matches_dense_reference(self):
+        rng=random.Random(17)
+        vocabulary=["risk","control","theory","test","统计","安全","a1","b2"]
+        docs={str(i):" ".join(rng.choices(vocabulary,k=rng.randrange(0,40))) for i in range(80)}
+        counts={k:collections.Counter(tokens(v)) for k,v in docs.items()}
+        lengths={k:sum(c.values()) for k,c in counts.items()}
+        avg=max(1,sum(lengths.values())/max(1,len(counts)))
+        for query in ["", "notfound", *(" ".join(rng.choices(vocabulary,k=5)) for _ in range(20))]:
+            scores={}
+            for term in sorted(set(tokens(query))):
+                df=sum(term in c for c in counts.values())
+                idf=math.log(1+(len(counts)-df+.5)/(df+.5))
+                for k,c in counts.items():
+                    f=c[term]
+                    if f:
+                        scores[k]=scores.get(k,0)+idf*f*2.2/(f+1.2*(.25+.75*lengths[k]/avg))
+            self.assertEqual(bm25(query,docs),sorted(scores,key=lambda k:(-scores[k],k)))

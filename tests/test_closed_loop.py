@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.experiments.experiment_search import run
+from scripts.experiments.experiment_search import run, unseen_neighbors
 from scripts.publication.paper_build import report
 from scripts.writing.review_loop import review_loop
 
@@ -43,3 +43,12 @@ class ClosedLoopTests(unittest.TestCase):
                 return json.dumps({"fatal":False,"objections":[],"rationale":"need more data","experiment_requests":["extra"]})
             result,_=review_loop("draft","evidence","author",["r1","r2"],call,Path(d)/"r",1)
             self.assertEqual(result["status"],"UNRESOLVED")
+
+    def test_unique_unseen_neighborhood(self):
+        center={"x":0,"y":1}
+        space={"x":[0,1,1,2],"y":[1,2]}
+        seen={json.dumps(center,sort_keys=True),json.dumps({"x":1,"y":1},sort_keys=True)}
+        choices=unseen_neighbors(center,space,seen)
+        self.assertEqual(choices,[{"x":2,"y":1},{"x":0,"y":2}])
+        seen.update(json.dumps(c,sort_keys=True) for c in choices)
+        self.assertEqual(unseen_neighbors(center,space,seen),[])
