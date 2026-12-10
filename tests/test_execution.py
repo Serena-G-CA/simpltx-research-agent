@@ -6,7 +6,7 @@ from scripts.checkpoint_workflow import run
 from scripts.quality_gate import gate,supplemental_requests
 from scripts.sandbox_candidate import check_source
 from types import SimpleNamespace
-from scripts.evaluation_engine import run as run_evaluation
+from scripts.paper_eval_runner import run as run_evaluation
 from scripts.usage_accounting import account
 from scripts.publication_bridge import assemble
 from scripts.sandbox_candidate import diagnose_failure
@@ -36,22 +36,40 @@ class ProviderExecutionTests(unittest.TestCase):
     def test_blinded_runner(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); package=root/"papers"/"p"; package.mkdir(parents=True)
-            (package/"main.tex").write_text("frozen")
-            cfg={"papers":["p"],"task":"review","timeout":5,"conditions":{
-                "base":{"model":"gpt","argv":["base"]},
-                "skill":{"model":"gpt","argv":["skill"]},
-                "alternative":{"model":"claude","argv":["alternative"]}}}
+            (package/"task.md").write_text("review")
+            (package/"facts.md").write_text("frozen")
+            cfg={"papers":["p"],"mode":"writing","timeout":5,"commands":{
+                "base":["same"],"skill":["same"],"alternative":["alternative"]}}
             payloads=[]
             def fake(argv,**kwargs):
-                payloads.append(kwargs["input"])
+                payloads.append(json.loads(kwargs["input"]))
                 return SimpleNamespace(returncode=int(argv[0]=="alternative"),stdout="review")
             with self.assertRaises(ValueError):
                 run_evaluation(cfg,root/"papers",root/"out",runner=fake)
-            result=run_evaluation(cfg,root/"papers",root/"out",True,fake)
-            self.assertEqual(result["observed"],2)
-            self.assertEqual(len(set(payloads)),1)
-            self.assertTrue((root/"out/private/schedule.json").is_file())
-            self.assertEqual(len(list((root/"out/blind").glob("*/response.md"))),2)
+            rows=run_evaluation(cfg,root/"papers",root/"out",True,fake)
+            self.assertEqual(sum(row["status"]=="AWAITING_GRADING" for row in rows),2)
+            self.assertEqual(len({p["user"] for p in payloads}),1)
+            self.assertEqual(sum("## Abstract" in p["system"] for p in payloads),1)
+            self.assertTrue((root/"out/private-schedule.json").is_file())
+            self.assertEqual(len(list((root/"out/blind").glob("*.txt"))),2)
+            with self.assertRaises(ValueError):
+                run_evaluation(dict(cfg,commands=dict(cfg["commands"],skill=["other"])),root/"papers",root/"mismatch",True,fake)
+            (package/"reference.md").write_text("leak")
+            with self.assertRaises(ValueError):
+                run_evaluation(cfg,root/"papers",root/"leak",True,fake)
+
+    def test_provider_cannot_mutate_frozen_inputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); package=root/"papers"/"p"; package.mkdir(parents=True)
+            (package/"task.md").write_text("review")
+            cfg={"papers":["p"],"commands":dict.fromkeys(("base","skill","alternative"),["same"])}
+            def fake(argv,**kwargs):
+                (package/"task.md").write_text("changed")
+                return SimpleNamespace(returncode=0,stdout="draft")
+            rows=run_evaluation(cfg,root/"papers",root/"out",True,fake)
+            self.assertTrue(all(row["status"]=="FAILED" for row in rows))
+            self.assertFalse(list((root/"out/blind").glob("*.txt")))
+
     def test_reported_usage(self):
         self.assertEqual(account({"prompt_tokens":1000,"completion_tokens":500},2,4)["cost_usd"],"0.004")
         self.assertIsNone(account({},2,4)["cost_usd"])

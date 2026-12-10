@@ -33,8 +33,8 @@ For major revisions, read [research-reasoning.md](references/research-reasoning.
 | Experiments and confirmation | [experiments](references/experiments.md), [loop](references/experiment-loop.md), [paired inference](references/paired-inference.md), [confirmation](references/confirmation.md) |
 | Manuscript, review, delivery | [manuscript](references/manuscript.md), [review](references/review.md), [release](references/release.md) |
 | Long projects and revision continuity | [project](references/project.md), [revision memory](references/revision-memory.md) |
-| Authorized automation | [paper agent](references/paper-agent.md), [closed loop](references/closed-loop.md), [execution kernel](references/execution-kernel.md), [unified workflow](references/unified-research.md) |
-| Advanced execution | [evaluation and publication](references/execution-v018.md), [scientific execution](references/scientific-v019.md), [algorithm loop](references/algorithm-loop.md), [adversarial review](references/adversarial.md) |
+| Authorized automation | [paper agent](references/paper-agent.md), [execution kernel](references/execution-kernel.md), [unified workflow](references/unified-research.md) |
+| Advanced execution | [scientific execution and evaluation](references/execution.md), [algorithm loop](references/algorithm-loop.md), [adversarial review](references/adversarial.md) |
 
 Read only task-relevant guides. For repeated revisions retain exact source versions, claim/evidence locators, open issues and context ranges; reopen sources if disputed or changed. Never assume a summary covers unread material. Use templates/claim-ledger.csv and templates/revision-notes.md when useful.
 
