@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
-from .publication_assets import bibliography, figures, table
+from .publication_assets import bibliography, figures, observed_table
 from .publication_bridge import assemble
 from .latex_check import check, strip_comments, COMMAND
 from .checkpoint_workflow import snapshot
@@ -41,13 +41,16 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
             raise ValueError("body must include "+name)
         with (paper/name).open("xb") as f:
             f.write((out/"figures"/f"figure-{i}"/"figure/figure.pdf").read_bytes())
+    table_sources = []
     for i,t in enumerate(cfg.get("tables",[]),1):
-        if not t.get("evidence","").strip():
-            raise ValueError("table needs observed data locator")
+        rendered_table, raw, provenance = observed_table(t, assets.parent)
         name=f"simpltx-table-{i}.tex"
         if not re.search(r"\\input\{"+re.escape(name)+r"\}",source):
             raise ValueError("body must include "+name)
-        put(name,table(t["rows"],t["metrics"]))
+        put(name,rendered_table)
+        evidence_name = f"table-{i}-evidence.csv"
+        (out/evidence_name).write_bytes(raw)
+        table_sources.append({**provenance, "copy": evidence_name, "tex": name})
     # Require the official template to select its bibliography style; don't impose one.
     preflight=check(paper/"main.tex")
     if preflight["errors"] or not preflight["bibkeys"]:
@@ -69,7 +72,7 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
     if snapshot(template)!=before:
         raise ValueError("template changed during build")
     result={"status":status,"venue":venue,"citations":sorted(used),"figures":rendered,
-            "tables":len(cfg.get("tables",[])),"preflight":preflight,"assembly":assembly,
+            "tables":len(table_sources),"table_sources":table_sources,"preflight":preflight,"assembly":assembly,
             "artifacts":snapshot(out),"scope":"artifact build only; verify metadata, evidence, visual quality and official venue rules"}
     (out/"manifest.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result

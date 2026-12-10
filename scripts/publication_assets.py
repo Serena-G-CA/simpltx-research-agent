@@ -1,5 +1,8 @@
 """Deterministic publication tables, approved bibliography and PaperFig bundles."""
+import csv
 import datetime as dt
+import hashlib
+import io
 import json
 import re
 from decimal import Decimal, InvalidOperation
@@ -42,6 +45,51 @@ def table(rows, metrics):
            "Method & "+" & ".join(tex(m["name"])+(" "+r"$\uparrow$" if m["direction"]=="max" else " "+r"$\downarrow$") for m in metrics)+end,r"\midrule"]
     lines.extend(tex(r["method"])+" & "+" & ".join(c[i] for c in columns)+end for i,r in enumerate(rows))
     return "\n".join(lines+[r"\bottomrule",r"\end{tabular}"])+"\n"
+
+def observed_table(spec, root):
+    """Render a table from a frozen CSV, never from caller-supplied metric values.
+
+    The expected digest must come from an independently recorded experiment artifact.
+    This checks byte identity and table construction, not the experiment's validity.
+    """
+    root = Path(root).resolve()
+    if "rows" in spec:
+        raise ValueError("inline result rows are not permitted")
+    source = spec["source"]
+    rel = Path(source["path"])
+    expected = source["sha256"]
+    if rel.is_absolute() or not rel.parts or ".." in rel.parts:
+        raise ValueError("relative evidence path required")
+    path = root / rel
+    if any((root / Path(*rel.parts[:i])).is_symlink() for i in range(1, len(rel.parts)+1)):
+        raise ValueError("symlink evidence is not permitted")
+    if not path.is_file() or not path.resolve().is_relative_to(root):
+        raise ValueError("evidence file missing or outside root")
+    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+        raise ValueError("expected SHA-256 required")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("experiment evidence digest mismatch")
+    metrics = spec["metrics"]
+    names = [m["name"] for m in metrics]
+    if not names or len(set(names)) != len(names) or "method" in names:
+        raise ValueError("unique metric names required")
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+    if reader.fieldnames != ["method", *names]:
+        raise ValueError("CSV header must contain method and declared metric columns in order")
+    rows, methods = [], set()
+    for record in reader:
+        if None in record or any(v is None for v in record.values()):
+            raise ValueError("malformed CSV row")
+        method = record["method"].strip()
+        if not method or method in methods:
+            raise ValueError("empty or duplicate method")
+        methods.add(method)
+        rows.append({"method": method, "values": {
+            name: record[name].strip() or None for name in names}})
+    rendered = table(rows, metrics)
+    return rendered, raw, {"path": rel.as_posix(), "sha256": expected,
+                           "rows": len(rows), "metrics": names}
 
 def bib_field(s):
     if not isinstance(s,str) or not s.strip() or any(c in s for c in "\\{}") or any(ord(c)<32 for c in s):
