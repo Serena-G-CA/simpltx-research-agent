@@ -25,7 +25,7 @@ The [full paper workflow](references/full-paper.md) defines fresh top-venue lite
 
 ## Writing standards
 
-The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality.
+The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality. The [editorial architecture protocol](references/editorial-architecture.md) adds evidence-first outlining, paper-type-specific argument design, compression, a frozen claim inventory and a blinded evaluation protocol. Run `python -m scripts.editorial_audit --help` to audit literal claim/evidence lineage across revisions; it does not verify semantic entailment.
 
 ## Literature-first idea discovery
 

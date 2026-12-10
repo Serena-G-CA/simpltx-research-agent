@@ -15,7 +15,7 @@ For an end-to-end paper request, follow [full paper workflow](references/full-pa
 
 ## Work to the task
 
-For substantial research, read references/research-reasoning.md and references/paper-workflow.md. For prose, read references/writing-style.md. Read only other references needed:
+For substantial research, read references/research-reasoning.md and references/paper-workflow.md. For prose, read references/writing-style.md. For substantive drafting or major revision, follow references/editorial-architecture.md: plan the argument, write evidence-bearing sections first, integrate and compress, then independently critique. Freeze the central claim inventory before major editing and run scripts/editorial_audit.py when local source and evidence are available. Mechanical passage checks do not establish meaning preservation. Read only other references needed:
 
 | Task | Reference |
 | --- | --- |
