@@ -10,10 +10,11 @@
       "venue": "ICML",
       "year": 2025,
       "url": "https://proceedings.mlr.press/v267/bai25d.html",
-      "section": "abstract",
+      "section": "introduction",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09",
+      "development_record": "development/A-analysis.md"
     },
     {
       "id": "W02",
@@ -36,8 +37,9 @@
       "url": "https://proceedings.mlr.press/v267/williams25a.html",
       "section": "introduction",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09",
+      "development_record": "development/B-analysis.md"
     },
     {
       "id": "W04",

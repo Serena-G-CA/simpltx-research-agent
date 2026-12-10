@@ -23,6 +23,10 @@ For a theoretical paper, make theorem quantifiers, assumptions, proof strategy, 
 
 The executable pipeline sends hash-checked bounded excerpts of observed experimental artifacts to analysis, drafting, review and revision, and passes the same recorded evidence to the outer review loop. Partial or undecodable data is explicitly labelled, never represented as complete. Reviewers must challenge unsupported conclusions, even when they read well. Requested experiments keep review unresolved until reconsidered; they must remain within the operator-approved registry. Official venue/year instructions and human semantic verification are still required.
 
+## Introduction: decision, obstruction, mechanism
+
+For substantive introductions, identify the decision or scientific object, the information actually available at decision time, and the consequence of error. State the closest method's concrete restriction in its native notation or operational terms when the evidence supplies it. Connect the new technical property to the precise restriction it removes and explain why alternative variants exist (e.g. different regimes, costs or geometry), rather than merely listing them. Separate formal guarantees from empirical corroboration; define population quantities versus realized statistics correctly. A benchmark introduction should identify what a shortcut could accomplish without the target capability and how the task construction rules out that shortcut, if supported by the evidence. Do not add examples, assumptions, citations, numerical outcomes or design differences missing from the fact packet. Record missing facts as a curator limitation, not a writer failure. This is a flexible diagnostic, not a fixed paragraph template.
+
 ## Distinguish paper types
 
 | Type | Central question | Evidence and organization |
