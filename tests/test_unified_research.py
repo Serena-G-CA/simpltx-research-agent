@@ -14,8 +14,17 @@ class UnifiedTests(unittest.TestCase):
             def search(c,i,o):
                 o.mkdir(); (o/"ledger.json").write_text(json.dumps(ledger)); return ledger
             def draft(c,i,o,*args):
-                o.mkdir(); (o/"draft.md").write_text("Draft"); return {"status":"DRAFT_READY","draft":"draft.md"}
+                o.mkdir(); (o/"draft.md").write_text("Draft")
+                from scripts.core.audit import sha256
+                raw=o/"results.csv"; raw.write_text("metric,value\nloss,1.0")
+                digest=sha256(raw)
+                manifest=o/"result.json"
+                manifest.write_text(json.dumps({"outputs":[{"path":"results.csv","sha256":digest}]}))
+                return {"status":"DRAFT_READY","draft":"draft.md","stages":{"experiment":{"status":"DONE","result":"result.json","artifacts":{"results.csv":digest,"result.json":sha256(manifest)}}}}
             def command(spec,out,request,timeout):
+                payload=json.loads(request)
+                evidence=json.loads(json.loads(payload["user"])["evidence"])
+                self.assertIn("loss,1.0",evidence["observed_experiment"]["outputs"][0]["text"])
                 return 0,json.dumps({"fatal":False,"objections":[],"rationale":"fixture"}),""
             with patch("scripts.core.unified_research.search",side_effect=search) as s, patch("scripts.core.unified_research.draft_run",side_effect=draft), patch("scripts.core.unified_research.command",side_effect=command):
                 out=root/"run"

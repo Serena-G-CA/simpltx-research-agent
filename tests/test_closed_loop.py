@@ -36,3 +36,10 @@ class ClosedLoopTests(unittest.TestCase):
             self.assertEqual(result["status"],"NO_REPORTED_OBJECTIONS")
             self.assertEqual(draft,"revised")
             self.assertEqual(calls,["r1","r2","author","r1","r2"])
+
+    def test_requests_keep_review_unresolved(self):
+        with tempfile.TemporaryDirectory() as d:
+            def call(label,system,user):
+                return json.dumps({"fatal":False,"objections":[],"rationale":"need more data","experiment_requests":["extra"]})
+            result,_=review_loop("draft","evidence","author",["r1","r2"],call,Path(d)/"r",1)
+            self.assertEqual(result["status"],"UNRESOLVED")

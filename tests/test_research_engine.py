@@ -33,7 +33,12 @@ class AgentTests(unittest.TestCase):
             def fake(argv,cwd,payload,timeout):
                 if argv[0]=="model":
                     stage=cwd.name.split("-attempt-")[0]
-                    system=json.loads(payload)["system"]
+                    request=json.loads(payload)
+                    system=request["system"]
+                    if stage in ("analysis","draft","review","revision"):
+                        evidence=json.loads(request["user"])["observed_evidence"]["outputs"][0]
+                        self.assertEqual(evidence["coverage"],"complete")
+                        self.assertIn("accuracy,0.5",evidence["text"])
                     if stage in ("draft","review","revision"):
                         self.assertIn("## Abstract",system)
                         self.assertIn("## Introduction",system)

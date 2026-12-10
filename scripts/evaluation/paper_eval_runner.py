@@ -17,8 +17,7 @@ def run(config, packages, output, authorized=False, runner=subprocess.run):
     if mode not in ("revision","writing"): raise ValueError("invalid evaluation mode")
     repo=Path(__file__).resolve().parents[2]
     policy=(repo/"SKILL.md").read_text(encoding="utf-8")
-    if mode=="writing":
-        policy+="\n"+writing_policy()+"\n"+(repo/"references/editorial-architecture.md").read_text(encoding="utf-8")
+    policy+="\n"+writing_policy()
     schedule=plan(papers,config.get("seed",17))
     if len(schedule)>60: raise ValueError("maximum 60 calls")
     commands=config["commands"]
