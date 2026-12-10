@@ -27,6 +27,10 @@ The [full paper workflow](references/full-paper.md) defines fresh top-venue lite
 
 The [section-level editorial guide](references/writing-style.md) covers titles, abstracts, introductions, related work, formulation, methods, proofs, experiments, captions, discussion, conclusions and appendices. The executable draft, review and revision stages load the same policy; resumed workflows reject a changed policy. It is a review standard, not a fixed paper template or proof of writing quality. The [editorial architecture protocol](references/editorial-architecture.md) adds evidence-first outlining, paper-type-specific argument design, compression, a frozen claim inventory and a blinded evaluation protocol. Run `python -m scripts.editorial_audit --help` to audit literal claim/evidence lineage across revisions; it does not verify semantic entailment.
 
+## Scientific Writing Benchmark
+
+The [writing benchmark](evals/writing/README.md) registers real proceedings papers and separates fact-only writer packages from private reference packages. Use `python -m scripts.writing_benchmark --help` for snapshot and two-grader scoring checks, and `paper_eval_runner.py` in writing mode for matched authorized calls. Metadata registration is not a completed blind comparison.
+
 ## Literature-first idea discovery
 
 The [idea-discovery workflow](references/idea-discovery.md) starts from recent primary papers and frozen passages, proposes falsifiable breakthroughs and challenges candidates in a separate model call. Run `python scripts/research_cli.py ideas --help`. Live primary-source screening and targeted countersearch remain host/operator tasks; the engine checks evidence linkage, not novelty.

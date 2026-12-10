@@ -1,0 +1,127 @@
+{
+  "target": 100,
+  "development_target": 60,
+  "holdout_target": 40,
+  "development": [
+    {
+      "id": "W01",
+      "domain": "theory",
+      "title": "Multivariate Conformal Selection",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/bai25d.html",
+      "section": "abstract",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W02",
+      "domain": "method",
+      "title": "A General Framework for Inference-time Scaling and Steering of Diffusion Models",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/singhal25b.html",
+      "section": "introduction",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W03",
+      "domain": "benchmark",
+      "title": "Context is Key: A Benchmark for Forecasting with Essential Textual Information",
+      "venue": "ICML",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v267/williams25a.html",
+      "section": "introduction",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W04",
+      "domain": "agent",
+      "title": "AgencyBench: Benchmarking the Frontiers of Autonomous Agents in 1M-Token Real-World Contexts",
+      "venue": "ACL",
+      "year": 2026,
+      "url": "https://aclanthology.org/2026.acl-long.337/",
+      "section": "abstract",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W05",
+      "domain": "robotics",
+      "title": "Towards Generalizable Safety in Crowd Navigation via Conformal Uncertainty Handling",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/yao25a.html",
+      "section": "abstract",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W06",
+      "domain": "agent",
+      "title": "WeaveBench: A Long-Horizon, Real-World Benchmark for Computer-Use Agents with Hybrid Interfaces",
+      "venue": "EMNLP",
+      "year": 2026,
+      "url": "https://aclanthology.org/2026.emnlp-main.658/",
+      "section": "results",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W07",
+      "domain": "robotics",
+      "title": "Uncertainty-aware Latent Safety Filters for Avoiding Out-of-Distribution Failures",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/seo25a.html",
+      "section": "method",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W08",
+      "domain": "robotics",
+      "title": "Robot Trains Robot: Automatic Real-World Policy Adaptation and Learning for Humanoids",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/hu25a.html",
+      "section": "method",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W09",
+      "domain": "robotics",
+      "title": "From Space to Time: Enabling Adaptive Safety with Learned Value Functions via Disturbance Recasting",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/tonkens25a.html",
+      "section": "theory",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "W10",
+      "domain": "robotics",
+      "title": "Ensuring Force Safety in Vision-Guided Robotic Manipulation via Implicit Tactile Calibration",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/wei25a.html",
+      "section": "method",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}

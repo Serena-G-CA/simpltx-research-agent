@@ -30,6 +30,10 @@ For substantial research, read references/research-reasoning.md and references/p
 
 For a short edit, make the edit directly. For a complex request, inspect actual materials, choose a small dependency-aware plan and execute feasible work before responding. Do not ask for information already present. If a constraint blocks one branch, finish other useful work and state the exact blocker.
 
+## Scientific writing reconstruction
+
+For benchmark-driven writing improvement, follow evals/writing/README.md. Keep fact-only writer inputs separate from original target prose and independent graders. Compare matched base and skill calls using the actual writing policy; learn from development failures, not private holdouts. Use scripts/writing_benchmark.py for frozen package and paired grading checks. Do not report improvement without actual outputs and independent grades.
+
 ## Scientific idea reconstruction
 
 When improving idea generation against published papers, follow references/idea-reconstruction.md. Freeze a problem-only prediction before revealing the actual contribution; compare the artifact, preserve alternatives and record leakage limitations. Apply the transferable reasoning policy in references/idea-reasoning.md to future ideas. Use scripts/idea_benchmark.py to track public development cases separately from private holdout progress; do not treat metadata registration as evaluation. Never treat a full abstract or public-paper reconstruction as independent scientific discovery.
