@@ -7,7 +7,7 @@ from scripts.evaluation.retrieval_benchmark import metrics,evaluate
 from scripts.research.citation_graph import graph
 from scripts.research.reasoning_engine import obligations
 import hashlib
-from scripts.research.semantic_index import build,query_index,catalog
+from scripts.research.hybrid_rag import build,query_index,catalog
 from scripts.writing.claim_review import candidates,audit
 from scripts.mathematics.formal_math import polynomial_identity,lean_check
 
