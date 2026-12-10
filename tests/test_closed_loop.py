@@ -52,3 +52,25 @@ class ClosedLoopTests(unittest.TestCase):
         self.assertEqual(choices,[{"x":2,"y":1},{"x":0,"y":2}])
         seen.update(json.dumps(c,sort_keys=True) for c in choices)
         self.assertEqual(unseen_neighbors(center,space,seen),[])
+
+    def test_trial_resume_preserves_observed_results(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);inputs=root/"inputs";inputs.mkdir();(inputs/"data").write_text("fixed")
+            ev=root/"eval.py";ev.write_text("fixture")
+            cfg={"argv":["python",str(ev)],"evaluator_file":str(ev),"space":{"x":[0,1,2]},"baseline":{"x":0},"metric":"loss","direction":"min","split":"validation","trials":3,"timeout":1,"wall_seconds":60}
+            calls=[]
+            def runner(argv,work,request,timeout):
+                calls.append(work.name)
+                if len(calls)==2:raise KeyboardInterrupt()
+                (work/"metrics.json").write_text(json.dumps({"split":"validation","loss":2-request["parameters"]["x"]}))
+                return 0
+            out=root/"run"
+            with self.assertRaises(KeyboardInterrupt):run(cfg,inputs,out,runner)
+            state=run(cfg,inputs,out,runner,resume=True)
+            self.assertEqual(calls,["trial-000","trial-001","trial-002"])
+            self.assertEqual(state["trials"][1]["error"],"Interrupted")
+            self.assertEqual(state["status"],"COMPLETE")
+            self.assertEqual(run(cfg,inputs,out,runner,resume=True),state)
+            self.assertEqual(len(calls),3)
+            (out/"trial-000"/"metrics.json").write_text('{"split":"validation","loss":999}')
+            with self.assertRaisesRegex(ValueError,"metrics changed"):run(cfg,inputs,out,runner,resume=True)

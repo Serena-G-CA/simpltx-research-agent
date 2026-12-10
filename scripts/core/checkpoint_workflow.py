@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from scripts.core.project import write_state
-from scripts.core.audit import sha256 as digest, snapshot_files
+from scripts.core.audit import snapshot_files
 
 def snapshot(root):
     return snapshot_files(root, symlink_error="symlink output", empty_error="empty stage output")

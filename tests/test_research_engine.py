@@ -89,5 +89,7 @@ class QualityTests(unittest.TestCase):
         self.assertTrue(polynomial_identity(t)["pass"])
         t["right"][0]["coefficient"]=2
         self.assertFalse(polynomial_identity(t)["pass"])
+        t={"variables":["x","y"],"left":[{"powers":[2,1],"coefficient":"1/3"},{"powers":[2,1],"coefficient":"2/3"},{"powers":[0,0],"coefficient":"0"}],"right":[{"powers":[2,1],"coefficient":1}]}
+        self.assertTrue(polynomial_identity(t)["pass"])
     def test_lean_permission(self):
         with self.assertRaises(ValueError):lean_check("x.lean")

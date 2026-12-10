@@ -15,7 +15,7 @@ def polynomial_identity(item):
     def poly(terms):
         if not isinstance(terms,list) or len(terms)>1000:
             raise ValueError("term cap")
-        result=0
+        coefficients={}
         for t in terms:
             ex=t["powers"]; val=t["coefficient"]
             if not isinstance(ex,list) or len(ex)!=len(xs) or any(type(e) is not int or not 0<=e<=32 for e in ex):
@@ -23,8 +23,9 @@ def polynomial_identity(item):
             if type(val) not in (int,str) or len(str(val))>128:
                 raise ValueError("rational coefficient required")
             q=Fraction(val)
-            result+=s.Rational(q.numerator,q.denominator)*s.prod(x**e for x,e in zip(xs,ex))
-        return s.Poly(result,*xs,domain=s.QQ)
+            key=tuple(ex)
+            coefficients[key]=coefficients.get(key,Fraction(0))+q
+        return s.Poly.from_dict({k:s.Rational(v.numerator,v.denominator) for k,v in coefficients.items() if v},xs,domain=s.QQ)
     diff=poly(item["left"])-poly(item["right"])
     return {"pass":diff.is_zero,"difference":str(diff.as_expr()),"scope":"polynomial identity over rationals only"}
 
