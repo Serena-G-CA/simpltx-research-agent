@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.evaluation.compare_models import run
+from scripts.evaluation.compare_models import run, paired_report
 from scripts.evaluation.benchmark import prompts, reference
 
 class CompareTests(unittest.TestCase):
@@ -23,6 +23,9 @@ class CompareTests(unittest.TestCase):
             self.assertEqual(len(seen),8)
             self.assertEqual(len(list(out.glob("response-*.txt"))),8)
             self.assertEqual(json.loads((out/"results.json").read_text())["status"],"COMPLETE")
+            report=paired_report(out/"results.json")
+            self.assertEqual(report["fixture"]["family_macro_delta"],0)
+            self.assertEqual(report["fixture"]["n_families"],2)
 
     def test_invalid_output_is_counted(self):
         with tempfile.TemporaryDirectory() as tmp:

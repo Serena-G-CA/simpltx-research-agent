@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from scripts.mathematics.verify_math import verify, adjusted_rejections, conformal_rank
 from scripts.writing.debate import debate, ORDER
 from scripts.writing.verify_debate import verify as verify_transcript
-from scripts.evaluation.paired_report import summarize_pairs
+from scripts.evaluation.compare_models import summarize_pairs
 
 class ResearchTests(unittest.TestCase):
     def test_knowledge(self):

@@ -26,6 +26,8 @@ class ResearchStackTests(unittest.TestCase):
         self.assertEqual(discover("query",transport=fail)["status"],"failed")
     def test_rag(self):
         self.assertEqual(bm25("risk",{"a":"risk risk","b":"control"}),["a"])
+        self.assertEqual(bm25("risk control",{"b":"risk control","a":"risk control","c":"irrelevant"}),["a","b"])
+        self.assertEqual(bm25("risk",{}),[])
         self.assertEqual(vector_rank([1,0],{"a":[1,0],"b":[0,1]}),["a"])
         self.assertEqual(retrieve("control barrier function")["mode"],"bm25")
         e={"model":"fixture","query_text":"cbf","query":[1,0],"documents":{c["id"]:([1,0] if c["id"]=="cbf" else [0,1]) for c in load_cards()}}

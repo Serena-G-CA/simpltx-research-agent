@@ -41,8 +41,8 @@ Use a private directory outside the repository. The arXiv command accepts only e
 Install optional dependencies in your own environment (SymPy or sentence-transformers). Use a trusted local model snapshot, not a remote model name. The index builder fingerprints every model file and the catalog; it refuses stale indexes. Keep the model and index private.
 
 ```sh
-python -m scripts.research.semantic_index /local/model private-vectors.json
-python -m scripts.research.semantic_index /local/model private-vectors.json --query 'selective risk control'
+python -m scripts.research.hybrid_rag --model /local/model --index private-vectors.json
+python -m scripts.research.hybrid_rag --model /local/model --index private-vectors.json 'selective risk control'
 python -m scripts.writing.claim_review extract manuscript.tex
 python -m scripts.writing.claim_review audit /private/project private-ledger.json
 python -m scripts.mathematics.formal_math sympy check.json

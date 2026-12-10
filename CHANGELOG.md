@@ -21,3 +21,5 @@ Source layout: six domain packages plus shared core. Stable CLI command names ar
 The shared budget module now owns both attempt reservations and reported provider usage; the editorial policy loader is part of the review engine. No duplicate modules remain for those responsibilities.
 
 Consolidated literal evidence location into `core.audit locate`, orientation and registry retrieval into `research.research_knowledge` (`--orientation`, `--registry`), and artifact gate into `publication.paper_build`; supplement request selection now belongs to `experiments.supplements`. Old direct imports and commands migrate to these interfaces. Research CLI commands are unchanged.
+
+Semantic embedding index operations now live in `research.hybrid_rag` (`--model` and `--index`); paired family reporting now uses `evaluation.compare_models --paired-report RESULTS`. BM25 precomputes document lengths once. Unified benchmark command remains unchanged.

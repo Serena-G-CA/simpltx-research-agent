@@ -82,16 +82,62 @@ def summarize(rows):
             model["delta_skill_minus_base"]=model["skill"]["pass_rate"]-model["base"]["pass_rate"]
     return out
 
+def summarize_pairs(rows, families):
+    pairs={}
+    for row in rows:
+        if row["task"] not in families or row["mode"] not in ("base","skill") or type(row["passed"]) is not bool:
+            raise ValueError("invalid result row")
+        key=(row["model"],row["task"],row["trial"])
+        pair=pairs.setdefault(key,{})
+        if row["mode"] in pair:
+            raise ValueError("duplicate paired outcome")
+        pair[row["mode"]]=row["passed"]
+    results={}
+    for (model,task,trial),pair in pairs.items():
+        if set(pair)!={"base","skill"}:
+            raise ValueError("incomplete pair")
+        family=results.setdefault(model,{}).setdefault(families[task],{"win":0,"loss":0,"both_pass":0,"both_fail":0})
+        family["both_pass" if all(pair.values()) else "both_fail" if not any(pair.values()) else "win" if pair["skill"] else "loss"]+=1
+    for model,data in results.items():
+        if set(data)!=set(families.values()):
+            raise ValueError("missing family coverage")
+        coverage={(t,k) for (m,t,k) in pairs if m==model}
+        trials={k for t,k in coverage}
+        if coverage!={(t,k) for t in families for k in trials}:
+            raise ValueError("unbalanced task/trial coverage")
+        for family,counts in data.items():
+            counts["pairs"]=sum(counts.values())
+            counts["delta"]=(counts["win"]-counts["loss"])/counts["pairs"]
+    return {m:{"families":d,"family_macro_delta":sum(v["delta"] for v in d.values())/len(d),
+               "n_families":len(d),"inference":"descriptive only; correlated tasks/trials are not independent families"} for m,d in results.items()}
+
+def paired_report(path):
+    doc=json.loads(Path(path).read_text(encoding="utf-8"))
+    if doc["status"]!="COMPLETE" or len(doc["calls"])!=doc["planned_calls"]:
+        raise ValueError("comparison incomplete")
+    tasks=json.loads((ROOT/"tasks.json").read_text(encoding="utf-8"))
+    return summarize_pairs(doc["calls"],{t["id"]:t["dataset"] for t in tasks})
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("config",type=Path)
-    p.add_argument("output",type=Path)
+    p.add_argument("config",type=Path,nargs="?")
+    p.add_argument("output",type=Path,nargs="?")
+    p.add_argument("--paired-report",type=Path,help="summarize completed comparison without provider calls")
     p.add_argument("--trials",type=int,default=1)
     p.add_argument("--seed",type=int,default=17)
     p.add_argument("--allow-provider-calls",action="store_true")
     a=p.parse_args()
-    if not a.allow_provider_calls:
-        p.error("explicit --allow-provider-calls required; review cost and privacy")
+    if a.paired_report:
+        if a.config or a.output or a.allow_provider_calls:
+            p.error("--paired-report is a local reporting mode")
+        try:
+            print(json.dumps(paired_report(a.paired_report),indent=2))
+            return 0
+        except (ValueError,OSError,TypeError,KeyError) as exc:
+            print("FAIL:",exc)
+            return 1
+    if not a.config or not a.output or not a.allow_provider_calls:
+        p.error("config, output and explicit --allow-provider-calls required; review cost and privacy")
     try:
         config=json.loads(a.config.read_text(encoding="utf-8"))
         print(json.dumps(run(config,a.output,a.trials,a.seed),indent=2))
