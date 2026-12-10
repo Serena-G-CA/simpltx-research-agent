@@ -11,7 +11,7 @@ TOOLS = {
     "reason": "research.reasoning_engine", "proof": "mathematics.proof_search", "discover": "mathematics.discovery",
     "adaptive": "experiments.adaptive_study", "algorithm": "experiments.algorithm_loop", "hypothesis": "mathematics.hypothesis_loop",
     "confirmation": "mathematics.confirmation", "experiment": "experiments.sandbox_candidate", "research": "core.research_orchestrator",
-    "run": "core.unified_research", "build": "publication.full_publication", "submission": "publication.submission_bundle",
+    "run": "core.unified_research", "build": "publication.full_publication", "submission": "publication.submission_bundle", "latex": "publication.latex_check",
     "benchmark": "evaluation.compare_models", "paper-eval": "evaluation.real_paper_eval", "paper-run": "evaluation.paper_eval_runner",
     "writing-benchmark": "evaluation.writing_benchmark", "editorial-audit": "writing.editorial_audit",
     "audit": "writing.paper_audit", "workbench": "core.workbench",

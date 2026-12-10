@@ -6,7 +6,7 @@ Inspect the actual latest source/PDF and target venue rules. Verify deadline, pa
 - State problem, gap, key insight, contribution and scope. Avoid selling a small engineering improvement as a theorem or a descriptive association as causation. Separate method from evaluation and limitations.
 - Keep notation, citations, algorithms, figures, labels and units consistent. Figures should encode mechanism or evidence rather than decorative boxes; use accessible colors, readable final-size type and vector graphics when possible.
 - Align claims and experiments: each major claim requires decisive evidence, matched baselines, uncertainty and relevant controls. Explain counterintuitive/negative results.
-- Rebuild if tools permit; inspect rendered pages for clipping, readability, references and page limits. Record compile/test status honestly.
+- Rebuild if tools permit; run the [LaTeX quality gate](full-paper.md#latex-quality-gate), inspect rendered pages and record compile/test status honestly.
 - Deliver versioned source and PDF when requested and feasible, concise change log, unresolved evidence, and exact reproduction instructions. Never invent an artifact link.
 
 For full revisions follow references/paper-workflow.md and the section-by-section editorial and regression standards in references/writing-style.md. Revise argument and evidence before wording; calibrate against real papers without copying their language. For explicit numerical mappings to keyed CSV evidence use scripts/writing/paper_audit.py; passing checks do not establish coverage of unmapped claims.
