@@ -174,7 +174,7 @@ def run(config_path,inputs,output,allow_model=False,allow_experiment=False,allow
                 if stage in ("question", "draft", "review", "revision"):
                     # Selected local text inputs only; model transmission requires authorization.
                     context["input_previews"]={}
-                    for rel in sorted(input_hashes)[:20]:
+                    for rel in sorted(input_hashes,key=lambda p:(p!="simpltx-validation-ledger.json",p))[:20]:
                         p=inputs/rel
                         if p.suffix.lower() in (".txt",".md",".tex",".csv",".json"):
                             with p.open("rb") as f:
