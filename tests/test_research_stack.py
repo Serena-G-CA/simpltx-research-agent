@@ -5,7 +5,7 @@ from pathlib import Path
 from scripts.literature_engine import discover
 from scripts.hybrid_rag import bm25, vector_rank, retrieve
 from scripts.evidence_verify import locate
-from scripts.research_gap import propose
+from scripts.reasoning_engine import propose
 from scripts.knowledge_registry import load, lookup
 from scripts.research_knowledge import load_cards
 

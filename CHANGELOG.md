@@ -13,3 +13,5 @@ Current execution paths:
 | publication_pipeline.py | python -m scripts.full_publication (reviewed assets JSON; see references/full-paper.md) |
 
 The old path-based evaluation adapters require migration to system/user JSON. The old single-figure publication spec must be replaced by evidence-linked assets with screened references and actual CSV sources where applicable. Prior runs and Git history are not rewritten. No live provider superiority, real publication quality or venue compliance is certified. Redistribution license remains undesignated.
+
+Quadratic certificates are now internal to proof_search; gap proposals use `python scripts/research_cli.py reason QUESTION --gaps`. The CLI uses one module dispatcher for all commands. Knowledge-graph retrieval ranks a single validated method catalog snapshot per query.

@@ -8,7 +8,7 @@ The stack remains dependency-free for local operations. Network metadata search 
 | Retrieval | python scripts/hybrid_rag.py "risk control" | BM25 over method cards |
 | Hybrid | python scripts/hybrid_rag.py "risk control" --embeddings private-vectors.json | BM25 + cosine ranking + reciprocal rank fusion |
 | Theorems | python scripts/knowledge_registry.py theorems conformal | Assumptions, statement, proof sketch, counterexample |
-| Gaps | python scripts/research_gap.py "control barrier function" | Hypotheses and checks, not novelty conclusions |
+| Gaps | python scripts/research_cli.py reason "control barrier function" --gaps | Hypotheses and checks, not novelty conclusions |
 | Evidence | python scripts/evidence_verify.py source.txt "exact quotation" | SHA-256, line and character locations; no entailment judgment |
 | Benchmarks | python scripts/knowledge_registry.py benchmarks forecasting | Official links, protocol pointers, metrics and candidate baselines |
 
