@@ -14,6 +14,7 @@ except ImportError:
     from evidence_verify import locate
 
 KINDS = {"limitation", "assumption", "negative_result", "method", "result", "evaluation"}
+REASONING_POLICY = Path(__file__).resolve().parents[1] / "references" / "idea-reasoning.md"
 SCOPE = "Hypotheses only; source authenticity, entailment, novelty and feasibility not certified."
 
 
@@ -160,6 +161,7 @@ def run(packet_path, root, out, author, challenger, allow=False, runner=subproce
         "negative_result, theory, evaluation, mechanism, cost), gap_evidence and closest_evidence (passage IDs), "
         "breakthrough, hypothesis, closest_difference, decisive_test, falsifier, resources, failure_mode, countersearch_query. "
         "Each proposal must cite two recent top-venue papers. Proposed countersearch is not a search result.",
+        " Apply the following reasoning directions without treating them as established evidence:\n"+REASONING_POLICY.read_text(encoding="utf-8"),
         context),refs,recent)
     reviews=[]
     if ideas:
