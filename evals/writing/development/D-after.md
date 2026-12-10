@@ -1,0 +1,5 @@
+A door permits only a restricted set of motions. A vision-guided robot may nevertheless plan an end-effector trajectory that departs from the object's permitted path. The resulting mismatch can load the contact, causing excessive force even when the visual plan appears plausible. Thus predicting a visually consistent trajectory and limiting harmful contact are related but distinct objectives.
+
+Our diffusion framework first constructs prospective robot states from visual context and the current state. Rather than using tactile measurements only as another input for forecasting future states, it uses measured force to calibrate the proposed sequence within the state space. This separates the source of the prospective motion from the feedback used to correct it.
+
+A multimodal simulation dataset supports training and evaluation. Door-opening experiments in simulation and on physical hardware report reduced harmful forces. The evidence concerns the tested manipulation task; it does not establish universal force safety or a guarantee for arbitrary constrained objects.
