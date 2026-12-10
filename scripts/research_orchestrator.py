@@ -20,7 +20,7 @@ except ImportError:
     from research_gap import propose
     from hybrid_rag import retrieve
     from literature_engine import discover
-    from scripts.fresh_literature import search as recent_search
+    from fresh_literature import search as recent_search
     from reasoning_engine import obligations
 
 STAGES=("question","literature","method","theory","protocol","experiment","analysis","draft","review","revision")

@@ -34,8 +34,8 @@ def render(spec,out,executable,allow=False):
 
 def assemble(template,body,out,venue):
     template,body,out=map(lambda x:Path(x).resolve(),(template,body,out))
-    if venue not in ("ICML","ICLR","NeurIPS","IEEE","custom"):
-        raise ValueError("unsupported venue label")
+    if not isinstance(venue,str) or not venue.strip() or len(venue)>120:
+        raise ValueError("nonempty operator venue/year/track label required")
     if out.exists() or out.is_relative_to(template) or template.is_relative_to(out) or body.is_relative_to(out):
         raise ValueError("fresh disjoint output required")
     for p in template.rglob("*"):

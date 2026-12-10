@@ -3,7 +3,10 @@ import datetime as dt
 import json
 import re
 import urllib.parse
-from .literature_engine import fetch
+try:
+    from .literature_engine import fetch
+except ImportError:
+    from literature_engine import fetch
 
 VENUES = ("NeurIPS", "ICML", "ICLR", "AAAI", "IJCAI", "AISTATS", "UAI", "KDD",
           "ACL", "EMNLP", "CVPR", "ICCV", "ECCV", "ICRA", "IROS", "CoRL",

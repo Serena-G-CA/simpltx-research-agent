@@ -43,7 +43,7 @@ def run(config,inputs,out,runner=None):
     rng=random.Random(config.get("seed",17))
     rows=[];seen=set();best=None
     started=time.monotonic()
-    state={"status":"RUNNING","split":"validation","metric":config["metric"],"evaluator_sha256":eh,"input_hashes":frozen,"trials":rows,"best":None,"scope":"validation search; not confirmatory evidence"}
+    state={"status":"RUNNING","split":"validation","direction":config["direction"],"metric":config["metric"],"evaluator_sha256":eh,"input_hashes":frozen,"trials":rows,"best":None,"scope":"validation search; not confirmatory evidence"}
     def save():
         write_state(out/"ledger.json",state)
     save()
