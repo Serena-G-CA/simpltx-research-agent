@@ -15,6 +15,7 @@ The CLI `python scripts/research_cli.py --help` lists primary commands. Use the 
 | Review | scripts/writing/arbitration.py for evidence-linked disagreement; preserve unresolved decisions. Follow adversarial.md for separate blind model calls with explicit permission; otherwise label a skeptical second pass single-model review. |
 | Evaluation | scripts/evaluation/real_paper_eval.py, scripts/evaluation/paper_eval_runner.py, scripts/evaluation/writing_benchmark.py: frozen private packages and matched conditions. Record actual outputs, grades and reported costs via provider_http usage ledger options. |
 | Scientific execution | scripts/mathematics/scientific_loop.py for finite rational counterexample search and validation-only decisions; scripts/research/research_memory.py for private evidence-fingerprinted cross-project memory. |
+| Official templates | `python scripts/research_cli.py template` retrieves a live official author kit; see [official-template.md](official-template.md). |
 | Publication | scripts/publication/publication_bridge.py for PaperFig rendering and operator-provided venue templates; scripts/publication/full_publication.py for complete evidence-bound build; scripts/publication/submission_bundle.py for an already compiled, manually reviewed package. Never submit automatically. |
 
 Live provider comparisons, Docker experiments and real publication toolchain validation require separately configured resources. Keep validation distinct from confirmation. Stop at the authorized budget, decisive result or documented blocker.

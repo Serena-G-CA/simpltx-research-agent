@@ -13,6 +13,7 @@ from scripts.publication.publication_assets import bibliography, figures, observ
 from scripts.publication.publication_bridge import assemble
 from scripts.publication.latex_check import check, strip_comments, COMMAND, format_policy, inspect_pdf
 from scripts.core.checkpoint_workflow import snapshot
+from scripts.publication.official_template import verify_styles
 
 def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=False):
     if not allow:
@@ -28,6 +29,10 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
         if m[1].startswith("cite"):
             used.update(k.strip() for k in m[2].split(","))
     bib=bibliography(cfg["references"],used,min_recent=cfg.get("min_recent",1))
+    provenance_path=template/"template.json"
+    provenance=json.loads(provenance_path.read_text()) if provenance_path.is_file() else None
+    if provenance is not None:
+        verify_styles(template,provenance)
     before=snapshot(template)
     out.mkdir(parents=True,mode=0o700)
     paper=out/"paper"
@@ -80,9 +85,11 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
             except (OSError,subprocess.TimeoutExpired) as exc:
                 (out/"compile.log").write_text(str(exc))
                 status="COMPILE_FAILED"
+    if provenance is not None:
+        verify_styles(paper,provenance)
     if snapshot(template)!=before:
         raise ValueError("template changed during build")
-    result={"status":status,"venue":venue,"citations":sorted(used),"figures":rendered,
+    result={"status":status,"venue":venue,"official_template":provenance,"citations":sorted(used),"figures":rendered,
             "tables":len(table_sources),"table_sources":table_sources,"preflight":preflight,"format":quality,"assembly":assembly,
             "artifacts":snapshot(out),"scope":"artifact build only; verify metadata, evidence, visual quality and official venue rules"}
     (out/"manifest.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
