@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from scripts.evaluation.benchmark import prompts, ROOT, equal
 from scripts.writing.debate import command_adapter, ORDER
-from scripts.research.knowledge import retrieve
+from scripts.research.research_knowledge import retrieve_orientation as retrieve
 
 BASE = "Answer the research task. Return only the requested JSON object."
 SKILL = "Apply evidence-first statistical research: inspect the supplied data, define the estimand and denominator, check units, recompute independently if possible, and reconcile numerical results. Do not invent data or claim tools ran. Return only the requested JSON object."

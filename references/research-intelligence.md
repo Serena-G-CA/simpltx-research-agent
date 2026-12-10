@@ -7,10 +7,10 @@ The stack remains dependency-free for local operations. Network metadata search 
 | Literature | python -m scripts.research.literature_engine "conformal risk control" --allow-network | arXiv, OpenAlex, Crossref metadata, exact DOI grouping, per-provider failures |
 | Retrieval | python -m scripts.research.hybrid_rag "risk control" | BM25 over method cards |
 | Hybrid | python -m scripts.research.hybrid_rag "risk control" --embeddings private-vectors.json | BM25 + cosine ranking + reciprocal rank fusion |
-| Theorems | python -m scripts.research.knowledge_registry theorems conformal | Assumptions, statement, proof sketch, counterexample |
+| Theorems | python -m scripts.research.research_knowledge --registry theorems conformal | Assumptions, statement, proof sketch, counterexample |
 | Gaps | python scripts/research_cli.py reason "control barrier function" --gaps | Hypotheses and checks, not novelty conclusions |
-| Evidence | python -m scripts.core.evidence_verify source.txt "exact quotation" | SHA-256, line and character locations; no entailment judgment |
-| Benchmarks | python -m scripts.research.knowledge_registry benchmarks forecasting | Official links, protocol pointers, metrics and candidate baselines |
+| Evidence | python -m scripts.core.audit locate source.txt "exact quotation" | SHA-256, line and character locations; no entailment judgment |
+| Benchmarks | python -m scripts.research.research_knowledge --registry benchmarks forecasting | Official links, protocol pointers, metrics and candidate baselines |
 
 Embedding JSON must contain model, query_text, query (numeric vector), and documents (object mapping every method ID to an equal-length numeric vector). Generate vectors for the actual query and current catalog using the same embedding model. Fixture vectors in tests are not semantic quality evidence. Keep private vectors and source documents out of the public repository.
 

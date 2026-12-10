@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from scripts.core.checkpoint_workflow import run
-from scripts.publication.quality_gate import gate,supplemental_requests
+from scripts.publication.paper_build import gate
+from scripts.experiments.supplements import supplemental_requests
 from scripts.experiments.sandbox_candidate import check_source
 from types import SimpleNamespace
 from scripts.evaluation.paper_eval_runner import run as run_evaluation

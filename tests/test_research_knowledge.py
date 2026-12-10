@@ -1,6 +1,6 @@
 import unittest
 from scripts.research.research_knowledge import load_cards, search
-from scripts.research.knowledge import retrieve
+from scripts.research.research_knowledge import retrieve_orientation as retrieve
 
 class MethodCatalogTests(unittest.TestCase):
     def test_catalog(self):

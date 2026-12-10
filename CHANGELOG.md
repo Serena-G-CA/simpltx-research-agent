@@ -19,3 +19,5 @@ Quadratic certificates are now internal to proof_search; gap proposals use `pyth
 Source layout: six domain packages plus shared core. Stable CLI command names are retained; direct module imports and adapter paths migrate to the corresponding engine directory. See README. No old flat-module aliases are retained.
 
 The shared budget module now owns both attempt reservations and reported provider usage; the editorial policy loader is part of the review engine. No duplicate modules remain for those responsibilities.
+
+Consolidated literal evidence location into `core.audit locate`, orientation and registry retrieval into `research.research_knowledge` (`--orientation`, `--registry`), and artifact gate into `publication.paper_build`; supplement request selection now belongs to `experiments.supplements`. Old direct imports and commands migrate to these interfaces. Research CLI commands are unchanged.

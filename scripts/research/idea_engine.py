@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
-from scripts.core.evidence_verify import locate
+from scripts.core.audit import locate
 
 KINDS = {"limitation", "assumption", "negative_result", "method", "result", "evaluation"}
 REASONING_POLICY = Path(__file__).resolve().parents[2] / "references" / "idea-reasoning.md"

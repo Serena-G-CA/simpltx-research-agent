@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.research.knowledge import retrieve
+from scripts.research.research_knowledge import retrieve_orientation as retrieve
 from scripts.writing.debate import debate, command_adapter, ORDER
 from scripts.evaluation.benchmark import reference, grade, prompts, ROOT
 import xml.etree.ElementTree as ET
