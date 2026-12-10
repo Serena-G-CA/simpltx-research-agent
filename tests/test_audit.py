@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.core.audit import audit_claims, audit_run, audit_skill, sha256
+from scripts.core.audit import locate, audit_claims, audit_run, audit_skill, sha256
 
 class AuditTests(unittest.TestCase):
     def setUp(self):
@@ -61,6 +61,22 @@ class AuditTests(unittest.TestCase):
 
     def test_repository_structure(self):
         self.assertEqual(audit_skill(Path(__file__).resolve().parents[1]), [])
+
+
+    def test_locate_and_hash_mismatch(self):
+        path = self.root / "source.txt"
+        path.write_text("first\nsecond line\nsecond line", encoding="utf-8")
+        result = locate(path, "second line", sha256(path))
+        self.assertEqual(result["status"], "exact_match")
+        self.assertEqual([m["start_line"] for m in result["matches"]], [2, 3])
+        self.assertEqual(locate(path, "second line", "0"*64)["status"], "hash_mismatch")
+
+    def test_locate_bounded_source(self):
+        path = self.root / "oversize.txt"
+        with path.open("wb") as stream:
+            stream.truncate(20_000_001)
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            locate(path, "x")
 
 if __name__ == "__main__":
     unittest.main()

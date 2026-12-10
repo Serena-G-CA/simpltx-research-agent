@@ -1,6 +1,6 @@
 # Research knowledge catalog
 
-The five broad orientation cards remain available through scripts/research/knowledge.py. The method catalog contains 24 focused cards across five domains and 34 directed methodological relationships. Each card separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
+The five broad orientation cards remain available through `python -m scripts.research.research_knowledge --orientation QUERY`. The method catalog contains 24 focused cards across five domains and 34 directed methodological relationships. Each card separates a method statement, assumptions, decisive checks, failure modes and an original-source pointer. Guidance is authored synthesis, not a quotation or a formally verified theorem.
 
 ```sh
 python -m scripts.research.knowledge_graph --verify

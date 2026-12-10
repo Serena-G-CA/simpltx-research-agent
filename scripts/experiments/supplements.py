@@ -2,7 +2,17 @@
 import json
 import subprocess
 from pathlib import Path
-from scripts.publication.quality_gate import supplemental_requests
+def supplemental_requests(reviews,allowed,max_jobs=3):
+    if type(max_jobs) is not int or not 0<=max_jobs<=10:
+        raise ValueError("invalid supplement budget")
+    requested=[]
+    for row in reviews:
+        for name in row.get("experiment_requests",[]):
+            if not isinstance(name,str):
+                raise ValueError("invalid request")
+            if name in allowed and name not in requested:
+                requested.append(name)
+    return requested[:max_jobs]
 
 def run(reviews,registry,out,max_jobs=3,allow=False,before_execute=None):
     if not allow:raise ValueError("explicit execution authorization required")

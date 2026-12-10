@@ -1,12 +1,12 @@
 """Deterministic evidence figure and escaped LaTeX report; no raw model TeX execution."""
 import csv
-import hashlib
 import json
 import math
 import shutil
 import subprocess
 from pathlib import Path
 from xml.sax.saxutils import escape
+from scripts.core.audit import sha256
 
 def tex(s):
     table={"\\":r"\textbackslash{}","{":r"\{","}":r"\}","$":r"\$","&":r"\&","#":r"\#","%":r"\%","_":r"\_","^":r"\textasciicircum{}","~":r"\textasciitilde{}"}
@@ -76,6 +76,21 @@ Selection results are exploratory, not held-out confirmation.
                 if rc:break
             pdf=out/"paper.pdf"
             status["status"]="PDF_BUILT" if rc==0 and pdf.is_file() and pdf.read_bytes().startswith(b"%PDF-") else "COMPILE_FAILED"
-    status["artifacts"]={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.is_file()}
+    status["artifacts"]={p.name:sha256(p) for p in out.iterdir() if p.is_file()}
     (out/"build.json").write_text(json.dumps(status,indent=2))
     return status
+
+def gate(root,review,build,require_pdf=True):
+    root=Path(root).resolve()
+    issues=[]
+    if review.get("status")!="NO_REPORTED_OBJECTIONS":
+        issues.append("review objections unresolved")
+    if require_pdf and build.get("status")!="PDF_BUILT":
+        issues.append("PDF build unavailable or failed")
+    for name,h in build.get("artifacts",{}).items():
+        p=(root/name).resolve()
+        if not p.is_relative_to(root) or not p.is_file() or sha256(p)!=h:
+            issues.append("artifact missing or changed: "+name)
+    if not build.get("artifacts") or not (root/"paper.tex").is_file():
+        issues.append("source manifest incomplete")
+    return {"status":"ARTIFACT_CHECK_PASS" if not issues else "BLOCKED","issues":issues,"scope":"artifact and reported review checks; no submission readiness certification"}

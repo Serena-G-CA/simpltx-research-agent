@@ -17,7 +17,7 @@ class ArchitectureTests(unittest.TestCase):
                 self.assertIsNotNone(importlib.util.find_spec("scripts."+target))
 
     def test_internal_imports_resolve(self):
-        for path in (ROOT/"scripts").rglob("*.py"):
+        for path in [*(ROOT/"scripts").rglob("*.py"), *(ROOT/"tests").rglob("*.py"), *(ROOT/"examples").rglob("*.py")]:
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith("scripts."):
                     with self.subTest(path=path.name,module=node.module):

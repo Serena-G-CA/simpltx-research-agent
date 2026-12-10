@@ -21,3 +21,16 @@ class CLITests(unittest.TestCase):
             p=subprocess.run([sys.executable,str(ROOT/"scripts/research_cli.py"),"proof","problem.json"],cwd=d,capture_output=True,text=True,timeout=20)
             self.assertEqual(p.returncode,0,p.stderr)
             self.assertIn("PROVED",p.stdout)
+
+    def test_consolidated_knowledge_commands(self):
+        commands = [
+            ["--orientation", "risk control"],
+            ["--registry", "theorems", "conformal"],
+            ["--registry", "benchmarks", "forecasting"],
+            ["risk control"],
+        ]
+        for args in commands:
+            with self.subTest(args=args):
+                result=subprocess.run([sys.executable,"-m","scripts.research.research_knowledge",*args],cwd=ROOT,capture_output=True,text=True,timeout=20)
+                self.assertEqual(result.returncode,0,result.stderr)
+                self.assertTrue(result.stdout.strip())

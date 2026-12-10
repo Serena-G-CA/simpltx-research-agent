@@ -124,11 +124,48 @@ def audit_run(path):
         errors.append("run reported failure; cannot verify success")
     return errors
 
+def locate(path,quote,expected_sha=None):
+    if not isinstance(quote,str) or not quote.strip() or len(quote)>20000:
+        raise ValueError("nonempty quote up to 20000 chars")
+    with Path(path).open('rb') as stream:
+        raw=stream.read(20_000_001)
+    if len(raw)>20_000_000:
+        raise ValueError("source exceeds size limit")
+    sha=hashlib.sha256(raw).hexdigest()
+    if expected_sha is not None and sha!=expected_sha:
+        return {"status":"hash_mismatch","sha256":sha,"matches":[],"entailment":"not assessed"}
+    text=raw.decode("utf-8")
+    matches=[];start=0
+    while True:
+        i=text.find(quote,start)
+        if i<0:break
+        j=i+len(quote)
+        matches.append({"start_line":text.count("\n",0,i)+1,"end_line":text.count("\n",0,j-1)+1,"start_char":i,"end_char":j})
+        start=i+1
+        if len(matches)>=100:
+            break
+    return {"status":"exact_match" if matches else "not_found","sha256":sha,"matches":matches,
+            "match_cap":100,"entailment":"not assessed","scope":"local source identity and literal location only"}
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("skill", "claims", "run"))
+    parser.add_argument("kind", choices=("skill", "claims", "run", "locate"))
     parser.add_argument("path", type=Path)
+    parser.add_argument("quote", nargs="?")
+    parser.add_argument("--sha256")
     args = parser.parse_args()
+    if args.kind == "locate":
+        if args.quote is None:
+            parser.error("locate requires a quotation")
+        try:
+            result = locate(args.path, args.quote, args.sha256)
+        except (OSError, ValueError) as exc:
+            print("FAIL:", exc)
+            return 1
+        print(json.dumps(result, indent=2))
+        return int(result["status"] != "exact_match")
+    if args.quote is not None or args.sha256 is not None:
+        parser.error("quote and --sha256 require locate")
     try:
         errors = {"skill": audit_skill, "claims": audit_claims, "run": audit_run}[args.kind](args.path)
     except (OSError, ValueError, TypeError, RuntimeError) as exc:

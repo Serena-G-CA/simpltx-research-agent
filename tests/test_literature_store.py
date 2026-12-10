@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from scripts.research.literature_store import add,search,arxiv_download
-from scripts.research.knowledge_registry import load
+from scripts.research.research_knowledge import load_registry as load
 
 class StoreTests(unittest.TestCase):
     def test_persistent(self):

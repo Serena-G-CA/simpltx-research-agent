@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from scripts.research.literature_engine import discover
 from scripts.research.hybrid_rag import bm25, vector_rank, retrieve
-from scripts.core.evidence_verify import locate
+from scripts.core.audit import locate
 from scripts.research.reasoning_engine import propose
-from scripts.research.knowledge_registry import load, lookup
+from scripts.research.research_knowledge import load_registry as load, lookup_registry as lookup
 from scripts.research.research_knowledge import load_cards
 
 class ResearchStackTests(unittest.TestCase):

@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from scripts.core.evidence_verify import locate
+from scripts.core.audit import locate
 
 PATTERNS={
     "theory":r"\b(theorem|lemma|proposition|guarantee|prove|convergence|bound)\b|定理|证明|保证",
