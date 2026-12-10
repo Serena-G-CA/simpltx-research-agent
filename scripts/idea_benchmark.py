@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 CATALOG=ROOT/"evals"/"idea-reconstruction"/"catalog.json"
 TARGETS={"theory":(15,10),"algorithm":(15,10),"empirical":(12,8),"agent":(9,6),"robotics":(9,6)}
-STATUSES={"metadata_verified","problem_prepared","exploratory_comparison","controlled_comparison"}
+STATUSES={"metadata_verified","problem_prepared","exploratory_comparison","retrospective_analysis","controlled_comparison"}
 
 
 def validate(catalog, holdout=None):
@@ -21,7 +21,7 @@ def validate(catalog, holdout=None):
     expected={k:{"development":v[0],"holdout":v[1]} for k,v in TARGETS.items()}
     if catalog["targets"]!=expected or catalog.get("version")!=1:
         raise ValueError("unexpected benchmark design")
-    counts={k:{"development":0,"holdout":0,"exploratory_comparison":0,"controlled_comparison":0} for k in TARGETS}
+    counts={k:{"development":0,"holdout":0,"exploratory_comparison":0,"retrospective_analysis":0,"controlled_comparison":0} for k in TARGETS}
     ids, urls, titles, families=set(),set(),set(),{}
     for split,rows in (("development",catalog["development"]),("holdout",[] if holdout is None else holdout)):
         if not isinstance(rows,list):
@@ -33,7 +33,7 @@ def validate(catalog, holdout=None):
             domain=r["domain"]
             if r["split"]!=split or domain not in TARGETS or r["status"] not in STATUSES:
                 raise ValueError("invalid split, domain or status")
-            if split=="holdout" and r["status"]=="exploratory_comparison":
+            if split=="holdout" and r["status"] in ("exploratory_comparison","retrospective_analysis"):
                 raise ValueError("exposed case cannot be holdout")
             parsed=urlsplit(r["url"])
             if parsed.scheme!="https" or not parsed.hostname or parsed.query or parsed.fragment:
@@ -50,7 +50,7 @@ def validate(catalog, holdout=None):
                 raise ValueError("paper family crosses development and holdout")
             ids.add(r["id"]);urls.add(url);titles.add(title);families[family]=split
             counts[domain][split]+=1
-            if r["status"] in ("exploratory_comparison","controlled_comparison"):
+            if r["status"] in ("exploratory_comparison","retrospective_analysis","controlled_comparison"):
                 counts[domain][r["status"]]+=1
             if counts[domain][split]>expected[domain][split]:
                 raise ValueError("domain quota exceeded")
@@ -58,6 +58,7 @@ def validate(catalog, holdout=None):
             "holdout_registered":sum(x["holdout"] for x in counts.values()) if holdout is not None else None,
             "exploratory_comparisons":sum(x["exploratory_comparison"] for x in counts.values()),
             "controlled_comparisons":sum(x["controlled_comparison"] for x in counts.values()),
+            "retrospective_analyses":sum(x["retrospective_analysis"] for x in counts.values()),
             "domains":counts,"holdout_index_supplied":holdout is not None,
             "scope":"Catalog and curator labels only; no scientific evaluation or leakage certification."}
 

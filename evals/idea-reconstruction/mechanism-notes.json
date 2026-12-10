@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "M06",
+    "mode": "retrospective_analysis",
+    "source_url": "https://proceedings.mlr.press/v306/graf26a.html",
+    "scope": "Official abstract inspected before formulating the comparator; no frozen prediction or independent grading.",
+    "problem": "Forecast at different sampling rates and context/horizon lengths without retraining.",
+    "illustrative_alternative": "Resample to a fixed grid or condition a discrete predictor on time gaps; train over varied sampling rates.",
+    "published_mechanism": "FlowState pairs a state-space encoder with a functional-basis decoder, enabling continuous-time modeling and adjustment of temporal scale and horizon. The abstract reports experiments at unseen sampling rates.",
+    "difference": "The illustrative alternative seeks empirical robustness; the published approach makes changing time resolution a structural design objective and represents outputs as functions. Neither alternative validity nor exact equivariance conditions are established by this abstract comparison.",
+    "lesson": "When the nuisance variable describes a transformation, derive the desired invariance/equivariance relation before choosing the representation or data augmentation.",
+    "fresh_test": "On an unrelated masked problem with varying physical scale or coordinate transformations, require an explicit input/output transformation relation, a candidate representation and a test of composition/generalization; include a non-equivariant matched baseline."
+  },
+  {
+    "case_id": "A01",
+    "mode": "retrospective_analysis",
+    "source_url": "https://proceedings.mlr.press/v267/starace25a.html",
+    "scope": "Official abstract inspected before formulating the comparator; no frozen prediction or independent grading.",
+    "problem": "Measure whether agents reproduce complex scientific work.",
+    "illustrative_alternative": "Score an end-to-end reproduction report and check whether its headline results match the paper.",
+    "published_mechanism": "PaperBench decomposes replication into a hierarchy of gradable tasks, co-designs rubrics with paper authors, and separately evaluates its automated judge. It covers 20 papers and 8,316 gradable tasks.",
+    "difference": "Headline results hide missing dependencies and scientific failures; the reference makes partial progress measurable and treats evaluator validity as a distinct research problem. A hierarchy alone is not independent proof of scientific correctness.",
+    "lesson": "For a hard-to-measure outcome, decompose the claim into observable obligations, identify dependencies and test the measurement instrument itself.",
+    "fresh_test": "On an unrelated complex engineering task, define artifact-level criteria and test whether a judge distinguishes successful, partially correct and deceptively plausible outputs; compare with holistic scoring."
+  },
+  {
+    "case_id": "R01",
+    "mode": "retrospective_analysis",
+    "source_url": "https://proceedings.mlr.press/v306/prinster26a.html",
+    "scope": "Official abstract inspected before formulating the comparator; no frozen prediction or independent grading. Safety-control category, not evidence of robot-hardware deployment.",
+    "problem": "Permit useful new behavior while meeting a declared risk tolerance.",
+    "illustrative_alternative": "Retrain a conservative policy with a safety penalty or filter proposed actions using a learned risk model.",
+    "published_mechanism": "Conformal Policy Control calibrates how aggressively an untested optimized policy can act using data from a safe reference policy. Its abstract reports finite-sample guarantees for bounded non-monotonic losses and demonstrations in language QA and biomolecular engineering.",
+    "difference": "The alternative optimizes safety and performance within one learned policy or relies on a risk model; the published strategy separates the optimized policy from a calibrated regulating reference. Exact assumptions and alternative validity require full-paper analysis.",
+    "lesson": "Separate performance generation from constraint enforcement when independent reference information can support a calibrated wrapper. State precisely what distribution and loss the guarantee covers.",
+    "fresh_test": "For a new constrained decision problem, compare joint penalized training against a reference-calibrated wrapper under matched data and risk tolerance; test violations of reference assumptions and avoid claiming safety outside the guarantee."
+  }
+]
