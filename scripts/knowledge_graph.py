@@ -3,14 +3,16 @@ import argparse
 import json
 from pathlib import Path
 try:
-    from .research_knowledge import load_cards, search, ROOT
+    from .research_knowledge import load_cards, rank_cards, ROOT
 except ImportError:
-    from research_knowledge import load_cards, search, ROOT
+    from research_knowledge import load_cards, rank_cards, ROOT
 
 RELATIONS = {"requires_check", "distinguish", "complements", "extends_under_conditions"}
 
 def load_edges(root=ROOT):
-    ids = {c["id"] for c in load_cards(root)}
+    return validate_edges(root, {c["id"] for c in load_cards(root)})
+
+def validate_edges(root, ids):
     edges = json.loads((root / "knowledge/relations.json").read_text(encoding="utf-8"))
     if not isinstance(edges,list):
         raise ValueError("relations must be a list")
@@ -28,10 +30,10 @@ def load_edges(root=ROOT):
 def investigate(query, limit=3, budget=10000, domain=None, root=ROOT):
     if type(budget) is not int or not 256<=budget<=30000:
         raise ValueError("budget 256..30000 required")
-    direct = search(query, limit=limit, domain=domain, budget=budget, root=root)
-    cards = {c["id"]:c for c in load_cards(root)}
-    edges = load_edges(root)
-    seeds = {c["id"] for c in direct["results"]}
+    rows = load_cards(root)
+    direct = rank_cards(query, rows, limit, domain, budget)
+    cards = {c["id"]:c for c in rows}
+    edges = validate_edges(root, set(cards))
     packet = {"direct":direct["results"],"related":[],"relations":[],"omitted":direct["omitted"],
               "scope":"One-hop research guidance; relations are not proof or evidence. Domain filters apply to direct matches only."}
     def size():

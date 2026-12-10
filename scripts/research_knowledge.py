@@ -37,12 +37,14 @@ def load_cards(root=ROOT):
     return rows
 
 def search(query, limit=5, domain=None, budget=6000, root=ROOT):
+    return rank_cards(query, load_cards(root), limit, domain, budget)
+
+def rank_cards(query, rows, limit=5, domain=None, budget=6000):
     if not isinstance(query, str) or not query.strip() or len(query)>20000:
         raise ValueError("query must contain 1..20000 characters")
     if type(limit) is not int or not 1 <= limit <= 12 or type(budget) is not int or not 256 <= budget <= 30000:
         raise ValueError("limit 1..12 and budget 256..30000 required")
     q = normalize(query)
-    rows = load_cards(root)
     if domain is not None and domain not in {r["domain"] for r in rows}:
         raise ValueError("unknown domain")
     ranked = []

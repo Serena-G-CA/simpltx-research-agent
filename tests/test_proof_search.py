@@ -18,3 +18,9 @@ class ProofSearch(unittest.TestCase):
     def test_negative_weight(self):
         with self.assertRaises(ValueError):
             solve({"variables":["x"],"goal":[t(1,2)],"certificate":[{"square":[t(1,1)],"weight":-1}]})
+
+    def test_automatic_quadratic_certificate(self):
+        problem={"variables":["x","y"],"goal":[t(1,2,0),t(-2,1,1),t(1,0,2),t(1,0,0)]}
+        result=solve(problem)
+        self.assertEqual(result["method"],"automatic quadratic SOS")
+        self.assertEqual(solve(dict(problem,certificate=result["certificate"]))["method"],"exact SOS certificate")
