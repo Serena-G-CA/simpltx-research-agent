@@ -16,3 +16,15 @@ python scripts/research_cli.py template tmlr /tmp/tmlr-kit --allow-network
 ```
 
 For a different venue, use `template "journal name" OUTPUT --guide VERIFIED_OFFICIAL_URL --asset EXACT_LINK_FROM_GUIDE --host VERIFIED_DOWNLOAD_HOST --allow-network`. Omit `--asset` if exactly one candidate is found. Repeat `--asset` for separate source files and `--host` for approved redirects/CDNs. The host must verify the guide and all approved hosts; the CLI enforces HTTPS and link membership, not publisher identity. The year check for seeded conference families is conservative and may block a valid undated official asset; do not mislabel it. The CLI does not autonomously search the open web without the skill host.
+
+
+## Full CCF conference directory
+
+The compact [CCF conference registry](../knowledge/ccf-conferences.json) records all 386 entries (58 A, 132 B, 196 C) transcribed from the 2026 seventh edition (released March 31), grouped across ten fields. It records the source and a university-hosted copy of the final PDF. Names are directory identities, not verified template links. Check the official CCF page for revisions before stating a rank; rankings apply to regular/full papers, not automatically to workshops or short tracks. Historic aliases are identity hints, not permission to substitute a different edition.
+
+Before fetching, resolve the target and generate a live search query:
+```sh
+python scripts/research_cli.py template KDD --year 2027 --discover
+python scripts/research_cli.py template FSE --area security --year 2027 --discover
+```
+Use the returned query and current organizer/venue website to verify the exact conference edition, track, stage and author kit; call the same template command with output, verified --guide, exact --asset and --host when needed, and --allow-network. The skill host supplies these values automatically after live research; do not ask users to find links. For ambiguous abbreviations such as FSE or SEC, use the paper topic and actual conference name; if identity remains unresolved, report the blocker. For publisher-wide author kits confirm exact class options against this edition's official instructions. Do not guess ACM/IEEE/Springer/PMLR formatting from the rank or publisher alone. A listed conference may be inactive or not have a public kit for the requested edition. All registry entries share one discovery/retrieval path; no hundreds of copied download handlers.

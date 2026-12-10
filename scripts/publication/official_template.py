@@ -24,6 +24,48 @@ GUIDES = {
     "tmlr": "https://jmlr.org/tmlr/author-guide.html",
 }
 CONFERENCES = {"icml", "iclr", "neurips", "ijcai"}
+CCF_PATH = Path(__file__).resolve().parents[2] / "knowledge/ccf-conferences.json"
+ALIASES = {"kdd": "SIGKDD", "nips": "NeurIPS", "the web conference": "WWW",
+           "usenix atc": "ACM SIGOPS ATC", "atc": "ACM SIGOPS ATC",
+           "casa": "CASAXR", "rta": "FSCD", "interspeech": "INTER-SPEECH",
+           "sigmetrics": "SIG-METRICS", "mm": "ACM MM", "vis": "IEEE VIS"}
+AREA_NAMES = {"architecture": "computer architecture parallel distributed systems",
+              "networking": "computer networking", "security": "computer security cryptography",
+              "software": "software engineering programming languages systems",
+              "data": "databases data mining information retrieval", "theory": "theoretical computer science",
+              "graphics": "computer graphics multimedia", "ai": "artificial intelligence",
+              "hci": "human computer interaction", "interdisciplinary": "computer science"}
+DISAMBIGUATION = {("security", "FSE"): "Fast Software Encryption",
+                  ("software", "FSE"): "Foundations of Software Engineering",
+                  ("architecture", "SEC"): "IEEE ACM Symposium on Edge Computing",
+                  ("security", "SEC"): "IFIP International Information Security Conference"}
+
+def ccf_matches(venue, area=None):
+    """Directory identity only; ranking is not evidence of an official template."""
+    data = json.loads(CCF_PATH.read_text(encoding="utf-8"))
+    name = ALIASES.get(venue.strip().casefold(), venue.strip()).casefold()
+    return [{"name": n, "rank": rank, "area": field, "edition": data["edition"]}
+            for field, ranks in data["groups"].items() if area is None or field == area
+            for rank, names in ranks.items() for n in names.split(",") if n.casefold() == name]
+
+def discovery(venue, year=None, track="main", stage="submission", area=None):
+    matches = ccf_matches(venue, area)
+    if len(matches) > 1:
+        return {"status": "AMBIGUOUS", "matches": matches,
+                "scope": "resolve the conference identity before retrieval"}
+    identity = matches[0] if matches else None
+    name = identity["name"] if identity else venue
+    key = name.casefold()
+    if identity or key in CONFERENCES:
+        if type(year) is not int or not 2000 <= year <= 2100:
+            raise ValueError("conference edition required")
+    terms = DISAMBIGUATION.get((identity["area"], name), name + " " + AREA_NAMES[identity["area"]]) if identity else name
+    query = " ".join(str(v) for v in (terms, year, track, stage, "official author instructions LaTeX template") if v is not None)
+    guide = GUIDES.get(key) if track == "main" else None
+    return {"status": "DISCOVER", "venue": name, "ccf": identity, "query": query,
+            "guide_hint": guide.format(year=year) if guide else None,
+            "scope": "live official source verification by skill host required"}
+
 MAX_BYTES = 40_000_000
 MAX_UNPACKED = 120_000_000
 SOURCE_SUFFIXES = {".tex", ".sty", ".cls", ".bst", ".bib"}
@@ -122,15 +164,10 @@ def unpack(data):
             path = PurePosixPath(i.filename)
             kind = stat.S_IFMT(i.external_attr >> 16)
             if (not path.parts or path.is_absolute() or ".." in path.parts
-                    or "\\" in i.filename or ":" in i.filename or kind not in (0, stat.S_IFREG, stat.S_IFDIR)
-                    or any(part.startswith(".") for part in path.parts if part != "__MACOSX")):
-                # GitHub archives may contain harmless dotfiles; never stage those.
-                if (not path.is_absolute() and ".." not in path.parts and "\\" not in i.filename
-                        and ":" not in i.filename and kind in (0, stat.S_IFREG, stat.S_IFDIR)
-                        and any(part.startswith(".") for part in path.parts)):
-                    continue
+                    or "\\" in i.filename or ":" in i.filename
+                    or kind not in (0, stat.S_IFREG, stat.S_IFDIR)):
                 raise ValueError("unsafe archive member: " + i.filename)
-            if path.parts[0] == "__MACOSX":
+            if path.parts[0] == "__MACOSX" or any(part.startswith(".") for part in path.parts):
                 continue
             key = str(path).casefold()
             if key in seen:
@@ -144,23 +181,25 @@ def unpack(data):
     return files
 
 def acquire(venue, out, *, year=None, track="main", stage="submission", guide=None,
-            assets=(), extra_hosts=(), allow=False, downloader=fetch):
+            assets=(), extra_hosts=(), allow=False, downloader=fetch, area=None):
     if not allow:
         raise ValueError("explicit public template download authorization required")
-    venue = venue.strip().lower()
+    plan = discovery(venue, year, track, stage, area)
+    if plan["status"] == "AMBIGUOUS":
+        raise ValueError("ambiguous CCF acronym; select area: " + json.dumps(plan["matches"]))
+    venue = plan["venue"].strip().lower()
     if not venue or stage not in ("submission", "camera-ready") or not track.strip():
         raise ValueError("venue, track and valid stage required")
     if venue in CONFERENCES and (type(year) is not int or not 2000 <= year <= 2100):
         raise ValueError("conference edition required; do not guess the year")
     if guide is None:
-        if venue not in GUIDES or (venue in CONFERENCES and track != "main"):
-            raise ValueError("discover exact official author guide first")
-        guide = GUIDES[venue].format(year=year)
+        guide = plan["guide_hint"]
+        if not guide:
+            raise ValueError("discover exact official author guide: " + plan["query"])
     out = Path(out)
     if out.exists():
         raise ValueError("fresh destination required")
-    h = host(guide)
-    hosts = {h, *extra_hosts}
+    hosts = {host(guide), *extra_hosts}
     # Known official media/redirect hosts. Generic publisher hosts must be verified by the agent.
     if venue in ("icml", "iclr", "neurips"):
         hosts.update({venue + ".cc", "www." + venue + ".cc", "media." + venue + ".cc"})
@@ -216,7 +255,7 @@ def acquire(venue, out, *, year=None, track="main", stage="submission", guide=No
         raise ValueError("official kit lacks a LaTeX example entry")
     # Do not silently pick a sample: many publishers ship multiple article types.
     manifest = {"status": "KIT_FETCHED", "venue": venue, "year": year, "track": track,
-                "stage": stage, "guide": final_guide, "checked_on": dt.date.today().isoformat(),
+                "stage": stage, "ccf": plan["ccf"], "guide": final_guide, "checked_on": dt.date.today().isoformat(),
                 "guide_sha256": sha(page), "downloads": downloads, "examples": samples,
                 "protected": {p: sha(b) for p, b in staged.items() if Path(p).suffix.lower() in PROTECTED},
                 "files": {p: sha(b) for p, b in staged.items()},
@@ -244,7 +283,9 @@ def verify_styles(root, manifest):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("venue")
-    p.add_argument("out", type=Path)
+    p.add_argument("out", type=Path, nargs="?")
+    p.add_argument("--discover", action="store_true", help="resolve CCF identity and generate live official-guide query")
+    p.add_argument("--area", choices=AREA_NAMES)
     p.add_argument("--year", type=int)
     p.add_argument("--track", default="main")
     p.add_argument("--stage", choices=["submission", "camera-ready"], default="submission")
@@ -254,9 +295,15 @@ def main():
     p.add_argument("--allow-network", action="store_true")
     a = p.parse_args()
     try:
+        if a.discover:
+            plan = discovery(a.venue, a.year, a.track, a.stage, a.area)
+            print(json.dumps(plan, indent=2))
+            return int(plan["status"] == "AMBIGUOUS")
+        if a.out is None:
+            p.error("output directory required for retrieval")
         print(json.dumps(acquire(a.venue, a.out, year=a.year, track=a.track, stage=a.stage,
                                  guide=a.guide, assets=a.asset, extra_hosts=a.host,
-                                 allow=a.allow_network), indent=2))
+                                 allow=a.allow_network, area=a.area), indent=2))
         return 0
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
         print("TEMPLATE_BLOCKED:", exc)
