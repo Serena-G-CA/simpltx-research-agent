@@ -50,8 +50,9 @@
       "url": "https://aclanthology.org/2026.acl-long.337/",
       "section": "abstract",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-10",
+      "development_record": "development/E-analysis.md"
     },
     {
       "id": "W05",
@@ -62,8 +63,9 @@
       "url": "https://proceedings.mlr.press/v305/yao25a.html",
       "section": "abstract",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-10",
+      "development_record": "development/F-analysis.md"
     },
     {
       "id": "W06",
