@@ -1,10 +1,11 @@
 """Artifact-level quality gate. Never certifies a paper's scientific truth."""
-import hashlib
 import json
 from pathlib import Path
 
-def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+try:
+    from .audit import sha256 as sha
+except ImportError:
+    from audit import sha256 as sha
 
 def gate(root,review,build,require_pdf=True):
     root=Path(root).resolve()

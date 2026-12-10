@@ -1,22 +1,15 @@
 """Checkpointed stages with hash-verified outputs and preserved failed attempts."""
 import json
-import hashlib
 from pathlib import Path
 try:
     from .project import write_state
+    from .audit import sha256 as digest, snapshot_files
 except ImportError:
     from project import write_state
-
-def digest(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    from audit import sha256 as digest, snapshot_files
 
 def snapshot(root):
-    rows={}
-    for p in sorted(root.rglob("*")):
-        if p.is_symlink():raise ValueError("symlink output")
-        if p.is_file():rows[p.relative_to(root).as_posix()]=digest(p)
-    if not rows:raise ValueError("empty stage output")
-    return rows
+    return snapshot_files(root, symlink_error="symlink output", empty_error="empty stage output")
 
 def verify_completed(root, state):
     for name, row in state["stages"].items():
