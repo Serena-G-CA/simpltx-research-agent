@@ -2,7 +2,7 @@ import tempfile
 import json
 import unittest
 from pathlib import Path
-from scripts.experiments.adaptive_study import run, portfolio
+from scripts.experiments.adaptive_study import run, portfolio, command_adapters
 from scripts.mathematics.proof_search import solve
 
 class AdaptiveTest(unittest.TestCase):
@@ -108,3 +108,22 @@ class AdaptiveTest(unittest.TestCase):
                         lambda req:json.dumps([{"candidate":x,"hypothesis":"h","falsifier":"f"} for x in (1,2)]))
             self.assertEqual(s["proposals"][0]["diagnosis"],"batch_cost_exceeds_budget")
             self.assertEqual(s["evaluator_calls"],1)
+
+    def test_flat_mode_rejects_unmatched_baseline(self):
+        calls=[]
+        def evaluate(split,b,c):
+            calls.append(split)
+            return [{"unit":"u","baseline":10 if b==c else 9,"candidate":10 if b==c else 1}]
+        with tempfile.TemporaryDirectory() as d:
+            state=run({"candidates":[0,1],"trials":2,"direction":"min"},Path(d)/"run",evaluate)
+            self.assertEqual(state["status"],"NO_VALIDATION_GAIN")
+            self.assertEqual(calls,["validation","validation"])
+
+    def test_shared_adapter_rejects_evaluator_mutation(self):
+        with tempfile.TemporaryDirectory() as d:
+            ev=Path(d)/"eval.py";ev.write_text("original")
+            def invoke(argv,payload,timeout,kind,stage):
+                ev.write_text("changed")
+                return 0,"[]"
+            evaluate,_=command_adapters({"argv":["python",str(ev)],"evaluator_file":str(ev)},invoke)
+            with self.assertRaisesRegex(ValueError,"evaluator changed"):evaluate("validation",0,1)
