@@ -70,3 +70,41 @@ class AdaptiveTest(unittest.TestCase):
                         lambda req:json.dumps([{"candidate":1,"hypothesis":"h","falsifier":"f"}]))
             self.assertEqual(s["status"],"CONFIRMATION_FAILED")
             self.assertIsNone(s["confirmation"])
+
+    def test_tree_cost_and_reused_ablation(self):
+        calls=[];requests=[]
+        cfg={"question":"risk control","candidates":[0,1,2,3],"trials":4,"direction":"min","model_calls":3,
+             "validation_cost_budget":5,"ablation_cost_budget":0,
+             "branches":[{"candidate":0,"parent":None,"cost":1,"components":[]},
+                         {"candidate":1,"parent":0,"cost":1,"components":["A"]},
+                         {"candidate":2,"parent":0,"cost":3,"components":["B"]},
+                         {"candidate":3,"parent":1,"cost":3,"components":["A","B"]}]}
+        def evaluate(split,b,c):
+            calls.append((split,c))
+            return [{"unit":split+"-"+str(i),"baseline":10,"candidate":{0:10,1:9,2:8,3:5}[c]} for i in range(3)]
+        def propose(req):
+            requests.append(req)
+            self.assertEqual(req["available"],[1,2] if len(requests)==1 else [3,2])
+            x=1 if len(requests)==1 else 3
+            return json.dumps([{"candidate":x,"hypothesis":"h","falsifier":"f"}])
+        with tempfile.TemporaryDirectory() as d:
+            s=portfolio(cfg,Path(d)/"run",evaluate,propose)
+            self.assertEqual(s["selected"],3)
+            self.assertEqual(s["validation_cost"],5)
+            self.assertEqual(s["stop_reason"],"validation_cost_budget")
+            self.assertEqual(s["ablations"][0]["diagnosis"],"ablation_cost_budget")
+            self.assertEqual(s["ablations"][1]["analysis"]["median_gain"],"4")
+            self.assertEqual(calls,[("validation",0),("validation",1),("validation",3),("confirmation",3)])
+
+    def test_tree_rejects_cycle_and_aggregate_cost(self):
+        from scripts.experiments.adaptive_study import tree_settings
+        cfg={"question":"q","candidates":[0,1,2],"trials":3,"direction":"min","model_calls":1,
+             "validation_cost_budget":3,"branches":[{"candidate":0,"parent":None,"cost":1,"components":[]},
+               {"candidate":1,"parent":2,"cost":2,"components":["a"]},{"candidate":2,"parent":1,"cost":2,"components":["b"]}]}
+        with self.assertRaisesRegex(ValueError,"cyclic"):tree_settings(cfg,cfg["candidates"])
+        cfg["branches"][1]["parent"]=cfg["branches"][2]["parent"]=0
+        with tempfile.TemporaryDirectory() as d:
+            s=portfolio(cfg,Path(d)/"run",lambda split,b,c:[{"unit":"u","baseline":1,"candidate":1}],
+                        lambda req:json.dumps([{"candidate":x,"hypothesis":"h","falsifier":"f"} for x in (1,2)]))
+            self.assertEqual(s["proposals"][0]["diagnosis"],"batch_cost_exceeds_budget")
+            self.assertEqual(s["evaluator_calls"],1)

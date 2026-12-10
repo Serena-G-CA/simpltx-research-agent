@@ -29,6 +29,7 @@ class ScientificTests(unittest.TestCase):
             self.assertEqual(len(search(db,"risk",["a","b"])),2)
             e.write_text("modified")
             self.assertEqual(search(db,"risk",["a"])[0]["integrity"],"STALE")
+            self.assertEqual(search(db,"risk",["a"],verified_only=True),[])
     def test_publication_chain(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);t=p/"template";t.mkdir()

@@ -34,7 +34,7 @@ def add(db,project,claim,status,evidence):
     finally:
         con.close()
 
-def search(db,query,projects,limit=20):
+def search(db,query,projects,limit=20,verified_only=False):
     if not isinstance(projects,list) or not projects or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",p) for p in projects):
         raise ValueError("explicit project scope required")
     if type(limit) is not int or not 1<=limit<=100:
@@ -52,6 +52,7 @@ def search(db,query,projects,limit=20):
             path=Path(e)
             try: integrity="MATCH" if path.is_file() and digest(path)==h else "STALE"
             except OSError: integrity="UNAVAILABLE"
+            if verified_only and integrity!="MATCH":continue
             rows.append({"id":i,"project":p,"claim":c,"status":s,"evidence":e,"sha256":h,"integrity":integrity,"relevance":relevance})
         return sorted(rows,key=lambda r:(-r["relevance"],-r["id"]))[:limit]
     finally:
@@ -61,8 +62,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("db");s=p.add_subparsers(dest="action",required=True)
     a=s.add_parser("add");a.add_argument("project");a.add_argument("claim");a.add_argument("status");a.add_argument("evidence")
-    q=s.add_parser("search");q.add_argument("query");q.add_argument("--project",action="append",required=True)
+    q=s.add_parser("search");q.add_argument("query");q.add_argument("--project",action="append",required=True);q.add_argument("--verified-only",action="store_true")
     x=p.parse_args()
-    print(json.dumps(add(x.db,x.project,x.claim,x.status,x.evidence) if x.action=="add" else search(x.db,x.query,x.project),ensure_ascii=False,indent=2))
+    print(json.dumps(add(x.db,x.project,x.claim,x.status,x.evidence) if x.action=="add" else search(x.db,x.query,x.project,verified_only=x.verified_only),ensure_ascii=False,indent=2))
 if __name__=="__main__":
     main()
