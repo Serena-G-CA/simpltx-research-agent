@@ -27,3 +27,5 @@ Semantic embedding index operations now live in `research.hybrid_rag` (`--model`
 Consolidated recent DBLP screening into `research.literature_engine --recent`. BM25 builds query-term postings only, preserving score formula and tie order. Validation search samples unique unseen one-coordinate neighbors instead of retrying up to 1000 random proposals. The seeded proposal sequence changes; local exhaustion is not a global optimum. No new runtime dependency.
 
 Added optional `adaptive --portfolio` mode for bounded model-proposed hypothesis batches over operator-approved numeric candidates, matched validation, diagnostic feedback, early stopping and one independent confirmation request. Shared configuration and streaming evaluator fingerprint; old adaptive invocation remains valid.
+
+Extended adaptive portfolio with preapproved research trees, declared-cost frontier planning, matched exploratory ablations, hash-matched scoped memory and optional unified research delivery. Existing flat portfolio remains supported. No new runtime module or dependency.

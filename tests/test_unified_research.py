@@ -58,3 +58,35 @@ class UnifiedTests(unittest.TestCase):
                     self.assertEqual(result["stages"]["candidate"]["status"],"FAILED")
                 self.assertEqual(s.call_count,1)
                 self.assertEqual(g.call_count,2)
+
+    def test_portfolio_to_paper_and_resume(self):
+        from scripts.core.audit import sha256
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);inp=root/"inputs";inp.mkdir();(inp/"data").write_text("fixed")
+            ev=root/"eval.py";ev.write_text("fixture")
+            cfg=root/"config.json";cfg.write_text(json.dumps({"search":{"mode":"portfolio","question":"q","argv":["python",str(ev)],"evaluator_file":str(ev),"candidates":[0,1],"trials":2,"direction":"min","model_calls":1},"model_command":["model"],"experiment_command":["fixture"],"review_models":{"a":["fixture"],"r1":["fixture"],"r2":["fixture"]},"model_id":"a","reviewers":["r1","r2"],"review_rounds":1,"timeout":5}))
+            calls=[]
+            def command(spec,work,request,timeout):
+                p=json.loads(request)
+                if "split" in p:
+                    calls.append(p["split"])
+                    return 0,json.dumps([{"unit":p["split"]+"-1","baseline":2,"candidate":2-p["candidate"]}]),""
+                if spec==["model"]:
+                    return 0,json.dumps([{"candidate":1,"hypothesis":"h","falsifier":"f"}]),""
+                evidence=json.loads(json.loads(p["user"])["evidence"])
+                self.assertEqual(evidence["validation"]["confirmation"]["median_gain"],"1")
+                return 0,json.dumps({"fatal":False,"objections":[],"rationale":"fixture"}),""
+            def draft(c,i,o,*args):
+                ledger=json.loads((i/"simpltx-validation-ledger.json").read_text())
+                self.assertEqual(ledger["selected"],1)
+                self.assertEqual(ledger["confirmation"]["median_gain"],"1")
+                o.mkdir();(o/"draft.md").write_text("Draft")
+                raw=o/"results.csv";raw.write_text("metric,value\\nloss,1")
+                manifest=o/"result.json";manifest.write_text(json.dumps({"outputs":[{"path":"results.csv","sha256":sha256(raw)}]}))
+                return {"status":"DRAFT_READY","draft":"draft.md","stages":{"experiment":{"status":"DONE","result":"result.json","artifacts":{"results.csv":sha256(raw),"result.json":sha256(manifest)}}}}
+            with patch("scripts.core.unified_research.command",side_effect=command),patch("scripts.core.unified_research.draft_run",side_effect=draft):
+                out=root/"run";state=run(cfg,inp,out,True)
+                self.assertEqual(state["status"],"COMPLETE")
+                self.assertEqual(state["artifact_gate"]["status"],"ARTIFACT_CHECK_PASS")
+                run(cfg,inp,out,True,resume=True)
+                self.assertEqual(calls,["validation","validation","confirmation"])

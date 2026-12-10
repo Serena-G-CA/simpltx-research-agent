@@ -115,6 +115,9 @@ def portfolio(config,out,evaluate,propose):
     ablation_limit=config.get("ablation_cost_budget",0)
     if type(ablation_limit) is not int or not 0<=ablation_limit<=5000000:
         raise ValueError("invalid ablation cost budget")
+    confirmation_limit=config.get("confirmation_cost_budget",max(v["cost"] for v in nodes.values()))
+    if type(confirmation_limit) is not int or not 0<=confirmation_limit<=5000000:
+        raise ValueError("invalid confirmation cost budget")
     memory=[]
     if "memory" in config:
         m=config["memory"]
@@ -122,7 +125,7 @@ def portfolio(config,out,evaluate,propose):
     out=Path(out);out.mkdir(parents=True,exist_ok=False,mode=0o700)
     state={"status":"RUNNING","scope":"exploratory competition; operator must isolate independent confirmation",
            "config":config,"trials":[],"proposals":[],"confirmation":None,"model_calls":0,"evaluator_calls":0,
-           "validation_cost":0,"ablation_cost":0,"ablations":[],"memory_context":memory}
+           "validation_cost":0,"ablation_cost":0,"confirmation_cost":0,"ablations":[],"memory_context":memory}
     started=time.monotonic()
     def save():
         state["seconds"]=time.monotonic()-started
@@ -236,6 +239,8 @@ def portfolio(config,out,evaluate,propose):
             row["diagnosis"]="missing_or_ambiguous_control";save();continue
         x=matches[0];row["control"]=x
         if x not in measured:
+            if any(t["candidate"]==x for t in state["trials"]):
+                row["diagnosis"]="prior_failed_pilot";save();continue
             cost=nodes[x]["cost"]
             if state["ablation_cost"]+cost>ablation_limit:
                 row["diagnosis"]="ablation_cost_budget";save();continue
@@ -254,6 +259,9 @@ def portfolio(config,out,evaluate,propose):
         rows=[{"unit":r["unit"],"baseline":control[r["unit"]],"candidate":r["candidate"]} for r in full["rows"]]
         row.update(status="OBSERVED",rows=rows,analysis=paired(rows,direction,0))
         save()
+    if nodes[best[0]]["cost"]>confirmation_limit:
+        return finish("CONFIRMATION_NOT_RUN","confirmation_cost_budget")
+    state["confirmation_cost"]=nodes[best[0]]["cost"]
     state["evaluator_calls"]+=1;save()
     try:
         rows=evaluate("confirmation",baseline,best[0])
@@ -265,6 +273,25 @@ def portfolio(config,out,evaluate,propose):
     except (ValueError,KeyError,TypeError,OSError,RuntimeError,subprocess.SubprocessError) as exc:
         state["error"]=type(exc).__name__
         return finish("CONFIRMATION_FAILED",reason)
+
+def evidence_ledger(study,source):
+    """Derived report view, never a substitute for the original paired rows."""
+    rows=[]
+    for i,t in enumerate(study["trials"]):
+        row={"trial":i,"candidate":t["candidate"],"parent":t["parent"],"diagnosis":t["diagnosis"],
+             "status":"CRASH"}
+        if t["status"]=="OBSERVED":
+            row.update(status="KEEP" if t["diagnosis"]=="new_incumbent" else "DISCARD",
+                       value=float(Fraction(t["analysis"]["median_gain"])),analysis=t["analysis"])
+            if not math.isfinite(row["value"]):raise ValueError("nonfinite display gain")
+        rows.append(row)
+    return {"status":"COMPLETE","split":"validation","direction":"max","metric":"Paired median validation gain",
+            "source_sha256":sha256(Path(source)),"source":"portfolio/study.json",
+            "portfolio_status":study["status"],"selected":study.get("selected"),"stop_reason":study["stop_reason"],
+            "confirmation":study["confirmation"]["analysis"] if study["confirmation"] else None,
+            "ablations":[{k:v for k,v in t.items() if k not in ("rows","control_rows")} for t in study["ablations"]],
+            "costs":{k:study[k] for k in ("validation_cost","ablation_cost","confirmation_cost","model_calls","evaluator_calls")},
+            "trials":rows,"scope":"validation gain display; ablations exploratory; declared costs not actual compute; paired confirmation observation not a certification"}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
