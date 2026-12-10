@@ -84,10 +84,11 @@
       "venue": "CoRL",
       "year": 2025,
       "url": "https://proceedings.mlr.press/v305/seo25a.html",
-      "section": "method",
+      "section": "introduction",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09",
+      "development_record": "development/C-analysis.md"
     },
     {
       "id": "W08",
@@ -120,10 +121,11 @@
       "venue": "CoRL",
       "year": 2025,
       "url": "https://proceedings.mlr.press/v305/wei25a.html",
-      "section": "method",
+      "section": "introduction",
       "split": "development",
-      "status": "metadata_verified",
-      "checked_on": "2026-12-09"
+      "status": "exploratory_comparison",
+      "checked_on": "2026-12-09",
+      "development_record": "development/D-analysis.md"
     }
   ]
 }

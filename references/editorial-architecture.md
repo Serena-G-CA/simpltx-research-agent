@@ -27,6 +27,10 @@ The executable pipeline sends hash-checked bounded excerpts of observed experime
 
 For substantive introductions, identify the decision or scientific object, the information actually available at decision time, and the consequence of error. State the closest method's concrete restriction in its native notation or operational terms when the evidence supplies it. Connect the new technical property to the precise restriction it removes and explain why alternative variants exist (e.g. different regimes, costs or geometry), rather than merely listing them. Separate formal guarantees from empirical corroboration; define population quantities versus realized statistics correctly. A benchmark introduction should identify what a shortcut could accomplish without the target capability and how the task construction rules out that shortcut, if supported by the evidence. Do not add examples, assumptions, citations, numerical outcomes or design differences missing from the fact packet. Record missing facts as a curator limitation, not a writer failure. This is a flexible diagnostic, not a fixed paragraph template.
 
+### Mechanism and assurance boundaries
+
+When a method combines two tools, identify the distinct capability and failure mode of each, then state the interface or mathematical change that makes the combination useful. Distinguish detection, prediction, intervention and recovery. A calibrated proxy is not the target safety event: state what is measured, what is calibrated, the population or regime of the guarantee, and what remains empirical. Do not substitute confidence in a model for a guarantee of system safety. In physical systems, trace a concrete causal chain from observed mismatch to physical consequence and specify where feedback enters the algorithm. If the fact packet lacks the relevant assumptions or exact evidence, keep the guarantee conditional or unresolved.
+
 ## Distinguish paper types
 
 | Type | Central question | Evidence and organization |
