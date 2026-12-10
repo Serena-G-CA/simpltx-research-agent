@@ -11,6 +11,18 @@ Use the section conventions in [writing-style.md](writing-style.md) as the share
 5. **Compression and independent critique.** First cut repeated arguments and unneeded background, then combine compatible sentences, replace inflated phrasing with specific language, and move genuinely supplementary detail to the appendix. Keep the assumptions, uncertainty, exact comparisons and evidence necessary to interpret the central results. Use a target based on the official venue budget rather than a fixed reduction percentage. Freeze a claim inventory before editing and use the revision audit below. Have a separate reader challenge the paper without access to the writer's justifications; report model identities and shared inputs. Review is not an acceptance prediction.
 6. **Submission check.** Verify the current official venue/year/track instructions, anonymity, disclosure, page limits, bibliography, cross-references, accessible figures, and reproducibility. Run existing numerical and LaTeX checks; inspect rendered pages and retain a change ledger. Never turn editorial validation into a scientific certificate.
 
+## Editorial execution contract
+
+Before writing, distinguish the scientific argument from its prose. Maintain a private working brief with audience, decisive question, candidate answer, counterargument, supporting and conflicting observations, and claim boundaries. When a paper is still exploratory, write a research plan rather than inventing a completed story.
+
+Construct a reverse outline after drafting: one distinct scientific job per paragraph, its evidence, and its dependency on adjacent paragraphs. If two paragraphs make the same point, merge them; if a transition assumes a missing lemma or definition, restore the logical bridge. Begin the introduction at the narrowest motivating context that the target reader needs. Explain why the obvious solution fails, rather than treating a literature gap as an argument in itself. Compare alternative narratives against the same frozen facts before choosing the strongest defensible one.
+
+Edit in descending order of consequence: scientific correctness and scope; contribution positioning; section and paragraph order; sentence clarity; formatting. Prefer concrete subjects, precise verbs, and terms introduced before use. Use familiar-to-new information flow; vary sentence length according to mathematical complexity. Use first person where conventional in ML and mathematics; use passive voice when the procedure matters more than its actor. Preserve author register and legitimate hedging. Do not enforce generic word blacklists, target first-person rates, or rewrite technical precision for artificial fluency.
+
+For a theoretical paper, make theorem quantifiers, assumptions, proof strategy, and boundary cases auditable. For empirical ML, bind each main comparison to data split, baseline budget, independent sampling unit, number of runs, uncertainty definition and method, selection protocol, effect size, and compute. Distinguish SD, SE and confidence intervals; state missing fields rather than guessing. For systems and robotics, preserve deployment regime, failure conditions, and simulation versus hardware boundaries. For interdisciplinary work, identify the relevant reporting standard and verify its applicability with the author.
+
+The executable pipeline sends hash-checked bounded excerpts of observed experimental artifacts to analysis, drafting, review and revision, and passes the same recorded evidence to the outer review loop. Partial or undecodable data is explicitly labelled, never represented as complete. Reviewers must challenge unsupported conclusions, even when they read well. Requested experiments keep review unresolved until reconsidered; they must remain within the operator-approved registry. Official venue/year instructions and human semantic verification are still required.
+
 ## Distinguish paper types
 
 | Type | Central question | Evidence and organization |
@@ -37,20 +49,20 @@ The audit checks snapshot identity, exact passage location, one-to-one accountin
 
 Compare baseline and new policy using identical frozen evidence, venue, model, budget and task. Randomize output order and blind at least two independent graders where feasible. Evaluate claim fidelity (hard veto for invented results or changed theorem scope), argument coherence, section function, technical precision, economy, citation support and readability. Report disagreements, negative cases, cost and length. Use separate development and held-out cohorts spanning the paper types above. A mechanical regression test, public exemplar analysis, and blinded model evaluation are distinct evidence types. Do not report improvement scores without actual outputs and grades.
 
-## Source notes (consulted 2026-12-09)
+## Source notes (revisited 2026-12-10)
 
 Independent synthesis; no upstream implementation, templates or prose vendored. Source recommendations are not treated as proof of effectiveness or current venue rules.
 
 | Source | Design insight |
 | --- | --- |
-| [SNL-UCSB paper-writing-skill](https://github.com/SNL-UCSB/paper-writing-skill) | Separate framing, drafting, integration and compression; preserve the argument in editorial review. |
+| [SNL-UCSB paper-writing-skill](https://github.com/SNL-UCSB/paper-writing-skill) | Plan competing narratives and paragraph functions; audit, challenge, repair. |
 | [Ideen-lab AI-research-SKILLs](https://github.com/Ideen-lab/AI-research-SKILLs/tree/main/20-ml-paper-writing) | Combine venue-aware writing and citation checking; verify official rules separately. |
 | [jin-s13 AI Research Writing Skill](https://github.com/jin-s13/ai-research-writing-skill) | Connect source artifacts, scientific claims and the final submission package. |
-| [felixschrimpff academic-writing-skill](https://github.com/felixschrimpff/academic-writing-skill) | Adapt register and section function to the discipline, rather than imposing generic surface markers. |
+| [felixschrimpff academic-writing-skill](https://github.com/felixschrimpff/academic-writing-skill) | Calibrate register by discipline; avoid mechanical suppression of natural academic expression. |
 | [CaseCoding academic-writing-skill](https://github.com/CaseCoding/academic-writing-skill) | Integrate positioning, statistical reporting, reviewer critique and revision. |
 | [K-Dense Scientific Writer](https://github.com/K-Dense-AI/claude-scientific-writer) | Scientific writing should account for domain-specific reporting and disclosure. |
 | [dvdsosa scientific-writing-skills](https://github.com/dvdsosa/scientific-writing-skills) | Keep guidance focused on the relevant phase of scientific communication. |
 | [Stanford technical paper guidance](https://cs.stanford.edu/people/widom/paper-writing.html) | Motivate the specific problem, gap and contribution for a skeptical reader. |
 | [MIT EECS Communication Lab](https://mitcommlab.mit.edu/eecs/commkit/journal-or-conference-paper/) | Plan around the audience, purpose and main messages. |
 | [PLOS Computational Biology: scientific paper in fifteen steps](https://doi.org/10.1371/journal.pcbi.1013505) | Separate scientific reasoning from the presentation order. |
-| [NeurIPS paper checklist](https://neurips.cc/public/guides/PaperChecklist) | Match claims to assumptions, uncertainty, limitations and reproducibility evidence. |
+| [NeurIPS paper checklist](https://neurips.cc/public/guides/PaperChecklist) | Make variability, statistical method, experimental details and compute explicit; align claims with scope. |

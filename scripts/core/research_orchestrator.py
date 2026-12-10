@@ -23,8 +23,8 @@ TASKS={
 "theory":"State assumptions, derivation, unresolved proof obligations and counterexamples.",
 "protocol":"Predeclare evaluation unit, splits, baselines, metrics, selection, uncertainty and stopping rule.",
 "analysis":"Analyze actual experiment artifacts only; distinguish verified quantities from unresolved claims.",
-"draft":"Draft a complete paper in Markdown with explicit limitations, real evidence locators and no invented citations or results. Prefer verified current top-venue work; include foundational exceptions, exact bibliographic metadata and metric directions.",
-"review":"Critically review the draft against protocol, observed results and assumptions; identify fatal issues.",
+"draft":"Form a scientific brief and paragraph argument map from the actual evidence before drafting. Draft a complete paper in Markdown with explicit limitations, real evidence locators and no invented citations or results. Prefer verified current top-venue work; include foundational exceptions, exact bibliographic metadata and metric directions.",
+"review":"Critically review the draft against protocol, observed results and assumptions; identify fatal issues and exact passages. Check claim-to-evidence links and applicable reporting requirements before line editing.",
 "revision":"Return a revised Markdown manuscript with unresolved issues retained. Do not declare submission readiness."
 }
 def load_config(path):
@@ -53,6 +53,43 @@ def command(argv,cwd,payload,timeout):
     if len(p.stdout)>500000 or len(p.stderr)>500000:
         raise ValueError("command output exceeds cap")
     return p.returncode,p.stdout,p.stderr
+
+def observed_evidence(root, state):
+    """Bounded, hash-checked excerpts of actual experiment outputs, not model summaries."""
+    root = Path(root).resolve()
+    stage = state["stages"]["experiment"]
+    if stage["status"] != "DONE":
+        raise ValueError("experiment not complete")
+    manifest_path = (root / stage["result"]).resolve()
+    if not manifest_path.is_relative_to(root) or sha(manifest_path) != stage["artifacts"].get(stage["result"]):
+        raise ValueError("experiment manifest changed")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    rows, remaining = [], 120000
+    for item in manifest["outputs"]:
+        rel = Path(item["path"])
+        p = (root / rel).resolve()
+        if rel.is_absolute() or not p.is_relative_to(root) or not p.is_file():
+            raise ValueError("invalid observed artifact path")
+        expected = item["sha256"]
+        if stage["artifacts"].get(item["path"]) != expected or sha(p) != expected:
+            raise ValueError("observed evidence changed")
+        size = p.stat().st_size
+        record = {"path": item["path"], "sha256": expected, "bytes": size}
+        if p.suffix.lower() not in (".txt", ".md", ".tex", ".csv", ".json", ".jsonl", ".tsv", ".log"):
+            record["coverage"] = "binary_or_unsupported"
+        else:
+            with p.open("rb") as f:
+                raw = f.read(min(40000, remaining))
+            remaining -= len(raw)
+            try:
+                record["text"] = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                record["coverage"] = "not_decodable_preview"
+            else:
+                record["coverage"] = "complete" if len(raw) == size else "prefix_only"
+        rows.append(record)
+    return {"outputs": rows, "scope": "observed bytes, not validated scientific conclusions; absent or partial evidence cannot support new claims"}
+
 
 def run(config_path,inputs,output,allow_model=False,allow_experiment=False,allow_network=False,resume=False,runner=command):
     config_path=Path(config_path).resolve()
@@ -133,15 +170,9 @@ def run(config_path,inputs,output,allow_model=False,allow_experiment=False,allow
                         context["metadata"]=discover(public)
                         context["recent_top_venue_candidates"]=recent_search(public, c["top_venues"]) if c.get("top_venues") else recent_search(public)
                         context["citation_policy"]="Verify official proceedings or publisher, author order, title, year, venue, DOI and passage. Prefer relevant latest papers; candidates are not verified citations."
-                if stage=="analysis":
-                    # Bounded text previews; binary data remains available to the operator.
-                    observed=json.loads(previous["experiment"])["outputs"]
-                    context["observed_text"]={}
-                    for item in observed:
-                        p=output/item["path"]
-                        with p.open("rb") as f:
-                            context["observed_text"][item["path"]]=f.read(40000).decode("utf-8",errors="replace")
-                if stage=="question":
+                if stage in ("analysis", "draft", "review", "revision"):
+                    context["observed_evidence"]=observed_evidence(output,s)
+                if stage in ("question", "draft", "review", "revision"):
                     # Selected local text inputs only; model transmission requires authorization.
                     context["input_previews"]={}
                     for rel in sorted(input_hashes)[:20]:

@@ -7,7 +7,7 @@ from pathlib import Path
 from scripts.core.checkpoint_workflow import run as checkpoint
 from scripts.evaluation.real_paper_eval import freeze
 from scripts.experiments.experiment_search import run as search
-from scripts.core.research_orchestrator import run as draft_run, command
+from scripts.core.research_orchestrator import run as draft_run, command, observed_evidence
 from scripts.experiments.supplements import run as supplements
 from scripts.publication.paper_build import report
 from scripts.publication.quality_gate import gate
@@ -129,6 +129,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         if not source.is_relative_to(w/"draft"):
             raise ValueError("invalid draft path")
         shutil.copyfile(source, w/"draft.md")
+        dump(w/"observed-evidence.json", observed_evidence(w/"draft", state))
         return {"ok": True}
     def call(label, system, user, work):
         reserve("model", "review_or_candidate")
@@ -138,7 +139,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         return stdout
     def review(w, prev):
         ledger = load(prev["validation"]/"search/ledger.json")
-        evidence = json.dumps({"validation":ledger,"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
+        evidence = json.dumps({"validation":ledger,"observed_experiment":load(prev["draft"]/"observed-evidence.json"),"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
         source = (prev["draft"]/"draft.md").read_text()
         result, revised = review_loop(source, evidence, c["model_id"], c["reviewers"],
             lambda l,s,u: call(l,s,u,w), w/"review", c.get("review_rounds",3))
@@ -154,7 +155,7 @@ def run(config, inputs, out, allow=False, network=False, pdf=False, resume=False
         rows = load(prev["supplement"]/"jobs/supplements.json")
         observed = [x for x in rows if x["status"] == "OBSERVED"]
         if observed:
-            evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows,"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
+            evidence = json.dumps({"validation":load(prev["validation"]/"search/ledger.json"),"supplements":rows,"observed_experiment":load(prev["draft"]/"observed-evidence.json"),"candidate_exploratory":load(prev["candidate"]/"candidate.json")})
             source = call(c["model_id"], editorial_system("Revise using observed outputs only; preserve limitations and unresolved objections.", policy), json.dumps({"draft":source,"evidence":evidence,"review":previous}), w)
             result, source = review_loop(source,evidence,c["model_id"],c["reviewers"],lambda l,s,u:call(l,s,u,w),w/"recheck",c.get("review_rounds",3))
         else:
