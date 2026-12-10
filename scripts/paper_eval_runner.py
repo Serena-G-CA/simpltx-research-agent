@@ -2,7 +2,6 @@
 import argparse
 import json
 import subprocess
-import sys
 import time
 from pathlib import Path
 try:
@@ -12,7 +11,7 @@ except ImportError:
     from real_paper_eval import freeze, plan, digest
     from writing_policy import writing_policy
 
-def run(config, packages, output, authorized=False):
+def run(config, packages, output, authorized=False, runner=subprocess.run):
     if not authorized: raise ValueError("explicit provider authorization required")
     packages=Path(packages).resolve(); output=Path(output).resolve()
     if output.is_relative_to(packages) or packages.is_relative_to(output):
@@ -70,9 +69,10 @@ def run(config, packages, output, authorized=False):
             if condition=="skill":
                 system+="\n"+policy
             payload=json.dumps({"system":system,"user":json.dumps(selected)})
-            p=subprocess.run(commands[condition],input=payload,text=True,capture_output=True,timeout=timeout)
+            p=runner(commands[condition],input=payload,text=True,capture_output=True,timeout=timeout)
             if p.returncode or not p.stdout.strip() or len(p.stdout)>500000: raise ValueError("invalid response")
-            target=blind/(bid+".txt");target.write_text(p.stdout)
+            if freeze(packages/paper)!=manifest: raise ValueError("input changed during provider call")
+            target=blind/(bid+".txt");target.write_text(p.stdout,encoding="utf-8")
             row.update(status="AWAITING_GRADING",sha256=digest(target))
         except (ValueError,OSError,subprocess.SubprocessError) as exc:
             row["error_type"]=type(exc).__name__

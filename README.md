@@ -77,10 +77,9 @@ Use `python scripts/research_cli.py hypothesis --help` to propose polynomial con
 | --- | --- |
 | Paper revision and evidence auditing | [Workflow](references/paper-workflow.md) |
 | Literature retrieval and knowledge registry | [Research intelligence](references/research-intelligence.md) |
-| Mathematical verification and counterexamples | [Scientific execution](references/scientific-v019.md) |
+| Mathematical verification and counterexamples | [Scientific execution](references/execution.md) |
 | Isolated experiments and checkpointing | [Execution kernel](references/execution-kernel.md) |
 | Drafting, review and supplementary experiments | [Unified workflow](references/unified-research.md) |
-| Evaluation, cost accounting and publication tools | [Execution guide](references/execution-v018.md) |
 | Paired experimental inference | [Statistical checks](references/paired-inference.md) |
 
 ## Frozen confirmation designs

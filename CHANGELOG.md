@@ -2,23 +2,14 @@
 
 ## 1.1.0
 
-- Automatic rational quadratic SOS construction and independent certificate checking.
-- Adaptive validation selection with one-shot paired confirmation and a synthetic regression example.
+Current research framework: literature-first idea discovery, exact rational proof/counterexample checks, bounded experiments with independent confirmation, checkpointed research, evidence-first writing and claim audit, real-paper benchmark protocols, and evidence-bound publication with PaperFig.
 
-- Exact rational polynomial certificates and nonlinear counterexample search.
-- Unified CLI and local read-only research dashboard.
-- Authorized paper comparison execution with frozen inputs and blind output collection.
-- Live provider scores remain unmeasured; license selection remains pending.
+Current execution paths:
 
+| Retired interface | Current interface |
+| --- | --- |
+| closed_loop.py | python -m scripts.unified_research (same config; new run directory) |
+| evaluation_engine.py | python scripts/research_cli.py paper-run (commands mapping, task.md; see references/execution.md) |
+| publication_pipeline.py | python -m scripts.full_publication (reviewed assets JSON; see references/full-paper.md) |
 
-## 1.0.0
-
-Initial numbered release of the research framework.
-
-- Evidence-linked manuscript revision and checkpointed research workflows.
-- Source retrieval, exact finite counterexample search and private research memory.
-- Budgeted experimental execution, model comparison and publication interfaces.
-- Paired confirmation with exact sign-test inference and Holm adjustment.
-- Regression checks for decision-policy boundaries and paired inference.
-
-Live model comparisons and real publication-toolchain validation remain outstanding.
+The old path-based evaluation adapters require migration to system/user JSON. The old single-figure publication spec must be replaced by evidence-linked assets with screened references and actual CSV sources where applicable. Prior runs and Git history are not rewritten. No live provider superiority, real publication quality or venue compliance is certified. Redistribution license remains undesignated.

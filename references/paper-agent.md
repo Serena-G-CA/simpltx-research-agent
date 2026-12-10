@@ -12,4 +12,4 @@ Ten stages: question, literature, method, theory, protocol, experiment, analysis
 
 Additional modules: retrieval_benchmark.py measures recall, truncated MRR and nDCG on 12 authored development cases; citation_graph.py accepts local OpenAlex work objects with referenced_works; reasoning_engine.py generates explicit unresolved obligations. formal/Seeds.lean contains three elementary proof seeds, not formalizations of the 100-card catalog. Run the trusted Lean compiler explicitly; inspect axiom reports. No live model comparison or verified novelty claim is made.
 
-For a separate, optional bounded validation-search, multi-model review and LaTeX report wrapper see references/closed-loop.md. Its top-level execution is not resumable.
+For checkpointed validation-search, multi-model review, named supplements and an escaped exploratory report, use references/unified-research.md.
