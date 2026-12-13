@@ -36,3 +36,7 @@ Record the status separately: PROPOSED, DESIGN_CHECKED, EXPLORATORY_PILOT, indep
 ## Learning loop
 
 For benchmark-paper reconstruction, use the existing idea benchmark development/holdout split. Freeze a problem-only proposed task, metric, shortcut control and validation protocol before revealing the paper. Compare with the published design and valid alternatives; record one transferable lesson and an independent fresh test. Do not copy published test items or expose private holdouts.
+
+### Mechanism transfer from real benchmarks
+
+Use the [eight-paper development track](../evals/benchmark-innovation/README.md) and its source-linked mechanism cards. For applicable gaps, explicitly check: executable acceptance plus preserved invariants; same-scenario metric tradeoffs and uncovered cells; interactive trajectories under matched interfaces; capability and metric sensitivity; source/time isolation and regime labels; expert label validity; paired benchmark revision and prompt stability; and dated task/scorer versions with comparable anchors. These are conditional design patterns, not universal requirements. Record the selected pattern, limits and independent falsifier. Never claim a source-aware exercise is blind or that a planned test ran.
