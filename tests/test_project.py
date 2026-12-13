@@ -65,3 +65,16 @@ class ProjectTests(unittest.TestCase):
         transition(self.state, "a", "DONE", "reviewed", ["report.txt"])
         with self.assertRaises(ValueError):
             transition(self.state, "a", "RUNNING", "restart")
+
+    def test_long_dependency_chain(self):
+        tasks = [{"id": str(i), "objective": "check", "acceptance": "report",
+                  "depends_on": [str(i - 1)] if i else []} for i in range(2000)]
+        validate_plan({"goal": "chain", "tasks": tasks})
+        tasks[0]["depends_on"] = ["1999"]
+        with self.assertRaisesRegex(ValueError, "dependency cycle"):
+            validate_plan({"goal": "chain", "tasks": tasks})
+
+    def test_self_dependency(self):
+        self.plan["tasks"][0]["depends_on"] = ["a"]
+        with self.assertRaisesRegex(ValueError, "dependency cycle"):
+            validate_plan(self.plan)

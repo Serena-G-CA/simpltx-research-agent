@@ -5,6 +5,7 @@ import os
 import re
 import tempfile
 from datetime import datetime, timezone
+from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 
 from scripts.core.audit import sha256
@@ -54,16 +55,12 @@ def validate_plan(plan):
         if not isinstance(deps, list) or not all(isinstance(x, str) for x in deps) or len(set(deps)) != len(deps):
             raise ValueError("invalid dependencies")
     graph = {t["id"]: t.get("depends_on", []) for t in tasks}
-    remaining = set(ids)
-    resolved = set()
     if any(d not in ids for deps in graph.values() for d in deps):
         raise ValueError("unknown dependency")
-    while remaining:
-        ready = {tid for tid in remaining if set(graph[tid]) <= resolved}
-        if not ready:
-            raise ValueError("dependency cycle")
-        remaining -= ready
-        resolved |= ready
+    try:
+        TopologicalSorter(graph).prepare()
+    except CycleError as exc:
+        raise ValueError("dependency cycle") from exc
 
 def write_state(path, state):
     # Atomic replacement for interruption safety, not a multi-writer lock.
