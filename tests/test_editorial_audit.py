@@ -134,3 +134,8 @@ class EditorialAuditTests(unittest.TestCase):
         self.before.write_bytes(self.before.read_bytes() + b"\n" + entry["quote"].encode())
         self.inventory["baseline_sha256"] = digest(self.before.read_bytes())
         self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_partially_overlaps_mapped_passage(self):
+        entry = self.add_new_claim()
+        entry["quote"] = "80%.\nLatency"
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
