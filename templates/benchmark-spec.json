@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "question": "Synthetic fixture: distinguish a shortcut from evidence checking",
+  "construct": "Correctness under a changed evidence state",
+  "gap": "Toy illustration only; no verified research gap",
+  "falsifier": "Shortcut and strong control have indistinguishable behavior in the illustrative pilot",
+  "population": "Artificial binary cases only",
+  "sampling": "Handwritten fixture; not representative",
+  "independent_unit": "case family",
+  "budget": "One fixed attempt per case and model",
+  "scoring_rule": "Binary correctness, computed from an independent label",
+  "failure_rule": "Retain failed attempts; no score imputation",
+  "leakage_review": "Fixture only; real semantic overlap review required",
+  "confirmation_plan": "Independent curator and private family-level confirmation required before claims",
+  "data_rights": "Synthetic fixture; review actual data permissions",
+  "countersearch": "NOT_RUN for this fixture; replace with actual countersearch",
+  "closest_work": [
+    {
+      "source": "Synthetic illustration (not a publication)",
+      "locator": "fixture description",
+      "limitation": "Toy control",
+      "difference": "Illustrates a changed state"
+    }
+  ],
+  "primary_metric": "correct",
+  "metrics": [
+    {
+      "id": "correct",
+      "direction": "higher",
+      "min": 0,
+      "max": 1,
+      "definition": "Binary correct label",
+      "gaming_test": "Test shortcut on changed state"
+    }
+  ],
+  "models": [
+    {
+      "id": "simple",
+      "role": "simple",
+      "version": "toy-1",
+      "protocol": "One attempt"
+    },
+    {
+      "id": "strong",
+      "role": "strong",
+      "version": "toy-1",
+      "protocol": "One attempt"
+    },
+    {
+      "id": "shortcut",
+      "role": "shortcut",
+      "version": "toy-1",
+      "protocol": "One attempt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "dev",
+      "family": "toy-dev",
+      "split": "development",
+      "slice": "stable",
+      "source": "synthetic fixture",
+      "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "p1",
+      "family": "toy-p1",
+      "split": "pilot",
+      "slice": "changed",
+      "source": "synthetic fixture",
+      "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "id": "p2",
+      "family": "toy-p2",
+      "split": "pilot",
+      "slice": "stable",
+      "source": "synthetic fixture",
+      "input_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ]
+}

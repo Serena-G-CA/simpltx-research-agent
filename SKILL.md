@@ -38,6 +38,10 @@ For major revisions, read [research-reasoning.md](references/research-reasoning.
 
 Read only task-relevant guides. For repeated revisions retain exact source versions, claim/evidence locators, open issues and context ranges; reopen sources if disputed or changed. Never assume a summary covers unread material. Use templates/claim-ledger.csv and templates/revision-notes.md when useful.
 
+## Benchmark discovery and innovation
+
+When a scientific question may expose an evaluation gap, follow [benchmark-innovation.md](references/benchmark-innovation.md). Compare reuse, extension and new benchmark design; require primary-source countersearch, falsifiable construct, shortcut controls, family-aware splits, frozen scoring, real pilot evidence and independent confirmation. Use `python scripts/research_cli.py benchmark-design` for design and pilot checks. Do not treat a new dataset, metric, structural check or synthetic fixture as proof of novelty or validity.
+
 ## Benchmark-driven improvement
 
 For idea reconstruction use [idea-reconstruction.md](references/idea-reconstruction.md), [idea-reasoning.md](references/idea-reasoning.md) and `scripts/evaluation/idea_benchmark.py`. Freeze problem-only predictions before reveal and preserve alternatives and leakage limitations. For scientific writing use [writing benchmark](evals/writing/README.md) and `scripts/evaluation/writing_benchmark.py`: separate fact-only writer input, original text and independent graders; compare matched base/skill calls with the actual editorial policy. Learn from development failures, not private holdouts. Registration, public abstract reconstruction and synthetic tests are not independent discovery or evidence of improvement.
