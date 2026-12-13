@@ -10,7 +10,8 @@ class BenchmarkLearningTests(unittest.TestCase):
         path = ROOT / "evals/benchmark-innovation/mechanism-notes.json"
         entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
         expected = {"swe-bench", "helm", "agentbench", "big-bench", "gift-eval",
-                    "gpqa", "mmlu-pro", "livebench"}
+                    "gpqa", "mmlu-pro", "livebench", "fire-bench", "tau2-bench",
+                    "scienceagentbench", "tau-bench", "helmet", "nolima", "wilds", "checklist"}
         self.assertEqual(len(entries), len(expected))
         self.assertEqual({e["id"] for e in entries}, expected)
         for e in entries:
