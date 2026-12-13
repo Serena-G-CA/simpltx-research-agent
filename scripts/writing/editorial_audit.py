@@ -101,8 +101,13 @@ def audit(baseline, revised, inventory, mapping, evidence_root):
         if isinstance(quote, str):
             if quote and quote in before:
                 errors.append(key + ": new claim passage already occurs in baseline")
-            if any(quote in previous or previous in quote for previous in seen_after if previous):
-                errors.append(key + ": new claim overlaps a mapped passage")
+            start = after.find(quote)
+            if start >= 0 and quote:
+                for previous in seen_after:
+                    pos = after.find(previous)
+                    if previous and pos >= 0 and start < pos + len(previous) and pos < start + len(quote):
+                        errors.append(key + ": new claim overlaps a mapped passage")
+                        break
             seen_after.add(quote)
         reason = item.get("reason")
         if not isinstance(reason, str) or not reason.strip():
