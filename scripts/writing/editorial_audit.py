@@ -8,11 +8,14 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 def unique(text, quote):
-    return isinstance(quote, str) and bool(quote.strip()) and text.count(quote) == 1
+    if not isinstance(quote, str) or not quote.strip():
+        return False
+    start = text.find(quote)
+    return start >= 0 and text.find(quote, start + 1) == -1
 
-def index(rows):
-    if not isinstance(rows, list) or not rows:
-        raise ValueError("nonempty claims list required")
+def index(rows, *, allow_empty=False):
+    if not isinstance(rows, list) or (not rows and not allow_empty):
+        raise ValueError("claims list required (nonempty for baseline claims)")
     result = {}
     for row in rows:
         key = row["id"]
@@ -21,12 +24,33 @@ def index(rows):
         result[key] = row
     return result
 
+def check_evidence(key, item, root, cache, errors):
+    evidence = item.get("evidence")
+    if not isinstance(evidence, list) or not evidence:
+        errors.append(key + ": missing evidence")
+        evidence = []
+    for entry in evidence:
+        rel = Path(entry["path"])
+        path = (root / rel).resolve()
+        if rel.is_absolute() or not path.is_relative_to(root) or not path.is_file():
+            errors.append(key + ": invalid evidence path")
+            continue
+        if path not in cache:
+            raw = path.read_bytes()
+            cache[path] = (digest(raw), raw.decode("utf-8"))
+        sha, body = cache[path]
+        if sha != entry["sha256"] or not unique(body, entry["quote"]):
+            errors.append(key + ": evidence snapshot or exact passage mismatch")
+
 def audit(baseline, revised, inventory, mapping, evidence_root):
     root = Path(evidence_root).resolve()
     original, edited = Path(baseline).read_bytes(), Path(revised).read_bytes()
     before, after = original.decode("utf-8"), edited.decode("utf-8")
     expected, actual = index(inventory["claims"]), index(mapping["claims"])
+    additions = index(mapping.get("new_claims", []), allow_empty=True)
     errors, review = [], []
+    for key in sorted(additions.keys() & (expected.keys() | actual.keys())):
+        errors.append(key + ": new claim ID conflicts with existing claim")
     if digest(original) != inventory["baseline_sha256"]:
         errors.append("baseline snapshot mismatch")
     if digest(edited) != mapping["revised_sha256"]:
@@ -46,22 +70,7 @@ def audit(baseline, revised, inventory, mapping, evidence_root):
             errors.append(key + ": missing, ambiguous or reused baseline passage")
         if isinstance(quote, str):
             seen_before.add(quote)
-        evidence = item["evidence"]
-        if not isinstance(evidence, list) or not evidence:
-            errors.append(key + ": missing evidence")
-            evidence = []
-        for entry in evidence:
-            rel = Path(entry["path"])
-            path = (root / rel).resolve()
-            if rel.is_absolute() or not path.is_relative_to(root) or not path.is_file():
-                errors.append(key + ": invalid evidence path")
-                continue
-            if path not in cache:
-                raw = path.read_bytes()
-                cache[path] = (digest(raw), raw.decode("utf-8"))
-            sha, body = cache[path]
-            if sha != entry["sha256"] or not unique(body, entry["quote"]):
-                errors.append(key + ": evidence snapshot or exact passage mismatch")
+        check_evidence(key, item, root, cache, errors)
         if key not in actual:
             continue
         decision = actual[key]
@@ -85,10 +94,26 @@ def audit(baseline, revised, inventory, mapping, evidence_root):
             if not reason.strip():
                 errors.append(key + ": changed claim requires a reason")
             review.append(key)
+    for key, item in additions.items():
+        quote = item["quote"]
+        if not unique(after, quote) or quote in seen_after:
+            errors.append(key + ": missing, ambiguous or reused new claim passage")
+        if isinstance(quote, str):
+            if quote and quote in before:
+                errors.append(key + ": new claim passage already occurs in baseline")
+            if any(quote in previous or previous in quote for previous in seen_after if previous):
+                errors.append(key + ": new claim overlaps a mapped passage")
+            seen_after.add(quote)
+        reason = item.get("reason")
+        if not isinstance(reason, str) or not reason.strip():
+            errors.append(key + ": new claim requires a reason")
+        check_evidence(key, item, root, cache, errors)
     return {"status": "BLOCKED" if errors else "STRUCTURAL_PASS",
             "errors": errors, "changed_claims_for_semantic_review": review,
             "tracked_claims": len(expected),
-            "scope": "literal provenance and inventory accounting only; coverage, new claims and entailment require review"}
+            "new_claim_inventory_declared": "new_claims" in mapping,
+            "new_claims_for_semantic_review": sorted(additions),
+            "scope": "literal provenance and inventory accounting only; undeclared claims, coverage and entailment require review"}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
