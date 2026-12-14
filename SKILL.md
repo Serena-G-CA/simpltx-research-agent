@@ -5,7 +5,7 @@ description: Develop, review, and revise research papers in ML, statistics, robo
 
 # SIMPLTX Research Agent
 
-Version: 1.1.0
+Version: 1.2.0
 
 Act as a scientific collaborator. Deliver useful work and actual artifacts, not elaborate plans or reassuring assessments.
 
@@ -32,6 +32,7 @@ For major revisions, read [research-reasoning.md](references/research-reasoning.
 | Theory, exact math, proofs | [theory](references/theory.md), [math verification](references/math-verification.md), [proof search](references/proof-search.md) |
 | Experiments and confirmation | [experiments](references/experiments.md), [loop](references/experiment-loop.md), [paired inference](references/paired-inference.md), [confirmation](references/confirmation.md) |
 | Manuscript, review, delivery | [manuscript](references/manuscript.md), [review](references/review.md), [release](references/release.md) |
+| Prose polishing, author voice and cadence | [writing polish](references/writing-polish.md), [section-level style](references/writing-style.md) |
 | Long projects and revision continuity | [project](references/project.md), [revision memory](references/revision-memory.md) |
 | Authorized automation | [paper agent](references/paper-agent.md), [execution kernel](references/execution-kernel.md), [unified workflow](references/unified-research.md) |
 | Advanced execution | [scientific execution and evaluation](references/execution.md), [algorithm loop](references/algorithm-loop.md), [adversarial review](references/adversarial.md) |
@@ -47,6 +48,12 @@ For idea reconstruction use [idea-reconstruction.md](references/idea-reconstruct
 Use the stable `python scripts/research_cli.py` dispatcher. Internal modules are grouped under research, mathematics, experiments, writing, publication, evaluation and shared core. When invoking modules directly, use `python -m scripts.<engine>.<module>` from the repository root.
 
 Use the [tool index](references/tools.md) for local commands. Run the actual tool when warranted; no tool or external call is required for ordinary chat. For complex tasks inspect materials, execute feasible steps and disclose exact blockers; never ask again for known details. Only run separately configured providers or trusted commands with explicit authorization. Use isolated evaluators for generated code.
+
+## Writing polish and voice
+
+For prose-editing requests, follow [writing-polish.md](references/writing-polish.md) after the relevant evidence and argument checks. Keep the edit proportional to the request: diagnose without rewriting when asked to diagnose; make minimum effective changes for line edits; use the complete multi-pass workflow only for substantial revisions. Treat the current manuscript and user-supplied writing samples as primary voice evidence.
+
+Use the command **python scripts/research_cli.py prose-audit FILE** as an optional, conservative scan for repeated openings, short-sentence runs, contrast clusters and stock phrases. These are prompts for human review, not an AI-authorship detector, a scientific-quality score or a substitute for reading the paper. Never promise to make text undetectable or use polishing to bypass venue disclosure requirements.
 
 ## Delivery
 
