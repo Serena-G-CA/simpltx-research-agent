@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.2.0
+
+Added a research-native prose-polishing workflow adapted from the focused writing methods in msimchowitz/writing-skills. The new guide separates argument repair, semantic precision, voice and cadence, global paragraph transitions, and evidence-preserving final checks. Added a dependency-free prose diagnostics command and regression tests. Diagnostics are review prompts only; they do not classify authorship, score quality or rewrite claims. No runtime dependencies added. Third-party attribution and applicable MIT notices are recorded separately.
+
+
 ## 1.1.0
 
 Current research framework: literature-first idea discovery, exact rational proof/counterexample checks, bounded experiments with independent confirmation, checkpointed research, evidence-first writing and claim audit, real-paper benchmark protocols, and evidence-bound publication with PaperFig.
