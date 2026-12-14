@@ -49,9 +49,9 @@ class ProseDiagnosticsTests(unittest.TestCase):
 
     def test_clear_academic_paragraph_is_not_flagged(self):
         text = (
-            "A paired design estimates the difference under matched conditions. "
-            "We report the median effect and its bootstrap interval. "
-            "The interval excludes zero in this dataset."
+            "A paired design estimates the difference under matched experimental conditions. "
+            "We report the median effect together with its bootstrap confidence interval. "
+            "The resulting interval excludes zero under the prespecified evaluation protocol."
         )
         self.assertEqual(diagnose(text), [])
 
