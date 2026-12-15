@@ -42,7 +42,7 @@ Add another --project explicitly for cross-project retrieval. Stored status is o
 Install draw-paper-figures separately from a reviewed pinned revision. For full manuscripts use full-paper.md and scripts.publication.full_publication; it verifies screened citation records, renders evidence-linked figures, builds tables from frozen CSV and assembles a trusted official template. Use isolated local TeX with shell escape disabled. The separate publication_bridge primitives remain for rendering and source assembly, not an alternative complete publication pipeline:
 
 ```sh
-python -m scripts.publication.publication_bridge figure spec.json figure-output --paperfig /absolute/paperfig --allow-render
+python -m scripts.publication.publication_bridge figure spec.json figure-output --allow-render
 python -m scripts.publication.publication_bridge paper official-template body.tex paper-output --venue ICML
 ```
 

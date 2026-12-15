@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paperfig-token" content="__SESSION_TOKEN__"><title>PaperFig Studio</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #24323b;
+  --muted: #586771;
+  --line: #d9e0e3;
+  --accent: #315d68;
+  --accent-soft: #e5eff0;
+  --surface: #f3f5f6;
+  --paper: #fff;
+  --radius: 7px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.55 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--surface); }
+header { background: var(--paper); padding: 17px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 38px; height: 38px; flex: none; }
+h1 { font-size: 20px; font-weight: 650; letter-spacing: -.65px; line-height: 1.2; margin: 0 0 3px; }
+h1 span { color: var(--muted); font-weight: 400; }
+h2 { font-size: 14px; letter-spacing: -.15px; font-weight: 650; margin: 0 0 13px; padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 12px; margin: 15px 0 5px; }
+small, .muted { color: var(--muted); font-size: 12px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); border-radius: 5px; background: var(--paper); padding: 7px 11px; cursor: pointer; font-weight: 500; line-height: 1.35; transition: background .14s, border-color .14s; }
+button:hover:not(:disabled) { background: #edf2f3; border-color: #a9b9be; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: #254c56; border-color: #254c56; }
+button:disabled { opacity: .45; cursor: default; }
+:where(button,input,select,textarea,summary):focus-visible { outline: 2px solid #487e8a; outline-offset: 2px; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 5px; background: #fcfdfd; padding: 8px; min-width: 0; }
+input[type=color] { padding: 3px; height: 32px; }
+input[type=checkbox] { width: auto; accent-color: var(--accent); }
+input[type=range] { accent-color: var(--accent); padding: 0; }
+input[type=file] { font-size: 11px; }
+textarea { resize: vertical; min-height: 70px; }
+label { font-size: 11.5px; font-weight: 600; display: block; margin-top: 10px; }
+label input, label select, label textarea { margin-top: 4px; font-weight: 400; }
+main { display: grid; grid-template-columns: minmax(240px, 292px) minmax(0, 1fr) minmax(235px, 280px); gap: 14px; padding: 14px 20px 24px; align-items: start; max-width: 1920px; margin: auto; }
+section { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; min-width: 0; }
+.row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar button { font-size: 12px; padding: 6px 9px; }
+.toolbar label { display: flex; gap: 6px; align-items: center; }
+.toolbar input[type=range] { width: 76px; }
+.canvas { min-height: 440px; max-height: 72vh; overflow: auto; background-color: #e9eef0; background-image: radial-gradient(#b8c6cd 0.65px, transparent 0.65px); background-size: 16px 16px; border: 1px solid #ccd6db; border-radius: 5px; display: flex; align-items: flex-start; justify-content: safe center; padding: 26px; }
+.figure-stage { position: relative; flex: none; line-height: 0; }
+.figure-stage svg { display: block; }
+.reference-overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.reference-overlay[hidden] { display: none; }
+.canvas svg { background: #fff; box-shadow: 0 2px 12px #253b451c, 0 0 0 1px #cbd4d9; flex-shrink: 0; height: auto; touch-action: none; }
+.canvas [data-node] { cursor: move; }
+.canvas [data-edge] { cursor: pointer; }
+.canvas .selected { filter: drop-shadow(0 0 1px #487e8a); }
+.canvas .selected>rect:first-child, .canvas .selected>polygon:first-child, .canvas .selected>path:first-child { stroke: #217689; stroke-width: 1.5; }
+.canvas .selected>polyline { stroke: #217689; }
+.message { padding: 9px 15px; margin: 12px 20px 0; border: 1px solid #d0e0e3; border-radius: 5px; background: var(--accent-soft); color: #315560; white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { background: #f8eae6; border-color: #e7c6bc; color: #842e2a; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 11.5px/1.55 ui-monospace, monospace; background: #f5f7f8; padding: 10px; border: 1px solid #e5e9eb; border-radius: 5px; max-height: 330px; overflow: auto; }
+details { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-size: 12px; font-weight: 600; }
+#source { min-height: 180px; }
+#spec { min-height: 160px; font-family: ui-monospace, monospace; font-size: 11px; }
+#evidence { min-height: 65px; }
+#inspector:empty:after { content: "Select a node or arrow in the canvas."; color: var(--muted); display: block; padding: 18px 0; }
+@media (max-width: 1150px) { main { grid-template-columns: 260px minmax(0, 1fr); } #properties { grid-column: 1 / -1; } }
+@media (max-width: 720px) { main { display: flex; flex-direction: column; padding: 10px; } header { padding: 14px; } .message { margin: 10px 10px 0; } section { width: 100%; } .canvas { min-height: 300px; padding: 14px; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+</style></head><body>
+<header><div class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="7" fill="#315d68"/><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M10 10H22V30H10Z M14 15H18 M14 19H18 M14 23H18 M22 20H30"/><circle cx="30" cy="20" r="3" fill="#315d68"/></g></svg><div><h1>PaperFig <span>Studio</span></h1><div class="muted">Scientific vector editor · local workspace</div></div></div><div class="row"><button id="demo">Open demo</button><button id="load">Open project</button><button id="save">Save project</button><button id="export" class="primary">Export bundle</button><input id="projectFile" type="file" accept=".json" hidden></div></header>
+<div id="status" class="message" role="status">Start with a manuscript or try the synthetic demo. No model request is made until you explicitly authorize it.</div>
+<main>
+<section><h2>Manuscript &amp; brief</h2>
+<label>Import PDF, DOCX, TXT, MD or TeX<input type="file" id="manuscript" accept=".pdf,.docx,.txt,.md,.tex"></label>
+<label>Relevant manuscript text<textarea id="source" placeholder="Paste abstract and methods. Evidence references use extracted line numbers."></textarea></label>
+<label>Target venue<input id="venue" value="ICML" placeholder="e.g. ICML, NeurIPS, RAL"></label>
+<div class="two"><label>Insertion width (pt)<input id="width" type="number" min="72" max="1200" step=".1" value="360"></label><label>Paper profile / palette<select id="palette"><option>architecture</option><option>audit</option><option>control</option><option>multimodal</option><option>agent</option><option>theory</option><option>teaser</option><option>classic</option><option>monochrome</option></select></label></div>
+<div class="row"><button id="natureSingle">89 mm</button><button id="natureDouble">183 mm</button><button id="brief">Check venue</button><button id="redesign">Apply brief &amp; relayout</button></div>
+<label>Figure type<select id="figureType"><option>method overview</option><option>architecture</option><option>training/inference</option><option>audit protocol</option><option>control loop</option><option>experimental workflow</option><option>theoretical mechanism</option><option>custom</option></select></label>
+<label>Specific requirements<textarea id="requirements" placeholder="Column width, notation, emphasis, layout, journal instructions…"></textarea></label>
+<div id="policy" class="muted"></div>
+<label><input type="checkbox" id="consent"> I authorize sending this manuscript and brief to my configured model provider. Unpublished content may be sensitive; check provider terms.</label>
+<div class="row" style="margin-top:8px"><button class="primary" id="generate">Generate draft</button><button id="prompt">Copy planner prompt</button></div>
+<details><summary>Manual / Agent JSON specification</summary><p class="muted">Use the v1 schema from the repository or paste an Agent-generated spec. Match width exactly. Applying a spec resets geometry. Imported origin is not automatically certified.</p><textarea id="spec" spellcheck="false" placeholder="Paste figure-v1 JSON"></textarea><button id="apply">Apply spec &amp; layout</button></details>
+<details><summary>Numbered source lines</summary><pre id="lines">No source yet.</pre></details>
+</section>
+<section><h2>Figure canvas</h2>
+<div class="toolbar"><button id="addNode">+ Node</button><button id="addEdge">+ Arrow</button><button id="remove">Delete selected</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="relayout">Auto layout</button><button id="fitZoom" title="Fit figure width in workspace">Fit width</button><button id="audit" class="primary">Run audit</button><label style="margin:0">Zoom <input id="zoom" type="range" min="10" max="400" value="140"></label><label style="margin:0">Snap (pt)<input id="snap" type="number" min=".1" max="20" step=".1" value=".5" style="width:65px"></label></div>
+<details><summary>Reference image · local visual comparison</summary>
+<p class="muted">Crop an authorized reference to its figure boundary. Compare against your own editable figure; the screenshot is a temporary guide, never part of the export.</p>
+<label>Reference PNG, JPEG or WebP<input type="file" id="referenceFile" accept="image/png,image/jpeg,image/webp"></label>
+<div class="row"><label><input type="checkbox" id="referenceVisible" checked> Show overlay</label><label style="flex:1">Opacity (%)<input id="referenceOpacity" type="range" min="0" max="100" value="45"></label><button id="referenceClear" type="button">Clear reference</button></div>
+<small id="referenceInfo" role="status">No reference loaded.</small></details>
+<div class="canvas" id="canvas"><div class="muted">Generate or load an editable figure.</div></div>
+<div class="row" style="justify-content:space-between;margin-top:6px"><small id="dimensions">Physical page dimensions appear here</small><small>Drag nodes · select arrows · precise properties at right</small></div>
+<details open><summary>Live geometry warnings</summary><pre id="warnings">No figure yet.</pre></details>
+<details><summary>Full publication &amp; evidence audit</summary><pre id="report">Run audit after edits.</pre></details>
+</section>
+<section id="properties"><h2>Precision inspector</h2>
+<div class="two"><label>Height (pt)<input id="height" type="number" min="24" max="2000" step=".1"></label><label>Phase font (pt)<input id="phaseFont" type="number" min="3" max="32" step=".1"></label></div>
+<button id="applyPage" style="margin-top:6px">Apply canvas settings</button>
+<label>Figure title<input id="title"></label><label>Caption<textarea id="caption"></textarea></label><button id="applyCaption" style="margin-top:5px">Apply title / caption</button>
+<label>Select element<select id="selection"><option value="">—</option></select></label>
+<div id="inspector"></div>
+<details><summary>Export options</summary><label>PNG resolution (DPI)<select id="dpi"><option>300</option><option selected>600</option><option>1200</option></select></label><p class="muted">ZIP includes editable SVG, project JSON (including manuscript text), caption, evidence map, audit and PDF/PNG when Inkscape is installed. Review audit.json before submission.</p></details>
+</section></main><script src="/studio.js"></script></body></html>

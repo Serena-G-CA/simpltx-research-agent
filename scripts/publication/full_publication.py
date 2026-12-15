@@ -15,7 +15,7 @@ from scripts.publication.latex_check import check, strip_comments, COMMAND, form
 from scripts.core.checkpoint_workflow import snapshot
 from scripts.publication.official_template import verify_styles
 
-def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=False):
+def run(template, body, assets, out, venue, paperfig=None, allow=False, compile_pdf=False):
     if not allow:
         raise ValueError("explicit trusted local rendering/build authorization required")
     template,body,assets,out=map(lambda p:Path(p).resolve(),(template,body,assets,out))
@@ -98,7 +98,7 @@ def run(template, body, assets, out, venue, paperfig, allow=False, compile_pdf=F
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("template","body","assets","out"):p.add_argument(k)
-    p.add_argument("--venue",required=True);p.add_argument("--paperfig",required=True)
+    p.add_argument("--venue",required=True);p.add_argument("--paperfig",help="override bundled PaperFig")
     p.add_argument("--allow-trusted-build",action="store_true");p.add_argument("--compile-pdf",action="store_true")
     a=p.parse_args()
     result=run(a.template,a.body,a.assets,a.out,a.venue,a.paperfig,a.allow_trusted_build,a.compile_pdf)

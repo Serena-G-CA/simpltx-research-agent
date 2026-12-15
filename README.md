@@ -33,6 +33,18 @@ python -m unittest discover -s tests -v
 
 **Requirements:** Python 3.10+. Local checks use the standard library; external providers, isolated evaluators, LaTeX and optional integrations require separate setup. For paper revision, provide the manuscript/source, evidence, target venue and authorized experiment budget.
 
+## Manuscript editing and figures
+
+```bash
+python -m scripts.research_cli polish body.md revision
+python -m scripts.research_cli figure validate examples/figure.json
+python -m scripts.research_cli figure render examples/figure.json --out diagram --layout auto
+```
+
+Use your own English manuscript and a fresh revision directory. Compare the proposed draft with the original using the line edits, claim flags and before/after diagnostics in `review.json`. See the [editing guide](references/writing-polish.md).
+
+PaperFig is bundled. The synthetic training example demonstrates a method diagram. Rendering needs Graphviz and PDF font inspection needs Poppler. Install Times New Roman for the default profile. Inspect `audit.json` and the editable SVG and PDF before publication. The [paper builder](references/full-paper.md) checks evidence and blocks unresolved figure issues.
+
 ## Capabilities
 
 | Research stage | What it does | Guide |

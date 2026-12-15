@@ -64,3 +64,5 @@ For reviewer responses and final abstract closure, follow [rebuttal-polish.md](r
 ## Delivery
 
 Lead with the requested result, revised artifact or decisive finding. Explain major objections, the evidence needed to repair them and unresolved limitations. Re-read changed passages against their original evidence before delivery. Use the paper's language for manuscript text and the user's language for discussion. Keep figures legible and informative. Provide actual verified paths, a concise change log and checks that really ran. No arbitrary scores or acceptance probabilities unless requested (then distinguish estimates from measured results). Never promise background work or claim unavailable artifacts exist.
+
+For English line edits, use `polish` to propose changes and inspect review.json before accepting them. Follow [writing-polish.md](references/writing-polish.md) for argument and caption review. Use the bundled `figure` command for PaperFig specifications and [full-paper.md](references/full-paper.md) for evidence-bound builds. Report unresolved font or layout issues.

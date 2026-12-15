@@ -124,3 +124,9 @@ The optional prose-audit command flags a small set of potentially repetitive pat
 For diagnosis-only requests, return the locations, the specific reader problem and a concise repair direction without rewriting. For ordinary polishing, return the complete revised text and a short account of the important edits. For major revisions, summarize structural changes, evidence-sensitive changes and unresolved issues. When editing a file, report the exact verified path and preserve the original unless the user explicitly requests an in-place replacement.
 
 Never claim that a rewrite is human-written, undetectable, scientifically validated or venue-compliant merely because it reads more naturally or passes a local check.
+
+## Review a proposed edit alongside the figures
+
+Run `python -m scripts.research_cli polish body.md revision` on English prose. Review the draft and line-level edits against the original. The rules shorten common phrases and flag selected claims for review. They cannot assess truth or parse every Markdown or LaTeX construct. Check changes in modality, attribution and technical terminology manually. For example, “can” may describe permission or ability. Keep the intended reading.
+
+For each results paragraph, compare the direction, units, sample size, baseline and uncertainty with the corresponding panel and frozen results. Explain error bars in the caption. Keep selection and held-out results separate. For method diagrams, trace each edge to a manuscript statement. After approving edits, refresh evidence pointers against the revised source before building. Recheck the compiled PDF at column width.

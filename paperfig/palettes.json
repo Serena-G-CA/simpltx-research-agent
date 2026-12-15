@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "description": "Original palette; not sampled from published figures.",
+  "background": "#FFFFFF",
+  "families": {
+    "neutral": {
+      "fill": "#F7F7F5",
+      "stroke": "#676D70",
+      "text": "#25282B"
+    },
+    "blue": {
+      "fill": "#E3ECF5",
+      "stroke": "#496A8A",
+      "text": "#29455E"
+    },
+    "green": {
+      "fill": "#E3EDE5",
+      "stroke": "#4A7458",
+      "text": "#294D36"
+    },
+    "amber": {
+      "fill": "#F8EBD7",
+      "stroke": "#89652F",
+      "text": "#5D431F"
+    },
+    "purple": {
+      "fill": "#ECE5F1",
+      "stroke": "#765C88",
+      "text": "#4D3A60"
+    },
+    "red": {
+      "fill": "#F5E4E2",
+      "stroke": "#A05250",
+      "text": "#703936"
+    },
+    "teal": {
+      "fill": "#DDEDEC",
+      "stroke": "#457575",
+      "text": "#294E50"
+    },
+    "paper_blue": {
+      "fill": "#DFEAF5",
+      "stroke": "#416990",
+      "text": "#213D58"
+    },
+    "paper_ochre": {
+      "fill": "#F6E5CD",
+      "stroke": "#976126",
+      "text": "#553718"
+    },
+    "paper_teal": {
+      "fill": "#DDEDE7",
+      "stroke": "#39766D",
+      "text": "#214B43"
+    },
+    "paper_violet": {
+      "fill": "#EAE4F2",
+      "stroke": "#735B91",
+      "text": "#443357"
+    },
+    "slate": {
+      "fill": "#E4E8ED",
+      "stroke": "#596B80",
+      "text": "#273749"
+    },
+    "sky": {
+      "fill": "#E0F0FA",
+      "stroke": "#3E779E",
+      "text": "#25465E"
+    },
+    "indigo": {
+      "fill": "#E5E7F7",
+      "stroke": "#575C98",
+      "text": "#353661"
+    },
+    "mint": {
+      "fill": "#E1F1EC",
+      "stroke": "#397A63",
+      "text": "#224E40"
+    },
+    "sage": {
+      "fill": "#E8EEDC",
+      "stroke": "#647C43",
+      "text": "#3A4B29"
+    },
+    "olive": {
+      "fill": "#EDF0D7",
+      "stroke": "#737D39",
+      "text": "#414B22"
+    },
+    "sand": {
+      "fill": "#F1E8D9",
+      "stroke": "#8A714B",
+      "text": "#54432D"
+    },
+    "peach": {
+      "fill": "#F9E3D8",
+      "stroke": "#A25B3D",
+      "text": "#6A3928"
+    },
+    "rose": {
+      "fill": "#F5E3EB",
+      "stroke": "#995A79",
+      "text": "#62354A"
+    },
+    "lavender": {
+      "fill": "#F0E9F7",
+      "stroke": "#8363A0",
+      "text": "#4E3866"
+    },
+    "clay": {
+      "fill": "#EADDD7",
+      "stroke": "#895F52",
+      "text": "#593D34"
+    },
+    "ice": {
+      "fill": "#EDF4F5",
+      "stroke": "#537A83",
+      "text": "#304D53"
+    },
+    "graphite": {
+      "fill": "#DEE1E3",
+      "stroke": "#50565C",
+      "text": "#282C30"
+    },
+    "ivory": {
+      "fill": "#FAF8EF",
+      "stroke": "#77715D",
+      "text": "#444032"
+    },
+    "coral": {
+      "fill": "#FBE3DE",
+      "stroke": "#A45146",
+      "text": "#6D352F"
+    },
+    "gold": {
+      "fill": "#F9EFCB",
+      "stroke": "#897126",
+      "text": "#514112"
+    },
+    "plum": {
+      "fill": "#EADCEB",
+      "stroke": "#885987",
+      "text": "#543555"
+    },
+    "ocean": {
+      "fill": "#DCEBF0",
+      "stroke": "#386C81",
+      "text": "#224656"
+    }
+  },
+  "profiles": {
+    "architecture": {
+      "backbone": "neutral",
+      "input": "blue",
+      "contribution": "green",
+      "auxiliary": "purple",
+      "output": "amber"
+    },
+    "audit": {
+      "backbone": "neutral",
+      "development": "blue",
+      "audit": "purple",
+      "decision": "amber",
+      "accept": "green",
+      "withhold": "red"
+    },
+    "control": {
+      "backbone": "neutral",
+      "observation": "blue",
+      "prediction": "purple",
+      "action": "green",
+      "intervention": "amber",
+      "violation": "red"
+    },
+    "multimodal": {
+      "backbone": "neutral",
+      "vision": "blue",
+      "language": "green",
+      "action": "purple",
+      "fusion": "amber"
+    },
+    "agent": {
+      "backbone": "neutral",
+      "planning": "purple",
+      "execution": "blue",
+      "memory": "amber",
+      "verified": "green",
+      "failure": "red"
+    },
+    "theory": {
+      "backbone": "neutral",
+      "assumptions": "blue",
+      "proposed": "green",
+      "boundary": "amber",
+      "counterexample": "red"
+    },
+    "teaser": {
+      "backbone": "neutral",
+      "highlight": "blue"
+    },
+    "conference": {
+      "backbone": "neutral",
+      "input": "paper_blue",
+      "contribution": "paper_ochre",
+      "output": "paper_teal",
+      "memory": "paper_violet",
+      "decision": "neutral"
+    }
+  },
+  "compiler_palettes": {
+    "classic": {
+      "contribution": "green"
+    },
+    "architecture": {
+      "input": "blue",
+      "contribution": "green",
+      "output": "amber",
+      "store": "purple"
+    },
+    "audit": {
+      "input": "blue",
+      "contribution": "green",
+      "decision": "amber",
+      "store": "purple"
+    },
+    "control": {
+      "input": "blue",
+      "contribution": "green",
+      "decision": "amber",
+      "output": "teal",
+      "store": "purple"
+    },
+    "multimodal": {
+      "input": "blue",
+      "contribution": "amber",
+      "store": "purple",
+      "output": "green"
+    },
+    "agent": {
+      "input": "blue",
+      "contribution": "purple",
+      "store": "amber",
+      "output": "green"
+    },
+    "theory": {
+      "input": "blue",
+      "contribution": "green",
+      "decision": "amber",
+      "output": "purple"
+    },
+    "teaser": {
+      "contribution": "blue"
+    },
+    "monochrome": {},
+    "conference": {
+      "input": "paper_blue",
+      "contribution": "paper_ochre",
+      "output": "paper_teal",
+      "store": "paper_violet"
+    }
+  },
+  "library_groups": {
+    "Neutral": [
+      "neutral",
+      "graphite",
+      "slate",
+      "ivory",
+      "sand"
+    ],
+    "Blue & cyan": [
+      "blue",
+      "paper_blue",
+      "sky",
+      "ocean",
+      "ice",
+      "teal"
+    ],
+    "Green": [
+      "green",
+      "paper_teal",
+      "mint",
+      "sage",
+      "olive"
+    ],
+    "Warm": [
+      "amber",
+      "paper_ochre",
+      "gold",
+      "peach",
+      "coral",
+      "red",
+      "clay"
+    ],
+    "Violet & rose": [
+      "purple",
+      "paper_violet",
+      "indigo",
+      "lavender",
+      "plum",
+      "rose"
+    ]
+  }
+}

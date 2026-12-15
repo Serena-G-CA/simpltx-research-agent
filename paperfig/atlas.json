@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "provenance": "Transcribed from docs/atlas.md; topology tags are editorial synthesis, not new figure or color audits.",
+  "cases": [
+    {
+      "title": "MAE",
+      "url": "https://arxiv.org/abs/2111.06377",
+      "figures": "1",
+      "domain": "Vision",
+      "venue": "",
+      "topology": "pipeline; tensor geometry",
+      "lesson": "Carry visible token marks across the encoder; insert mask marks where the sequence is restored.",
+      "caveat": "A large box alone cannot establish a FLOP ratio.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "Diffusion Policy",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "figures": "1, 2",
+      "domain": "Robotics",
+      "venue": "",
+      "topology": "matched comparison; time grid",
+      "lesson": "Hold observation and action endpoints fixed across alternatives; bracket predicted and executed horizons separately.",
+      "caveat": "A denoising iteration is not a robot time step.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "Segment Anything",
+      "url": "https://arxiv.org/abs/2304.02643",
+      "figures": "1, 4, 14",
+      "domain": "Vision",
+      "venue": "",
+      "topology": "overview + inset; multi-panel narrative",
+      "lesson": "Move from task/model/data to architecture to decoder; retain the identity of the expanded box.",
+      "caveat": "A detail panel with different port names breaks the correspondence.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "Voyager",
+      "url": "https://arxiv.org/abs/2305.16291",
+      "figures": "2, 4",
+      "domain": "Agent systems",
+      "venue": "",
+      "topology": "closed loop; read/write",
+      "lesson": "Align retrieval and insertion on the same storage column; label read and write edges.",
+      "caveat": "A single bidirectional edge hides when the library changes.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "OpenVLA",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "figures": "1, 2",
+      "domain": "Robotics",
+      "venue": "",
+      "topology": "teaser + evidence; pipeline",
+      "lesson": "Anchor a teaser with a concrete observation and action; reserve component IDs for the architecture panel.",
+      "caveat": "A robot photograph alone does not establish hardware evaluation.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "QMIX",
+      "url": "https://proceedings.mlr.press/v80/rashid18a.html",
+      "figures": "2",
+      "domain": "Robotics",
+      "venue": "",
+      "topology": "overview + inset; phase separation",
+      "lesson": "Expand the mixer and agent separately; show which component can see global state.",
+      "caveat": "Routing global state into the deployed agent changes the method.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "AlphaFold 3",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w",
+      "figures": "2",
+      "domain": "Scientific AI",
+      "venue": "",
+      "topology": "tensor geometry; overview + inset",
+      "lesson": "Encode pair and single representations with matrix and strip glyphs; mark gradient boundaries locally.",
+      "caveat": "A shape implies axes; identify what they index.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "DreamerV3",
+      "url": "https://doi.org/10.1038/s41586-025-08744-2",
+      "figures": "1",
+      "domain": "Robotics",
+      "venue": "",
+      "topology": "time grid; matched comparison",
+      "lesson": "Align observed and imagined timesteps; show exactly where observations end.",
+      "caveat": "An image over every imagined state implies access to future observations.",
+      "source_status": "original-study"
+    },
+    {
+      "title": "Radford et al., ICML 2021",
+      "url": "https://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+      "figures": "1",
+      "domain": "Multimodal",
+      "venue": "",
+      "topology": "dual encoder; tensor geometry",
+      "lesson": "Two encoders meet in a matrix; subsequent panels reuse them to construct and apply a classifier.",
+      "caveat": "Label both axes and matching entries. Put class-name prompts in the classifier-building phase.",
+      "source_status": "additional-reading"
+    },
+    {
+      "title": "He et al., CVPR 2016",
+      "url": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+      "figures": "2",
+      "domain": "Vision",
+      "venue": "",
+      "topology": "pipeline; residual connection",
+      "lesson": "The identity path bypasses the learned transformation and meets it at addition.",
+      "caveat": "Trace both paths from the same input and name the merge. An unlabeled fork could imply concatenation.",
+      "source_status": "additional-reading"
+    },
+    {
+      "title": "Page et al., BMJ 2021",
+      "url": "https://www.bmj.com/content/372/bmj.n160",
+      "figures": "1",
+      "domain": "Evaluation",
+      "venue": "",
+      "topology": "branching protocol; screening",
+      "lesson": "Screening and exclusions have distinct paths. Records, reports and studies are different units.",
+      "caveat": "Reconcile counts within each unit and label a change of unit before comparing totals.",
+      "source_status": "additional-reading"
+    },
+    {
+      "title": "SAM 2",
+      "url": "https://arxiv.org/html/2408.00714",
+      "figures": "3",
+      "domain": "Vision",
+      "venue": "ICLR 2025",
+      "topology": "closed loop; overview + inset",
+      "lesson": "Streaming frames and prompts join prior memory at the decoder; draw a separate memory return.",
+      "caveat": "Identify when memory is available; omitted embedding edges need not be absent in the method.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "Mamba",
+      "url": "https://arxiv.org/html/2312.00752",
+      "figures": "1, 3",
+      "domain": "Sequence",
+      "venue": "COLM 2024",
+      "topology": "matched comparison; tensor geometry",
+      "lesson": "Separate channel/state/time dimensions; compare H3, MLP and Mamba blocks on one grammar.",
+      "caveat": "Do not equate state updates with attention or infer area ratios.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "TimeCMA",
+      "url": "https://arxiv.org/html/2406.01638",
+      "figures": "2",
+      "domain": "Forecasting",
+      "venue": "AAAI 2025",
+      "topology": "parallel fusion",
+      "lesson": "Separate time-series and language branches before cross-modal alignment.",
+      "caveat": "Specify actual alignment direction and inputs.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "Chronos-2",
+      "url": "https://arxiv.org/html/2510.15821",
+      "figures": "1",
+      "domain": "Forecasting",
+      "venue": "arXiv 2025 preprint version",
+      "topology": "time grid; phase separation",
+      "lesson": "Scale, patch and embed; distinguish time attention and group attention, then quantile output.",
+      "caveat": "Future target patches are masked; group attention does not expose future labels.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "SWE-agent",
+      "url": "https://arxiv.org/html/2405.15793",
+      "figures": "1",
+      "domain": "Agent systems",
+      "venue": "NeurIPS 2024",
+      "topology": "closed loop; evaluation lifecycle",
+      "lesson": "Place agent-computer interface between model and environment; distinguish action and feedback.",
+      "caveat": "An interface is not a new language model.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "SWE-bench",
+      "url": "https://arxiv.org/html/2310.06770",
+      "figures": "1",
+      "domain": "Agent evaluation",
+      "venue": "ICLR 2024",
+      "topology": "evaluation lifecycle; phase separation",
+      "lesson": "Separate issue/PR task construction from patch generation and tests.",
+      "caveat": "Passing tests is not proof of correctness.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "OSWorld",
+      "url": "https://arxiv.org/html/2404.07972",
+      "figures": "2",
+      "domain": "Agent evaluation",
+      "venue": "NeurIPS 2024",
+      "topology": "evaluation lifecycle; phase separation",
+      "lesson": "Separate initialization, interaction, post-processing and evaluation.",
+      "caveat": "Parallel environments do not imply identical states or unrestricted evaluator access.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "AlphaFold 2",
+      "url": "https://www.nature.com/articles/s41586-021-03819-2",
+      "figures": "1e",
+      "domain": "Scientific AI",
+      "venue": "Nature 2021",
+      "topology": "pipeline",
+      "lesson": "Distinguish representation trunk and structure module.",
+      "caveat": "Do not confuse recycling with independent models or area with parameters.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "CombFold",
+      "url": "https://www.nature.com/articles/s41592-024-02174-0",
+      "figures": "1",
+      "domain": "Scientific AI",
+      "venue": "Nature Methods 2024",
+      "topology": "pipeline; hierarchical assembly",
+      "lesson": "Pairwise prediction, representative transforms and hierarchical assembly in three stages.",
+      "caveat": "Distinguish predicted structures from validated ones.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "TimesFM",
+      "url": "https://arxiv.org/html/2310.10688v4",
+      "figures": "1",
+      "domain": "Forecasting",
+      "venue": "ICML 2024",
+      "topology": "time grid; pipeline",
+      "lesson": "Map past patches to tokens, use causal transformer layers and map output tokens to later forecast patches.",
+      "caveat": "Do not show future targets as input or assume equal input/output patch lengths.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "QLoRA",
+      "url": "https://arxiv.org/html/2305.14314v1",
+      "figures": "1",
+      "domain": "LLM training",
+      "venue": "NeurIPS 2023",
+      "topology": "matched comparison; phase separation",
+      "lesson": "Align fine-tuning alternatives; distinguish frozen quantized backbone, trainable adapters and optimizer memory.",
+      "caveat": "Gradient propagation through frozen weights does not make them trainable; area is not an exact memory ratio.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "KAN",
+      "url": "https://arxiv.org/html/2404.19756v5",
+      "figures": "0.1 (HTML version)",
+      "domain": "Interpretable architecture",
+      "venue": "ICLR 2025",
+      "topology": "matched comparison; function glyphs",
+      "lesson": "Contrast fixed node activations and learned edge functions on a common graph skeleton.",
+      "caveat": "Structural differences do not prove universal efficiency or accuracy advantages.",
+      "source_status": "caption-and-method"
+    },
+    {
+      "title": "AGILE",
+      "url": "https://arxiv.org/html/2405.14751v2",
+      "figures": "1",
+      "domain": "Agent / RL",
+      "venue": "NeurIPS 2024",
+      "topology": "closed loop; overview + example",
+      "lesson": "Separate policy, executor, tools and memory; distinguish policy-generated actions from executor-appended observations.",
+      "caveat": "Do not label observations as generated actions or imply unlimited expert access.",
+      "source_status": "caption-and-method"
+    }
+  ]
+}

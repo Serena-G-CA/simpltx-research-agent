@@ -154,7 +154,7 @@ def evidence_matches(spec, source):
             return False
     return bool(spec["nodes"])
 
-def figures(specs, source, out, paperfig):
+def figures(specs, source, out, paperfig=None):
     """Use the real local PaperFig executable; retain editable vector bundles."""
     out=Path(out); out.mkdir(parents=True,exist_ok=False)
     if not specs: raise ValueError("at least one source-grounded figure required")

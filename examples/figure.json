@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "title": "Train and deploy",
+  "caption": "Training data fit model parameters; the frozen model receives deployment features and produces a prediction. This is a synthetic schematic.",
+  "width_pt": 240,
+  "direction": "TB",
+  "phases": [
+    "training",
+    "deployment"
+  ],
+  "nodes": [
+    {
+      "id": "train",
+      "label": "Labeled training data",
+      "role": "input",
+      "phase": "training",
+      "evidence": "Sentence 1"
+    },
+    {
+      "id": "fit",
+      "label": "Fit parameters",
+      "role": "process",
+      "phase": "training",
+      "evidence": "Sentence 1"
+    },
+    {
+      "id": "features",
+      "label": "Deployment features",
+      "role": "input",
+      "phase": "deployment",
+      "evidence": "Sentence 2"
+    },
+    {
+      "id": "model",
+      "label": "Frozen model",
+      "role": "contribution",
+      "phase": "deployment",
+      "evidence": "Sentence 2"
+    },
+    {
+      "id": "prediction",
+      "label": "Prediction",
+      "role": "output",
+      "phase": "deployment",
+      "evidence": "Sentence 2"
+    }
+  ],
+  "edges": [
+    {
+      "source": "train",
+      "target": "fit",
+      "label": "training examples",
+      "kind": "data",
+      "evidence": "Sentence 1"
+    },
+    {
+      "source": "fit",
+      "target": "model",
+      "label": "fixed parameters",
+      "kind": "parameter",
+      "evidence": "Sentence 2"
+    },
+    {
+      "source": "features",
+      "target": "model",
+      "label": "features",
+      "kind": "data",
+      "evidence": "Sentence 2"
+    },
+    {
+      "source": "model",
+      "target": "prediction",
+      "label": "score",
+      "kind": "data",
+      "evidence": "Sentence 2"
+    }
+  ],
+  "forbidden_paths": [
+    {
+      "source": "features",
+      "target": "fit",
+      "reason": "Deployment data must not fit parameters"
+    }
+  ],
+  "notes": [
+    "Synthetic example, not an empirical finding."
+  ]
+}

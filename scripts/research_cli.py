@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = {
+    "figure": "publication.figure", "polish": "writing.polish",
     "ideas": "research.idea_engine", "reconstruct": "research.idea_reconstruction", "idea-benchmark": "evaluation.idea_benchmark",
     "reason": "research.reasoning_engine", "proof": "mathematics.proof_search", "discover": "mathematics.discovery",
     "adaptive": "experiments.adaptive_study", "algorithm": "experiments.algorithm_loop", "hypothesis": "mathematics.hypothesis_loop",
