@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 from scripts.evaluation.real_paper_eval import freeze, digest, CONDITIONS, schedule_index
 
 DIMENSIONS = ("fidelity", "argument", "section_function", "precision", "economy", "evidence", "readability")
@@ -33,6 +33,17 @@ def freeze_pair(writer, reference):
     if set(w.values()) & set(r.values()):
         raise ValueError("identical writer and reference file")
     return {"writer":a,"reference":b,"scope":"file separation only; curator must verify semantic leakage"}
+
+def paired_summary(deltas):
+    """Paper-level descriptive effects, retaining zero scores and ties."""
+    n = len(deltas)
+    if not n:
+        raise ValueError("empty paired comparison")
+    wins = sum(d > 0 for d in deltas)
+    losses = sum(d < 0 for d in deltas)
+    return {"n": n, "mean_delta": mean(deltas), "median_delta": median(deltas),
+            "wins": wins, "ties": n - wins - losses, "losses": losses,
+            "min_delta": min(deltas), "max_delta": max(deltas)}
 
 def score(schedule, execution, grades, blind):
     ids, papers = schedule_index(schedule)
@@ -82,7 +93,8 @@ def score(schedule, execution, grades, blind):
     per=[{"paper":p,"conditions":{c:rows[p,c] for c in CONDITIONS},
           "skill_minus_base":rows[p,"skill"]["score"]-rows[p,"base"]["score"],
           "skill_minus_alternative":rows[p,"skill"]["score"]-rows[p,"alternative"]["score"]} for p in papers]
-    return {"papers":per,"summary":{c:{"mean_score":mean(rows[p,c]["score"] for p in papers),
+    return {"papers":per,"paired": {c: paired_summary([row["skill_minus_"+c] for row in per])
+                                    for c in ("base", "alternative")}, "summary":{c:{"mean_score":mean(rows[p,c]["score"] for p in papers),
             "failed":sum(rows[p,c]["failed"] for p in papers),"fatal":sum(rows[p,c]["fatal"] for p in papers),
             "fatal_disagreements":sum(rows[p,c]["fatal_disagreement"] for p in papers)} for c in CONDITIONS},
             "scope":"descriptive matched paper scores out of 14; grader identity and independence not certified"}

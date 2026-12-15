@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from scripts.evaluation.real_paper_eval import plan, digest
-from scripts.evaluation.writing_benchmark import freeze_pair, score, DIMENSIONS
+from scripts.evaluation.writing_benchmark import freeze_pair, score, DIMENSIONS, paired_summary
 
 class WritingBenchmarkTests(unittest.TestCase):
     def setUp(self):
@@ -23,8 +23,25 @@ class WritingBenchmarkTests(unittest.TestCase):
     def result(self):
         return score(self.schedule,self.execution,self.grades,self.blind)
 
+    def test_paired_summary(self):
+        self.assertEqual(paired_summary([-4, 0, 2, 6]),
+                         {"n":4, "mean_delta":1, "median_delta":1,
+                          "wins":2, "ties":1, "losses":1,
+                          "min_delta":-4, "max_delta":6})
+        with self.assertRaises(ValueError):
+            paired_summary([])
+
+    def test_paired_scores_include_failure(self):
+        row = next(r for r in self.schedule if r["condition"] == "skill")
+        k = row["blind_id"]
+        next(r for r in self.execution["rows"] if r["blind_id"] == k)["status"] = "FAILED"
+        self.grades["grades"] = [g for g in self.grades["grades"] if g["blind_id"] != k]
+        for summary in self.result()["paired"].values():
+            self.assertEqual((summary["n"], summary["mean_delta"], summary["losses"]), (1, -14, 1))
+
     def test_complete(self):
         self.assertEqual(self.result()["summary"]["skill"]["mean_score"],14)
+        self.assertEqual(self.result()["paired"]["base"]["ties"],1)
     def test_single_fatal_veto_and_disagreement(self):
         self.grades["grades"][0]["fatal"]=True
         c=self.schedule[0]["condition"]

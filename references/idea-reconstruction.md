@@ -2,7 +2,7 @@
 
 The goal is to learn transferable research reasoning, not reproduce a famous paper. Public papers can be memorized by pretrained models; even masked prompts are not proof of independent discovery.
 
-See the [100-paper catalog and holdout design](../evals/idea-reconstruction/README.md). Publicly exposed cases are development-only.
+See the [100-paper catalog and holdout design](../evals/idea-reconstruction/README.md). Publicly exposed cases are development-only. Retrospective mechanism analysis can generate useful policy hypotheses, but an illustrative alternative written after reading the reference must never be presented as a frozen prediction or included in comparison scores.
 
 ## Protocol
 

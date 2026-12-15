@@ -1,5 +1,7 @@
 # Experimental design and execution
 
+For a proposed new evaluation protocol, first use [benchmark-innovation.md](benchmark-innovation.md) to justify the measurement gap and distinguish design, pilot and independent confirmation.
+
 ## Before running
 Specify hypothesis, estimand, unit of analysis, datasets and versions, splits, seeds, metric direction, uncertainty method, minimum effect of interest, baselines, compute budget and stopping/selection rule. Separate exploratory from confirmatory results. Use time-respecting splits and fit preprocessing only on training data when applicable. Never tune on held-out tests.
 

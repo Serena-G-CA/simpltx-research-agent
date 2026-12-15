@@ -12,7 +12,7 @@ TOOLS = {
     "adaptive": "experiments.adaptive_study", "algorithm": "experiments.algorithm_loop", "hypothesis": "mathematics.hypothesis_loop",
     "confirmation": "mathematics.confirmation", "experiment": "experiments.sandbox_candidate", "research": "core.research_orchestrator",
     "run": "core.unified_research", "build": "publication.full_publication", "submission": "publication.submission_bundle", "latex": "publication.latex_check", "template": "publication.official_template",
-    "benchmark": "evaluation.compare_models", "paper-eval": "evaluation.real_paper_eval", "paper-run": "evaluation.paper_eval_runner",
+    "benchmark": "evaluation.compare_models", "benchmark-design": "evaluation.benchmark_design", "paper-eval": "evaluation.real_paper_eval", "paper-run": "evaluation.paper_eval_runner",
     "writing-benchmark": "evaluation.writing_benchmark", "editorial-audit": "writing.editorial_audit", "prose-audit": "writing.prose_diagnostics",
     "audit": "writing.paper_audit", "workbench": "core.workbench",
 }

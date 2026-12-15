@@ -165,7 +165,7 @@
       "url": "https://proceedings.mlr.press/v306/graf26a.html",
       "family": "forecasting-equivariance",
       "split": "development",
-      "status": "metadata_verified",
+      "status": "retrospective_analysis",
       "checked_on": "2026-12-09"
     },
     {
@@ -237,7 +237,7 @@
       "url": "https://proceedings.mlr.press/v267/starace25a.html",
       "family": "research-agents",
       "split": "development",
-      "status": "metadata_verified",
+      "status": "retrospective_analysis",
       "checked_on": "2026-12-09"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://proceedings.mlr.press/v306/prinster26a.html",
       "family": "safe-policy-control",
       "split": "development",
-      "status": "metadata_verified",
+      "status": "retrospective_analysis",
       "checked_on": "2026-12-09"
     },
     {
@@ -320,6 +320,126 @@
       "year": 2025,
       "url": "https://proceedings.mlr.press/v305/yao25a.html",
       "family": "safe-navigation",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T07",
+      "domain": "theory",
+      "title": "A Tale of Two Symmetries: Exploring the Loss Landscape of Equivariant Models",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/4d1f76ffcda61e42e31094f71497fcf8-Abstract-Conference.html",
+      "family": "equivariance-optimization",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "T08",
+      "domain": "theory",
+      "title": "On Universality Classes of Equivariant Networks",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/59013e03266e6dd3e5ab0336f6531e7e-Abstract-Conference.html",
+      "family": "equivariant-expressivity",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M07",
+      "domain": "algorithm",
+      "title": "GradMetaNet: An Equivariant Architecture for Learning on Gradients",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e2d228a7479823e1fb12918f08f8955f-Abstract-Conference.html",
+      "family": "gradient-learning",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "M08",
+      "domain": "algorithm",
+      "title": "Rao-Blackwell Gradient Estimators for Equivariant Denoising Diffusion",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/442d8241f5ed92011e9ddaaea59c0ce2-Abstract-Conference.html",
+      "family": "diffusion-equivariance",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E06",
+      "domain": "empirical",
+      "title": "Establishing Best Practices in Building Rigorous Agentic Benchmarks",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f316275b44ee2de533102913828a8107-Abstract-Datasets_and_Benchmarks_Track.html",
+      "family": "agent-evaluation-validity",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "E07",
+      "domain": "empirical",
+      "title": "MLRC-Bench: Can Language Agents Solve Machine Learning Research Challenges?",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/82c96f3c90741ef2c9b248e65d9b5db0-Abstract-Datasets_and_Benchmarks_Track.html",
+      "family": "research-agents",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A05",
+      "domain": "agent",
+      "title": "MLR-Bench: Evaluating AI Agents on Open-Ended Machine Learning Research",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/ab8dd000d6f87f40061a73f8bca7fae4-Abstract-Datasets_and_Benchmarks_Track.html",
+      "family": "research-agents",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "A06",
+      "domain": "agent",
+      "title": "Self-Challenging Language Model Agents",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/a5a305fac88fb4ae40969cfec5eef48d-Abstract-Conference.html",
+      "family": "agent-self-training",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R05",
+      "domain": "robotics",
+      "title": "A Practical Guide for Incorporating Symmetry in Diffusion Policy",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/8756b018fb31576a8cdbb8bcb14ec7be-Abstract-Conference.html",
+      "family": "equivariant-robot-policy",
+      "split": "development",
+      "status": "metadata_verified",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "R06",
+      "domain": "robotics",
+      "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+      "venue": "CoRL",
+      "year": 2025,
+      "url": "https://proceedings.mlr.press/v305/sermanet25a.html",
+      "family": "semantic-robot-safety",
       "split": "development",
       "status": "metadata_verified",
       "checked_on": "2026-12-09"
