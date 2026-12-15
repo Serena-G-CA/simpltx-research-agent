@@ -25,3 +25,29 @@ In academic exposition, remove managerial metaphors and promotional language onl
 - An abstract ends by repeating its headline comparison as a claim of universal superiority. Delete that unsupported escalation and retain the tested setting.
 
 Run the optional response ledger validator before delivery: python -m scripts.writing.rebuttal_check ledger.json . It checks coverage and declared evidence status, not the truth of evidence or semantic quality.
+
+### Ledger example (illustrative only)
+
+```json
+{
+  "concern_ids": [
+    "R1.1"
+  ],
+  "responses": [
+    {
+      "id": "R1.1",
+      "concern": "External validity",
+      "answer": "We evaluated simulation only.",
+      "limitation": "No hardware validation",
+      "position": "narrow",
+      "evidence_status": "existing",
+      "evidence_locator": "Table 2",
+      "claims_completed_evidence": true,
+      "edit_status": "planned",
+      "edit_locator": "Discussion"
+    }
+  ]
+}
+```
+
+Use `edit_status: none` with a nonblank `no_edit_rationale` when no change is needed. Set `claims_completed_evidence` to false for planned or unavailable evidence. The validator checks declarations only; it cannot establish whether a locator exists or a response is scientifically justified.
