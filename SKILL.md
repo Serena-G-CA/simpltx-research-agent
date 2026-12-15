@@ -55,6 +55,8 @@ For prose-editing requests, follow [writing-polish.md](references/writing-polish
 
 Use the command **python scripts/research_cli.py prose-audit FILE** as an optional, conservative scan for repeated openings, short-sentence runs, contrast clusters and stock phrases. These are prompts for human review, not an AI-authorship detector, a scientific-quality score or a substitute for reading the paper. Never promise to make text undetectable or use polishing to bypass venue disclosure requirements.
 
+For reviewer responses and final abstract closure, follow [rebuttal-polish.md](references/rebuttal-polish.md). Track each reviewer concern against evidence status and exact manuscript edits; use the optional response ledger validator before delivery. Do not convert plans into results or infer reviewer intent.
+
 ## Delivery
 
 Lead with the requested result, revised artifact or decisive finding. Explain major objections, the evidence needed to repair them and unresolved limitations. Re-read changed passages against their original evidence before delivery. Use the paper's language for manuscript text and the user's language for discussion. Keep figures legible and informative. Provide actual verified paths, a concise change log and checks that really ran. No arbitrary scores or acceptance probabilities unless requested (then distinguish estimates from measured results). Never promise background work or claim unavailable artifacts exist.
