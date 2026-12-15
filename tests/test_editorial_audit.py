@@ -76,3 +76,66 @@ class EditorialAuditTests(unittest.TestCase):
         result = self.run_audit()
         self.assertEqual(result["status"], "STRUCTURAL_PASS")
         self.assertIn("C1", result["changed_claims_for_semantic_review"])
+
+    def add_new_claim(self):
+        quote = "Latency was 10 ms."
+        self.after.write_bytes(self.after.read_bytes() + b"\n" + quote.encode())
+        self.mapping["revised_sha256"] = digest(self.after.read_bytes())
+        entry = {"id": "N1", "quote": quote, "reason": "Report measured latency",
+                 "evidence": [{"path": "latency.csv", "quote": "A,10",
+                               "sha256": digest(b"A,10\n")}]}
+        (self.root / "latency.csv").write_bytes(b"A,10\n")
+        self.mapping["new_claims"] = [entry]
+        return entry
+
+    def test_new_claim_is_reported_for_review(self):
+        self.add_new_claim()
+        result = self.run_audit()
+        self.assertEqual(result["status"], "STRUCTURAL_PASS")
+        self.assertTrue(result["new_claim_inventory_declared"])
+        self.assertEqual(result["new_claims_for_semantic_review"], ["N1"])
+
+    def test_legacy_mapping_does_not_assert_no_new_claims(self):
+        self.assertFalse(self.run_audit()["new_claim_inventory_declared"])
+        self.mapping["new_claims"] = []
+        self.assertTrue(self.run_audit()["new_claim_inventory_declared"])
+
+    def test_new_claim_missing_evidence(self):
+        self.add_new_claim().pop("evidence")
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_stale_evidence(self):
+        self.add_new_claim()
+        (self.root / "latency.csv").write_bytes(b"A,20\n")
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_conflicting_id(self):
+        self.add_new_claim()["id"] = "C1"
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_duplicate_passage(self):
+        self.add_new_claim()["quote"] = self.mapping["claims"][0]["quote"]
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_nested_passage(self):
+        self.add_new_claim()["quote"] = "accuracy was 80%"
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_requires_reason(self):
+        self.add_new_claim()["reason"] = " "
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_overlapping_occurrences_are_ambiguous(self):
+        from scripts.writing.editorial_audit import unique
+        self.assertFalse(unique("aaa", "aa"))
+
+    def test_new_claim_already_in_baseline(self):
+        entry = self.add_new_claim()
+        self.before.write_bytes(self.before.read_bytes() + b"\n" + entry["quote"].encode())
+        self.inventory["baseline_sha256"] = digest(self.before.read_bytes())
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
+
+    def test_new_claim_partially_overlaps_mapped_passage(self):
+        entry = self.add_new_claim()
+        entry["quote"] = "80%.\nLatency"
+        self.assertEqual(self.run_audit()["status"], "BLOCKED")
